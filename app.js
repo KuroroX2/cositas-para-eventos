@@ -1,6 +1,49 @@
 // ==========================================================================
-// COSITAS PARA EVENTOS — CATALOG, FILTERS, QUICK VIEW & SHOPPING CART
+// COSITAS PARA EVENTOS — EDITORIAL CATALOG, MOOD SWITCHER & CART
 // ==========================================================================
+
+const MOODS = {
+  matrimonio: {
+    label: 'Matrimonio Botánico',
+    bg: 'linear-gradient(135deg, #eaf3f0, #f5efe6)',
+    accent: '#2f6f5e',
+    swatches: ['#2f6f5e', '#d6c7b2', '#18181b', '#faf9f6'],
+    tag: 'Colección Boda',
+    title: 'Evelyn & Yimmy',
+    sub: '21 de Noviembre · Pirque',
+    chips: ['Invitación Web RSVP', 'Raspa y Gana', 'Números de Mesa']
+  },
+  cumpleanos: {
+    label: 'Cumpleaños Vibrante',
+    bg: 'linear-gradient(135deg, #fdf0eb, #fce7f3)',
+    accent: '#d95d39',
+    swatches: ['#d95d39', '#e11d48', '#f59e0b', '#18181b'],
+    tag: 'Colección Fiesta',
+    title: '¡Celebramos tus 30!',
+    sub: 'Música · Trivia · Cartas IA',
+    chips: ['Invitación Web', 'Cartas TCG IA', 'Kit Banderines']
+  },
+  bautizo: {
+    label: 'Bautizo & Baby Pastel',
+    bg: 'linear-gradient(135deg, #ecf6fc, #f5f3ff)',
+    accent: '#0284c7',
+    swatches: ['#0284c7', '#a78bfa', '#f9a8d4', '#faf9f6'],
+    tag: 'Colección Dulce',
+    title: 'Bautizo de Lucas',
+    sub: 'Tonos suaves · Recuerdos · Huellas',
+    chips: ['Estampitas', 'Árbol de Huellas', 'Juegos de Mesa']
+  },
+  graduacion: {
+    label: 'Graduación & Gala',
+    bg: 'linear-gradient(135deg, #f3effd, #ede9fe)',
+    accent: '#7c3aed',
+    swatches: ['#7c3aed', '#b78a41', '#18181b', '#faf9f6'],
+    tag: 'Colección Gala',
+    title: 'Generación 2026',
+    sub: 'Pases VIP · Mesas · Photo Quest',
+    chips: ['Pases VIP', 'Seating Chart', 'Muro QR en Vivo']
+  }
+};
 
 const CATALOG = [
   // --- INVITACIONES WEB ---
@@ -12,7 +55,7 @@ const CATALOG = [
     tags: ['web', 'matrimonio'],
     price: 45000,
     unit: 'Página web completa',
-    illus: { icon: '💍', title: 'Invitación Web Boda', tag: 'RSVP · Mapas · Cuenta Regresiva', theme: 'theme-emerald' },
+    mockup: { kicker: 'Invitación Digital', title: 'Nuestra Boda', sub: 'RSVP · Mapas · Galería', bg: 'bg-sage', line: 'line-sage' },
     desc: 'Invitación web interactiva con confirmación RSVP en vivo, restricciones alimentarias, mesa de regalos y galería.',
     features: ['Confirmación RSVP en tiempo real', 'Integración Google Maps & Waze', 'Cuenta regresiva y música de fondo', 'Lista de regalos o datos bancarios']
   },
@@ -24,9 +67,9 @@ const CATALOG = [
     tags: ['web', 'cumpleanos'],
     price: 35000,
     unit: 'Página web completa',
-    illus: { icon: '🎂', title: 'Invitación Web Cumple', tag: 'Temática · RSVP · Ubicación', theme: 'theme-coral' },
+    mockup: { kicker: 'Invitación Digital', title: 'Happy Birthday', sub: 'Temática · RSVP · Waze', bg: 'bg-coral', line: 'line-coral' },
     desc: 'Invitación digital alegre y adaptable a cualquier edad o temática, con confirmación rápida y mapa.',
-    features: ['Diseño temático personalizado', 'Confirmación de asistencia por WhatsApp o web', 'Sugerencias de regalo y dress code']
+    features: ['Diseño temático personalizado', 'Confirmación de asistencia en línea', 'Sugerencias de regalo y dress code']
   },
   {
     id: 'web-bautizo',
@@ -36,8 +79,8 @@ const CATALOG = [
     tags: ['web', 'bautizo'],
     price: 35000,
     unit: 'Página web completa',
-    illus: { icon: '🕊️', title: 'Web Bautizo & Baby', tag: 'Tonos Pastel · RSVP · Padrinos', theme: 'theme-sky' },
-    desc: 'Página web tierna en tonos pastel para bautizos o baby showers con detalles de ceremonia y lista de deseos.',
+    mockup: { kicker: 'Invitación Digital', title: 'Bautizo & Baby', sub: 'Padrinos · Ceremonia · RSVP', bg: 'bg-sky', line: 'line-sky' },
+    desc: 'Página web en tonos pastel para bautizos o baby showers con detalles de ceremonia y lista de deseos.',
     features: ['Sección de padrinos y ceremonia', 'Confirmación RSVP con acompañantes', 'Lista de deseos / regalos']
   },
   {
@@ -48,23 +91,23 @@ const CATALOG = [
     tags: ['web', 'matrimonio', 'cumpleanos', 'graduacion'],
     price: 35000,
     unit: 'Servicio por evento',
-    illus: { icon: '📸', title: 'Caza de Fotos en Vivo', tag: 'Muro QR · Ranking · Álbum', theme: 'theme-violet' },
+    mockup: { kicker: 'Dinámica en Vivo', title: 'Photo Quest QR', sub: 'Misiones · Likes · Álbum', bg: 'bg-plum', line: 'line-plum' },
     desc: 'Muro de fotos interactivo con misiones para los invitados durante la fiesta y ranking en vivo.',
     features: ['Código QR único para mesas', 'Desafíos fotográficos personalizados', 'Descarga del álbum completo']
   },
 
-  // --- PRODUCTOS REALES DE CARPETA PRODUCTOS (MATRIMONIO / ADAPTABLES) ---
+  // --- PRODUCTOS REALES DE CARPETA PRODUCTOS ---
   {
     id: 'invitacion-fisica',
-    title: 'Invitación Física Botánica',
+    title: 'Invitación Física Personalizada',
     category: 'matrimonio',
     categoryLabel: 'Matrimonio · Papelería',
     tags: ['matrimonio'],
     price: 1800,
     unit: 'Por unidad (mín. 20)',
     image: 'assets/productos/invitacion-1.png',
-    desc: 'Tarjeta de invitación impresa en papel texturado de alto gramaje con diseño botánico minimalista y código de pase.',
-    features: ['Papel premium 300g', 'Personalizada con nombres y código de pase', 'Adaptable a otros colores y eventos']
+    desc: 'Tarjeta de invitación impresa en papel texturado de alto gramaje, ilustración a medida y código de pase.',
+    features: ['Papel premium 300g', 'Personalizada con nombres y código de pase', 'Adaptable a botánico, pixel art o editorial']
   },
   {
     id: 'sobre-itinerario',
@@ -112,7 +155,7 @@ const CATALOG = [
     unit: 'Set de 10 mesas',
     image: 'assets/productos/mesa-1.png',
     desc: 'Tarjetas numeradas para identificar cada mesa con tipografía elegante y detalles en acuarela verde.',
-    features: ['Numeración del 1 en adelante', 'Cartulina rígida 300g', 'Personalizable con nombres de los novios']
+    features: ['Numeración del 1 en adelante', 'Cartulina rígida 300g', 'Personalizable con nombres']
   },
   {
     id: 'busca-tu-mesa',
@@ -128,14 +171,14 @@ const CATALOG = [
   },
   {
     id: 'quien-tiene-novio',
-    title: 'Raspa y Gana: ¿Quién tiene al novio?',
+    title: 'Raspa y Gana: ¿Quién tiene al novio/a?',
     category: 'matrimonio',
     categoryLabel: 'Matrimonio · Juegos',
     tags: ['matrimonio'],
     price: 24000,
     unit: 'Pack 40 tarjetas',
     image: 'assets/productos/quien-tiene-novio.png',
-    desc: 'Divertido juego raspa y gana para sorprender a los invitados durante el banquete o la fiesta.',
+    desc: 'Divertido juego raspa y gana con versión novio y novia para sorprender a los invitados en la fiesta.',
     features: ['Incluye stickers raspables colocados', 'Versión novio y novia', 'Premio sorpresa customizable']
   },
   {
@@ -172,7 +215,7 @@ const CATALOG = [
     unit: 'Pack 40 etiquetas',
     image: 'assets/productos/etiqueta-pantuflas.png',
     desc: 'Tags o fajas personalizadas para entregar pantuflas cómodas en la pista de baile.',
-    features: ['Frases divertidas a elección', 'Troqueladas o en cinta', 'Colores combinables con tu boda']
+    features: ['Frases divertidas a elección', 'Troqueladas o en cinta', 'Colores combinables con tu evento']
   },
   {
     id: 'kit-resaca',
@@ -183,7 +226,7 @@ const CATALOG = [
     price: 25000,
     unit: 'Pack 25 sobres/etiquetas',
     image: 'assets/productos/kit-resaca.jpeg',
-    desc: 'Sobres y etiquetas con humor para armar el clásico kit de recuperación post-fiesta.',
+    desc: 'Sobres kraft con sello de lacre e ilustración para armar el kit de recuperación post-fiesta.',
     features: ['Diseño personalizado con nombres', 'Tamaño ideal para analgésicos y dulces', 'Acabado prolijo y divertido']
   },
   {
@@ -295,7 +338,7 @@ const CATALOG = [
     features: ['Humor actual y cercano', 'Perfecto para photobooth o mesas', 'Impresión full color']
   },
 
-  // --- NUEVOS EJEMPLOS CREADOS PARA OTROS EVENTOS ---
+  // --- EJEMPLOS ADAPTABLES PARA OTROS EVENTOS ---
   {
     id: 'cumple-kit-fiesta',
     title: 'Kit Cumpleaños Completo',
@@ -304,7 +347,7 @@ const CATALOG = [
     tags: ['cumpleanos'],
     price: 26000,
     unit: 'Kit personalizado',
-    illus: { icon: '🎈', title: 'Kit Cumpleaños', tag: 'Banderines · Toppers · Etiquetas', theme: 'theme-coral' },
+    mockup: { kicker: 'Ejemplo Cumpleaños', title: 'Banderín + Topper', sub: '24 Etiquetas · Temático', bg: 'bg-coral', line: 'line-coral' },
     desc: 'Ejemplo de papelería para cumpleaños: banderín con nombre, cake topper, etiquetas para dulces y botellitas.',
     features: ['Temática a elección (infantil o adulto)', 'Banderín + Topper de torta', '24 etiquetas adhesivas personalizadas']
   },
@@ -316,7 +359,7 @@ const CATALOG = [
     tags: ['cumpleanos', 'matrimonio'],
     price: 38000,
     unit: 'Pack 20 sobres',
-    illus: { icon: '🃏', title: 'Cartas TCG con IA', tag: 'Ilustración · Foil · Sobre Sellado', theme: 'theme-coral' },
+    mockup: { kicker: 'Edición Limitada', title: 'Cartas Foil IA', sub: 'Sobre Sellado · Colección', bg: 'bg-coral', line: 'line-coral' },
     desc: 'Sobres coleccionables estilo TCG con el festejado o invitados transformados en ilustración épica con IA.',
     features: ['Ilustración personalizada con IA', 'Habilidades y estadísticas graciosas', 'Sobres sellados listos para regalar']
   },
@@ -328,9 +371,9 @@ const CATALOG = [
     tags: ['bautizo'],
     price: 22000,
     unit: 'Pack 30 unidades',
-    illus: { icon: '🕊️', title: 'Recuerdos Bautizo', tag: 'Estampitas · Etiquetas · Bolsa', theme: 'theme-sky' },
+    mockup: { kicker: 'Ejemplo Bautizo', title: 'Recuerdo Especial', sub: 'Papel Texturado · Pastel', bg: 'bg-sky', line: 'line-sky' },
     desc: 'Ejemplo de papelería para bautizo en tonos celeste, rosa o beige: tarjetas recordatorias con nombre y fecha.',
-    features: ['Papel texturado premium', 'Diseño dulce con angelito o flores', 'Incluye tags para bolsitas']
+    features: ['Papel texturado premium', 'Diseño dulce y minimalista', 'Incluye tags para bolsitas']
   },
   {
     id: 'baby-juegos',
@@ -340,7 +383,7 @@ const CATALOG = [
     tags: ['bautizo'],
     price: 18000,
     unit: 'Kit 30 invitados',
-    illus: { icon: '🍼', title: 'Juegos Baby Shower', tag: 'Bingo · Adivina · Deseos', theme: 'theme-sky' },
+    mockup: { kicker: 'Ejemplo Baby Shower', title: 'Bingo & Deseos', sub: '3 Dinámicas Impresas', bg: 'bg-sky', line: 'line-sky' },
     desc: 'Pack de juegos impresos para baby shower: Bingo del bebé, "¿Quién conoce mejor a mamá?" y tarjetas de deseos.',
     features: ['3 dinámicas distintas incluidas', 'Colores neutros, rosa o celeste', 'Listo para repartir en mesa']
   },
@@ -352,25 +395,27 @@ const CATALOG = [
     tags: ['graduacion'],
     price: 28000,
     unit: 'Pack 30 personas',
-    illus: { icon: '🎓', title: 'Pack Gala & Graduación', tag: 'Pases VIP · Menú · Mesas', theme: 'theme-violet' },
+    mockup: { kicker: 'Ejemplo Gala', title: 'Pase VIP 2026', sub: 'Menú · Números de Mesa', bg: 'bg-plum', line: 'line-plum' },
     desc: 'Ejemplo elegante para graduaciones o fiestas de gala: pases VIP con código, números de mesa y menú impreso.',
     features: ['Estética sobria en negro, dorado o lila', 'Pases personalizados con nombre', 'Números de mesa a juego']
   }
 ];
 
-const CATEGORY_BADGES = {
-  matrimonio: { label: '💍 Matrimonio', cls: 'badge-cat-matrimonio' },
-  cumpleanos: { label: '🎂 Cumpleaños', cls: 'badge-cat-cumpleanos' },
-  bautizo: { label: '👶 Bautizo / Baby', cls: 'badge-cat-bautizo' },
-  graduacion: { label: '🎓 Graduación', cls: 'badge-cat-graduacion' },
-  web: { label: '💻 Invitación Web', cls: 'badge-cat-web' }
+const CATEGORY_LABELS = {
+  matrimonio: 'Matrimonio',
+  cumpleanos: 'Cumpleaños',
+  bautizo: 'Bautizo / Baby',
+  graduacion: 'Graduación',
+  web: 'Invitación Web'
 };
 
 let currentFilter = 'all';
 let currentSearch = '';
+let currentMood = 'matrimonio';
 let cart = loadCart();
 
 document.addEventListener('DOMContentLoaded', () => {
+  renderMood('matrimonio');
   renderCatalog();
   renderCart();
   bindEvents();
@@ -398,8 +443,53 @@ function formatCLP(amount) {
 }
 
 // --------------------------------------------------------------------------
-// 1. Render Catalog
+// 1. Interactive Mood Switcher
 // --------------------------------------------------------------------------
+function renderMood(moodKey) {
+  currentMood = moodKey;
+  const data = MOODS[moodKey];
+  if (!data) return;
+
+  const paletteEl = document.getElementById('moodPalette');
+  const stageEl = document.getElementById('moodStage');
+
+  if (paletteEl) {
+    paletteEl.innerHTML =
+      data.swatches.map(hex => `<span class="swatch" style="background:${hex}"></span>`).join('') +
+      `<span class="palette-label">Paleta sugerida: ${data.label}</span>`;
+  }
+
+  if (stageEl) {
+    stageEl.style.background = data.bg;
+    stageEl.innerHTML = `
+      <div class="stage-card">
+        <span class="stage-tag" style="color:${data.accent}">${data.tag}</span>
+        <h3 class="stage-title">${data.title}</h3>
+        <p class="stage-sub">${data.sub}</p>
+        <div class="stage-chips">
+          ${data.chips.map(c => `<span class="stage-chip">${c}</span>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+}
+
+// --------------------------------------------------------------------------
+// 2. Render Catalog
+// --------------------------------------------------------------------------
+function renderMiniMockup(mockup) {
+  return `
+    <div class="mini-stationery ${mockup.bg}">
+      <div class="mini-sheet">
+        <span class="mini-sheet-kicker">${mockup.kicker}</span>
+        <div class="mini-sheet-title">${mockup.title}</div>
+        <div class="mini-sheet-line ${mockup.line}"></div>
+        <div class="mini-sheet-sub">${mockup.sub}</div>
+      </div>
+    </div>
+  `;
+}
+
 function renderCatalog() {
   const grid = document.getElementById('catalogGrid');
   const empty = document.getElementById('emptyState');
@@ -425,20 +515,16 @@ function renderCatalog() {
   empty.hidden = true;
   grid.innerHTML = filtered
     .map(item => {
-      const badge = CATEGORY_BADGES[item.category] || CATEGORY_BADGES.matrimonio;
+      const catLabel = CATEGORY_LABELS[item.category] || 'Evento';
       const thumbHtml = item.image
         ? `<img src="${item.image}" alt="${item.title}" loading="lazy">`
-        : `<div class="product-illus ${item.illus.theme}">
-             <div class="illus-icon">${item.illus.icon}</div>
-             <div class="illus-title">${item.illus.title}</div>
-             <div class="illus-tag">${item.illus.tag}</div>
-           </div>`;
+        : renderMiniMockup(item.mockup);
 
       return `
         <article class="product-card" data-id="${item.id}">
           <div class="product-thumb" data-quick-view="${item.id}" role="button" tabindex="0" aria-label="Ver detalles de ${item.title}">
             ${thumbHtml}
-            <span class="cat-badge ${badge.cls}">${badge.label}</span>
+            <span class="cat-badge">${catLabel}</span>
           </div>
           <div class="product-body">
             <h3 class="product-title">${item.title}</h3>
@@ -450,7 +536,7 @@ function renderCatalog() {
               </div>
               <div class="product-actions">
                 <button type="button" class="btn btn-sm btn-outline" data-quick-view="${item.id}">Ver</button>
-                <button type="button" class="btn btn-sm btn-primary" data-add-cart="${item.id}">+ Agregar</button>
+                <button type="button" class="btn btn-sm btn-dark" data-add-cart="${item.id}">+ Agregar</button>
               </div>
             </div>
           </div>
@@ -461,7 +547,7 @@ function renderCatalog() {
 }
 
 // --------------------------------------------------------------------------
-// 2. Cart Operations
+// 3. Cart Operations
 // --------------------------------------------------------------------------
 function addToCart(productId) {
   const item = CATALOG.find(p => p.id === productId);
@@ -521,7 +607,7 @@ function renderCart() {
   if (cart.length === 0) {
     container.innerHTML = `
       <div class="cart-empty">
-        <p>Tu carrito está vacío.</p>
+        <p>Tu selección está vacía.</p>
         <p>Explora el catálogo y agrega invitaciones web, juegos o papelería para tu evento.</p>
       </div>
     `;
@@ -542,7 +628,7 @@ function renderCart() {
 
       const mediaHtml = product.image
         ? `<img src="${product.image}" alt="${product.title}" class="cart-item-img">`
-        : `<div class="cart-item-illus ${product.illus.theme}">${product.illus.icon}</div>`;
+        : `<div class="cart-item-illus ${product.mockup.bg}">${product.title.charAt(0)}</div>`;
 
       return `
         <div class="cart-item">
@@ -555,7 +641,7 @@ function renderCart() {
             <button type="button" class="qty-btn" data-qty-dec="${product.id}" aria-label="Disminuir cantidad">−</button>
             <span>${entry.qty}</span>
             <button type="button" class="qty-btn" data-qty-inc="${product.id}" aria-label="Aumentar cantidad">+</button>
-            <button type="button" class="remove-btn" data-remove-cart="${product.id}" aria-label="Eliminar producto">🗑️</button>
+            <button type="button" class="remove-btn" data-remove-cart="${product.id}" aria-label="Eliminar producto">✕</button>
           </div>
         </div>
       `;
@@ -566,7 +652,7 @@ function renderCart() {
 }
 
 // --------------------------------------------------------------------------
-// 3. Quick View Modal (<dialog>)
+// 4. Quick View Modal (<dialog>)
 // --------------------------------------------------------------------------
 function openQuickView(productId) {
   const modal = document.getElementById('productModal');
@@ -576,11 +662,7 @@ function openQuickView(productId) {
   const mediaEl = document.getElementById('modalMedia');
   mediaEl.innerHTML = product.image
     ? `<img src="${product.image}" alt="${product.title}">`
-    : `<div class="product-illus ${product.illus.theme}">
-         <div class="illus-icon">${product.illus.icon}</div>
-         <div class="illus-title">${product.illus.title}</div>
-         <div class="illus-tag">${product.illus.tag}</div>
-       </div>`;
+    : renderMiniMockup(product.mockup);
 
   document.getElementById('modalCategory').textContent = product.categoryLabel;
   document.getElementById('modalTitle').textContent = product.title;
@@ -601,23 +683,41 @@ function openQuickView(productId) {
 }
 
 // --------------------------------------------------------------------------
-// 4. Events & WhatsApp Checkout
+// 5. Events & WhatsApp Checkout
 // --------------------------------------------------------------------------
 function bindEvents() {
-  // Filter pills
-  const filterBtns = document.querySelectorAll('#categoryFilters .filter-pill');
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      setFilter(btn.getAttribute('data-filter'));
+  // Interactive Scratch Card in Hero
+  const scratchCard = document.getElementById('heroScratchCard');
+  const scratchOverlay = document.getElementById('heroScratchOverlay');
+  if (scratchCard && scratchOverlay) {
+    const toggleScratch = () => scratchOverlay.classList.toggle('revealed');
+    scratchCard.addEventListener('click', toggleScratch);
+    scratchCard.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleScratch();
+      }
+    });
+  }
+
+  // Mood Switcher tabs
+  document.querySelectorAll('.mood-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.mood-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderMood(tab.getAttribute('data-mood'));
     });
   });
 
-  // Jump filter from "Otros Eventos" cards
-  document.querySelectorAll('[data-jump-filter]').forEach(btn => {
+  document.getElementById('moodFilterBtn')?.addEventListener('click', () => {
+    setFilter(currentMood);
+    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Catalog filter pills
+  document.querySelectorAll('#categoryFilters .filter-pill').forEach(btn => {
     btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-jump-filter');
-      setFilter(target);
-      document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+      setFilter(btn.getAttribute('data-filter'));
     });
   });
 
@@ -657,7 +757,6 @@ function bindEvents() {
     }
   });
 
-  // Keyboard support on product thumbnail
   document.getElementById('catalogGrid')?.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
       const viewTrigger = e.target.closest('[data-quick-view]');

@@ -3,185 +3,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cositas para Eventos — Papelería Personalizada & Invitaciones Web</title>
-  <meta name="description" content="Papelería personalizada, juegos para fiestas e invitaciones web interactivas para matrimonios, cumpleaños, bautizos, baby showers y graduaciones.">
+  <title>Cositas para Eventos — Estudio de Papelería & Invitaciones Web</title>
+  <meta name="description" content="Estudio creativo de papelería personalizada, juegos para fiestas e invitaciones web interactivas para matrimonios, cumpleaños, bautizos y graduaciones.">
   <meta property="og:title" content="Cositas para Eventos — Papelería & Invitaciones Web">
-  <meta property="og:description" content="Diseños minimalistas y personalizados para todo tipo de eventos: invitaciones digitales con RSVP, juegos de mesa, señalética y recuerdos únicos.">
+  <meta property="og:description" content="Diseño editorial, invitaciones digitales interactivas y dinámicas únicas para celebrar a tu estilo.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <nav class="navbar" aria-label="Navegación principal">
-    <div class="container nav-container">
+  <!-- Floating Glass Navbar -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navegación principal">
       <a href="#" class="brand-logo">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Cositas para <strong>Eventos</strong></span>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">Cositas <em>para Eventos</em></span>
       </a>
 
       <ul class="nav-links">
+        <li><a href="#experiencia" class="nav-link">Estudio</a></li>
         <li><a href="#invitaciones-web" class="nav-link">Invitaciones Web</a></li>
         <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
-        <li><a href="#otros-eventos" class="nav-link">Otros Eventos</a></li>
         <li><a href="#como-funciona" class="nav-link">Cómo pedir</a></li>
       </ul>
 
       <div class="nav-actions">
         <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Abrir carrito de compras">
-          <span class="cart-icon" aria-hidden="true">🛍️</span>
-          <span class="cart-label">Carrito</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-label">Mi Carrito</span>
           <span class="cart-badge" id="cartBadge">0</span>
         </button>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- Minimalist Colorful Hero -->
-  <header class="hero">
+  <!-- Editorial Hero -->
+  <section class="hero">
+    <div class="hero-aura" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="pill-tag">✨ Matrimonios · Cumpleaños · Bautizos · Graduaciones</span>
+        <div class="eyebrow-pill">
+          <span class="pulse-dot"></span>
+          <span>Estudio Creativo · Santiago, Chile</span>
+        </div>
         <h1 class="hero-title">
-          Papelería bonita e <span class="text-gradient">invitaciones web</span> para celebrar a tu estilo.
+          Papelería de autor e <span class="serif-accent">invitaciones web</span> para celebrar bonito.
         </h1>
         <p class="hero-subtitle">
-          Creamos invitaciones digitales interactivas con RSVP en vivo, juegos para tus invitados y papelería física personalizada. Elige tus favoritos, ármalos en el carrito y personalizamos todo para tu evento.
+          Combinamos diseño editorial minimalista, juegos interactivos para tus invitados y páginas web con RSVP en tiempo real. Elige tus piezas favoritas y ármalas en tu carrito.
         </p>
 
         <div class="hero-actions">
-          <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
-          <a href="#invitaciones-web" class="btn btn-outline">Ver Invitaciones Web</a>
+          <a href="#catalogo" class="btn btn-dark">
+            <span>Explorar Catálogo</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#invitaciones-web" class="btn btn-glass">Ver Invitaciones Web</a>
         </div>
 
-        <div class="hero-highlights">
-          <div class="highlight-chip"><span class="dot dot-emerald"></span> 100% Personalizable</div>
-          <div class="highlight-chip"><span class="dot dot-coral"></span> Diseño Minimalista & Alegre</div>
-          <div class="highlight-chip"><span class="dot dot-violet"></span> Web + Papel en un solo lugar</div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>+20</strong>
+            <span>Piezas de papelería y juegos</span>
+          </div>
+          <div class="metric-sep"></div>
+          <div class="metric">
+            <strong>100%</strong>
+            <span>Personalizable por evento</span>
+          </div>
+          <div class="metric-sep"></div>
+          <div class="metric">
+            <strong>Web + Papel</strong>
+            <span>Experiencia completa</span>
+          </div>
         </div>
       </div>
 
-      <!-- Clean Visual Collage -->
-      <div class="hero-showcase" aria-hidden="true">
-        <div class="showcase-card showcase-main">
-          <img src="assets/productos/invitacion-1.png" alt="" loading="eager">
-          <span class="showcase-pill pill-emerald">Matrimonio</span>
+      <!-- Editorial Bento Visual -->
+      <div class="hero-bento">
+        <div class="bento-card bento-tall">
+          <img src="assets/productos/invitacion-1.png" alt="Invitación personalizada estilo pixel art" loading="eager">
+          <div class="bento-caption">
+            <span>Invitaciones</span>
+            <strong>Diseño a medida</strong>
+          </div>
         </div>
-        <div class="showcase-card showcase-top">
-          <img src="assets/productos/captura-amor.png" alt="" loading="eager">
-          <span class="showcase-pill pill-coral">Dinámicas</span>
-        </div>
-        <div class="showcase-card showcase-bottom">
-          <img src="assets/productos/quien-tiene-novio.png" alt="" loading="eager">
-          <span class="showcase-pill pill-violet">Juegos</span>
+        <div class="bento-stack">
+          <div class="bento-card bento-square">
+            <img src="assets/productos/sobre-itinerario.jpeg" alt="Sobre e itinerario de boda" loading="eager">
+            <div class="bento-caption">
+              <span>Papelería</span>
+              <strong>Sobre + Itinerario</strong>
+            </div>
+          </div>
+          <div class="bento-card bento-square bento-interactive" id="heroScratchCard" role="button" tabindex="0" title="Haz clic para descubrir">
+            <img src="assets/productos/quien-tiene-novio.png" alt="Juego Raspa y Gana ¿Quién tiene al novio?" loading="eager">
+            <div class="scratch-overlay" id="heroScratchOverlay">
+              <span class="scratch-shine">✨ Toca para raspar</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <!-- Interactive Web Invitations Section -->
-  <section class="section section-tinted" id="invitaciones-web">
+  <!-- Interactive Event Mood Switcher ("Entretenido") -->
+  <section class="section mood-section" id="experiencia">
     <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow eyebrow-violet">Experiencias Digitales</span>
-        <h2 class="section-title">Páginas Web de Invitaciones</h2>
-        <p class="section-subtitle">
-          No solo hacemos papelería física: diseñamos tu invitación web interactiva con confirmación RSVP, mapas, cuenta regresiva, música y muro de fotos en vivo.
+      <div class="mood-shell">
+        <div class="mood-controls">
+          <span class="kicker">Prueba nuestro estilo</span>
+          <h2 class="section-title-sm">¿Qué celebración estás imaginando?</h2>
+          <p class="mood-desc">Selecciona un tipo de evento para ver cómo adaptamos la paleta, la papelería y la invitación digital.</p>
+
+          <div class="mood-tabs" role="tablist" aria-label="Selector de estilo de evento">
+            <button type="button" class="mood-tab active" data-mood="matrimonio">Matrimonios</button>
+            <button type="button" class="mood-tab" data-mood="cumpleanos">Cumpleaños</button>
+            <button type="button" class="mood-tab" data-mood="bautizo">Bautizos & Baby</button>
+            <button type="button" class="mood-tab" data-mood="graduacion">Graduaciones</button>
+          </div>
+
+          <div class="mood-palette" id="moodPalette">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <button type="button" class="btn btn-dark btn-sm" id="moodFilterBtn">
+            Ver productos de esta categoría
+          </button>
+        </div>
+
+        <div class="mood-stage" id="moodStage">
+          <!-- Interactive editorial card preview rendered by app.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Web Invitations Showcase -->
+  <section class="section" id="invitaciones-web">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <span class="kicker">Experiencias Digitales</span>
+          <h2 class="section-title">Páginas Web de <span class="serif-accent">Invitaciones</span></h2>
+        </div>
+        <p class="section-lead">
+          Más allá del papel: diseña una invitación web interactiva con confirmación en tiempo real, mapas, música y juego de fotos en vivo.
         </p>
       </div>
 
-      <div class="web-invites-grid">
-        <!-- Web Invite 1: Matrimonio -->
-        <article class="invite-card invite-emerald">
-          <div class="invite-preview">
-            <img src="assets/demo_hero_couple.jpg" alt="Ejemplo de invitación web para matrimonio" loading="lazy">
-            <span class="invite-badge badge-emerald">Demo en vivo</span>
+      <div class="web-grid">
+        <!-- Web 1: Matrimonio -->
+        <article class="web-card">
+          <div class="web-card-media">
+            <img src="assets/demo_hero_couple.jpg" alt="Invitación Web Matrimonio" loading="lazy">
+            <span class="floating-tag tag-sage">Demo en vivo</span>
           </div>
-          <div class="invite-body">
-            <div class="invite-meta">💍 Matrimonios</div>
-            <h3>Invitación Web Matrimonio</h3>
-            <p>Cuenta regresiva, confirmación RSVP en tiempo real, restricciones alimentarias, mesa de regalos y galería interactiva.</p>
-            <div class="invite-footer">
-              <div class="price-tag">
-                <span>Desde</span>
+          <div class="web-card-body">
+            <span class="web-cat">Matrimonios</span>
+            <h3>Invitación Web Boda</h3>
+            <p>Cuenta regresiva, confirmación RSVP en vivo, restricciones alimentarias, mesa de regalos y galería.</p>
+            <div class="web-card-foot">
+              <div class="price-block">
+                <small>Desde</small>
                 <strong>$45.000 CLP</strong>
               </div>
-              <div class="invite-btns">
-                <a href="matrimonio/index.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Ver Demo ↗</a>
-                <button type="button" class="btn btn-sm btn-primary add-direct-btn" data-id="web-matrimonio">+ Carrito</button>
+              <div class="btn-pair">
+                <a href="matrimonio/index.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Demo ↗</a>
+                <button type="button" class="btn btn-dark btn-sm add-direct-btn" data-id="web-matrimonio">+ Carrito</button>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Web Invite 2: Cumpleaños -->
-        <article class="invite-card invite-coral">
-          <div class="invite-preview invite-preview-illus illus-coral">
-            <div class="illus-badge">🎂</div>
-            <div class="illus-text">¡Te invito a mi Cumple!</div>
-            <div class="illus-sub">RSVP · Música · Ubicación</div>
-            <span class="invite-badge badge-coral">Demo en vivo</span>
+        <!-- Web 2: Cumpleaños -->
+        <article class="web-card">
+          <div class="web-card-media">
+            <img src="assets/demo_closeup_smile.jpg" alt="Invitación Web Cumpleaños" loading="lazy">
+            <span class="floating-tag tag-coral">Demo en vivo</span>
           </div>
-          <div class="invite-body">
-            <div class="invite-meta">🎂 Cumpleaños & Fiestas</div>
+          <div class="web-card-body">
+            <span class="web-cat">Cumpleaños & Fiestas</span>
             <h3>Invitación Web Cumpleaños</h3>
-            <p>Ideal para cumpleaños infantiles, 30s, 40s o fiestas temáticas. Incluye lista de regalos, mapa Waze y confirmación rápida.</p>
-            <div class="invite-footer">
-              <div class="price-tag">
-                <span>Desde</span>
+            <p>Temática a elección para adultos o niños, confirmación rápida, lista de regalos y mapa Waze.</p>
+            <div class="web-card-foot">
+              <div class="price-block">
+                <small>Desde</small>
                 <strong>$35.000 CLP</strong>
               </div>
-              <div class="invite-btns">
-                <a href="cumpleanos/index.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Ver Demo ↗</a>
-                <button type="button" class="btn btn-sm btn-primary add-direct-btn" data-id="web-cumpleanos">+ Carrito</button>
+              <div class="btn-pair">
+                <a href="cumpleanos/index.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Demo ↗</a>
+                <button type="button" class="btn btn-dark btn-sm add-direct-btn" data-id="web-cumpleanos">+ Carrito</button>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Web Invite 3: Bautizos & Baby Shower -->
-        <article class="invite-card invite-sky">
-          <div class="invite-preview invite-preview-illus illus-sky">
-            <div class="illus-badge">🕊️</div>
-            <div class="illus-text">Bautizo & Baby Shower</div>
-            <div class="illus-sub">Confirmación · Lista de deseos</div>
-            <span class="invite-badge badge-sky">Personalizable</span>
+        <!-- Web 3: Bautizos & Baby Shower -->
+        <article class="web-card">
+          <div class="web-card-media">
+            <img src="assets/demo_forest_walk.jpg" alt="Invitación Web Bautizo y Baby Shower" loading="lazy">
+            <span class="floating-tag tag-sky">Personalizable</span>
           </div>
-          <div class="invite-body">
-            <div class="invite-meta">👶 Bautizos & Baby Shower</div>
+          <div class="web-card-body">
+            <span class="web-cat">Bautizos & Baby Shower</span>
             <h3>Invitación Web Bautizo / Baby</h3>
-            <p>Diseño tierno en tonos pastel con detalles de la ceremonia, padrinos, sugerencias de regalo y confirmación de asistentes.</p>
-            <div class="invite-footer">
-              <div class="price-tag">
-                <span>Desde</span>
+            <p>Estética suave en tonos pastel con detalles de ceremonia, padrinos, lista de deseos y RSVP.</p>
+            <div class="web-card-foot">
+              <div class="price-block">
+                <small>Desde</small>
                 <strong>$35.000 CLP</strong>
               </div>
-              <div class="invite-btns">
-                <button type="button" class="btn btn-sm btn-primary add-direct-btn" data-id="web-bautizo">+ Carrito</button>
+              <div class="btn-pair">
+                <button type="button" class="btn btn-dark btn-sm add-direct-btn" data-id="web-bautizo">+ Carrito</button>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Web Invite 4: Caza de Fotos en Vivo -->
-        <article class="invite-card invite-amber">
-          <div class="invite-preview invite-preview-illus illus-amber">
-            <div class="illus-badge">📸</div>
-            <div class="illus-text">Caza de Fotos en Vivo</div>
-            <div class="illus-sub">Muro QR · Ranking · Álbum</div>
-            <span class="invite-badge badge-amber">Complemento</span>
+        <!-- Web 4: Caza de Fotos en Vivo -->
+        <article class="web-card">
+          <div class="web-card-media">
+            <img src="assets/demo_sunset_tree.jpg" alt="Web Caza de Fotos en Vivo" loading="lazy">
+            <span class="floating-tag tag-plum">Juego en vivo</span>
           </div>
-          <div class="invite-body">
-            <div class="invite-meta">✨ Para cualquier evento</div>
-            <h3>Web Caza de Fotos + Álbum QR</h3>
-            <p>Tus invitados escanean el QR, cumplen misiones fotográficas durante la fiesta y compiten por likes en vivo.</p>
-            <div class="invite-footer">
-              <div class="price-tag">
-                <span>Desde</span>
+          <div class="web-card-body">
+            <span class="web-cat">Para cualquier evento</span>
+            <h3>Caza de Fotos + Álbum QR</h3>
+            <p>Tus invitados escanean el QR en su mesa, cumplen misiones fotográficas y compiten por likes.</p>
+            <div class="web-card-foot">
+              <div class="price-block">
+                <small>Desde</small>
                 <strong>$35.000 CLP</strong>
               </div>
-              <div class="invite-btns">
-                <button type="button" class="btn btn-sm btn-primary add-direct-btn" data-id="web-caza-fotos">+ Carrito</button>
+              <div class="btn-pair">
+                <button type="button" class="btn btn-dark btn-sm add-direct-btn" data-id="web-caza-fotos">+ Carrito</button>
               </div>
             </div>
           </div>
@@ -190,103 +250,68 @@
     </div>
   </section>
 
-  <!-- Main Storefront Catalog (Products from Productos/ + New Event Examples) -->
-  <section class="section" id="catalogo">
+  <!-- Main Catalog -->
+  <section class="section section-alt" id="catalogo">
     <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow eyebrow-coral">Tienda & Catálogo</span>
-        <h2 class="section-title">Papelería, Juegos y Recuerdos</h2>
-        <p class="section-subtitle">
-          Productos reales listos para personalizar con los colores, nombres y temática de tu matrimonio, cumpleaños, bautizo o celebración.
+      <div class="section-header-split">
+        <div>
+          <span class="kicker">Tienda & Colección</span>
+          <h2 class="section-title">Papelería, Juegos y <span class="serif-accent">Recuerdos</span></h2>
+        </div>
+        <p class="section-lead">
+          Explora nuestras piezas reales y ejemplos adaptables. Cada diseño se personaliza con tus colores, nombres y temática.
         </p>
       </div>
 
-      <!-- Filter & Search Bar -->
       <div class="catalog-toolbar">
-        <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Filtrar por tipo de evento">
+        <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Filtrar catálogo">
           <button type="button" class="filter-pill active" data-filter="all">Todos</button>
-          <button type="button" class="filter-pill" data-filter="matrimonio">💍 Matrimonios</button>
-          <button type="button" class="filter-pill" data-filter="cumpleanos">🎂 Cumpleaños</button>
-          <button type="button" class="filter-pill" data-filter="bautizo">👶 Bautizos & Baby</button>
-          <button type="button" class="filter-pill" data-filter="graduacion">🎓 Graduaciones</button>
-          <button type="button" class="filter-pill" data-filter="web">💻 Invitaciones Web</button>
+          <button type="button" class="filter-pill" data-filter="matrimonio">Matrimonios</button>
+          <button type="button" class="filter-pill" data-filter="cumpleanos">Cumpleaños</button>
+          <button type="button" class="filter-pill" data-filter="bautizo">Bautizos & Baby</button>
+          <button type="button" class="filter-pill" data-filter="graduacion">Graduaciones</button>
+          <button type="button" class="filter-pill" data-filter="web">Invitaciones Web</button>
         </div>
 
-        <div class="search-box">
-          <label for="catalogSearch" class="sr-only">Buscar producto</label>
+        <div class="search-wrap">
+          <label for="catalogSearch" class="sr-only">Buscar en el catálogo</label>
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input type="search" id="catalogSearch" class="search-input" placeholder="Buscar tarjeta, juego, cartel...">
         </div>
       </div>
 
-      <!-- Product Grid (rendered dynamically by app.js) -->
       <div class="catalog-grid" id="catalogGrid"></div>
 
       <div class="empty-state" id="emptyState" hidden>
-        <p>No encontramos productos con ese filtro. Prueba con otra categoría o término de búsqueda.</p>
-        <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">Ver todos los productos</button>
+        <p>No encontramos piezas con ese filtro.</p>
+        <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">Ver todo el catálogo</button>
       </div>
     </div>
   </section>
 
-  <!-- Adaptable Examples Banner for Other Events -->
-  <section class="section section-tinted" id="otros-eventos">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow eyebrow-emerald">Adaptable a tu Celebración</span>
-        <h2 class="section-title">¿Planeas otro tipo de evento?</h2>
-        <p class="section-subtitle">
-          Todo lo que ves en matrimonio lo adaptamos con ilustraciones, colores y textos nuevos para tu evento.
-        </p>
-      </div>
-
-      <div class="events-banner-grid">
-        <div class="event-type-card card-coral">
-          <div class="event-emoji">🎂</div>
-          <h3>Cumpleaños</h3>
-          <p>Invitaciones web temáticas, cartas coleccionables con IA, tazos retro, banderines, toppers y juegos de trivia del festejado.</p>
-          <button type="button" class="btn-link" data-jump-filter="cumpleanos">Ver ejemplos de Cumpleaños →</button>
-        </div>
-
-        <div class="event-type-card card-sky">
-          <div class="event-emoji">👶</div>
-          <h3>Bautizos & Baby Shower</h3>
-          <p>Estampitas y recuerdos, cuadros de huellas, etiquetas para botellitas o dulces, bingo de bebé e invitaciones web en tonos pastel.</p>
-          <button type="button" class="btn-link" data-jump-filter="bautizo">Ver ejemplos de Bautizo →</button>
-        </div>
-
-        <div class="event-type-card card-violet">
-          <div class="event-emoji">🎓</div>
-          <h3>Graduaciones & Galas</h3>
-          <p>Pases VIP personalizados, números de mesa elegantes, carteles de bienvenida, retos de pista y muro de fotos QR en vivo.</p>
-          <button type="button" class="btn-link" data-jump-filter="graduacion">Ver ejemplos de Graduación →</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
+  <!-- Process -->
   <section class="section" id="como-funciona">
     <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow eyebrow-amber">Simple y Rápido</span>
-        <h2 class="section-title">¿Cómo hacer tu pedido?</h2>
+      <div class="section-header-center">
+        <span class="kicker">Proceso Simple</span>
+        <h2 class="section-title">De la idea a tu mesa en <span class="serif-accent">tres pasos</span></h2>
       </div>
 
       <div class="steps-grid">
         <div class="step-card">
-          <span class="step-num step-coral">1</span>
-          <h3>Arma tu carrito</h3>
-          <p>Agrega las invitaciones web, juegos o papelería que quieras para tu celebración.</p>
+          <span class="step-index">01</span>
+          <h3>Arma tu selección</h3>
+          <p>Agrega al carrito las invitaciones web, juegos de mesa o señalética que quieras combinar.</p>
         </div>
         <div class="step-card">
-          <span class="step-num step-emerald">2</span>
-          <h3>Envía por WhatsApp</h3>
-          <p>Desde el carrito envías el detalle con tu tipo de evento y fecha estimada en un clic.</p>
+          <span class="step-index">02</span>
+          <h3>Envía tu pedido por WhatsApp</h3>
+          <p>Con un clic nos llega el detalle completo, el tipo de evento y tu paleta o fecha estimada.</p>
         </div>
         <div class="step-card">
-          <span class="step-num step-violet">3</span>
-          <h3>Personalizamos juntos</h3>
-          <p>Adaptamos colores, nombres, textos e ilustraciones a tu gusto antes de imprimir o publicar.</p>
+          <span class="step-index">03</span>
+          <h3>Diseñamos a tu medida</h3>
+          <p>Adaptamos ilustraciones, textos y colores a tu gusto antes de imprimir o publicar tu web.</p>
         </div>
       </div>
     </div>
@@ -296,11 +321,11 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <div class="brand-logo footer-brand">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span>Cositas para <strong>Eventos</strong></span>
+        <div class="brand-logo">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Cositas <em>para Eventos</em></span>
         </div>
-        <p class="footer-note">Papelería personalizada, juegos e invitaciones web para celebrar momentos únicos.</p>
+        <p class="footer-note">Papelería personalizada, juegos e invitaciones web · cositaspaeventos.cl</p>
       </div>
       <div class="footer-links">
         <a href="matrimonio/index.html" target="_blank" rel="noopener">Demo Matrimonio</a>
@@ -308,12 +333,9 @@
         <a href="#catalogo">Catálogo</a>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <p>© 2026 Cositas para Eventos — cositaspaeventos.cl</p>
-    </div>
   </footer>
 
-  <!-- Quick View Product Modal (<dialog>) -->
+  <!-- Quick View Modal (<dialog>) -->
   <dialog id="productModal" class="modal-dialog" aria-labelledby="modalTitle">
     <div class="modal-card">
       <button type="button" class="modal-close" id="closeModalBtn" aria-label="Cerrar vista rápida">✕</button>
@@ -329,7 +351,7 @@
               <span id="modalUnit"></span>
               <strong id="modalPrice"></strong>
             </div>
-            <button type="button" class="btn btn-primary" id="modalAddBtn">Agregar al carrito</button>
+            <button type="button" class="btn btn-dark" id="modalAddBtn">Agregar al carrito</button>
           </div>
         </div>
       </div>
@@ -341,26 +363,24 @@
     <div class="cart-panel">
       <div class="cart-header">
         <div>
-          <h2 id="cartTitle">Tu Carrito</h2>
-          <p class="cart-subtitle" id="cartSubtitle">0 productos seleccionados</p>
+          <h2 id="cartTitle">Tu Selección</h2>
+          <p class="cart-subtitle" id="cartSubtitle">0 productos</p>
         </div>
         <button type="button" class="modal-close" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
       </div>
 
-      <div class="cart-items" id="cartItemsContainer">
-        <!-- Rendered by app.js -->
-      </div>
+      <div class="cart-items" id="cartItemsContainer"></div>
 
       <div class="cart-footer" id="cartFooter">
         <div class="cart-meta-inputs">
           <div class="input-group">
             <label for="cartEventType">Tipo de evento</label>
             <select id="cartEventType" class="form-select">
-              <option value="Matrimonio">💍 Matrimonio</option>
-              <option value="Cumpleaños">🎂 Cumpleaños</option>
-              <option value="Bautizo / Baby Shower">👶 Bautizo / Baby Shower</option>
-              <option value="Graduación / Gala">🎓 Graduación / Gala</option>
-              <option value="Otro evento">✨ Otro evento</option>
+              <option value="Matrimonio">Matrimonio</option>
+              <option value="Cumpleaños">Cumpleaños</option>
+              <option value="Bautizo / Baby Shower">Bautizo / Baby Shower</option>
+              <option value="Graduación / Gala">Graduación / Gala</option>
+              <option value="Otro evento">Otro evento</option>
             </select>
           </div>
           <div class="input-group">
@@ -375,8 +395,8 @@
         </div>
 
         <div class="cart-actions">
-          <button type="button" class="btn btn-primary btn-block" id="checkoutWhatsappBtn">
-            💬 Pedir por WhatsApp
+          <button type="button" class="btn btn-dark btn-block" id="checkoutWhatsappBtn">
+            Pedir por WhatsApp
           </button>
           <button type="button" class="btn btn-ghost btn-sm" id="clearCartBtn">
             Vaciar carrito
@@ -386,7 +406,6 @@
     </div>
   </dialog>
 
-  <!-- Toast notification -->
   <div class="toast" id="cartToast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
