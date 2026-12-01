@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda & Carrito — Cositas para Eventos</title>
+  <meta name="description" content="Catálogo completo de papelería personalizada, juegos para fiestas e invitaciones web para matrimonios, cumpleaños, bautizos y graduaciones.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tienda.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">✨</div>
+        <span>Cositas para <span class="brand-highlight">Eventos</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Inicio</a></li>
+        <li><a href="index.html#demo-matrimonio" class="nav-link">Matrimonio</a></li>
+        <li><a href="cumpleanos/index.html" class="nav-link">Cumpleaños</a></li>
+        <li><a href="index.html#cotizador" class="nav-link">Cotizador</a></li>
+        <li><a href="tienda.html" class="nav-link active">🛍️ Tienda</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary" id="openCartBtn">
+          🛍️ Carrito (<span id="cartBadge">0</span>)
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Store Header -->
+  <header class="store-header">
+    <div class="container">
+      <div class="badge-tag">
+        <span>🛍️ Catálogo Completo & Carrito de Compras</span>
+      </div>
+      <h1 class="hero-title" style="font-size: clamp(2rem, 4vw, 3rem);">
+        Elige tus <span class="brand-highlight">Cositas para Eventos</span>
+      </h1>
+      <p class="hero-subtitle" style="margin-bottom: 0;">
+        Papelería personalizada, juegos de mesa e invitaciones web para matrimonios, cumpleaños, bautizos y graduaciones. Agrega tus favoritos al carrito y envíanos tu pedido por WhatsApp.
+      </p>
+    </div>
+  </header>
+
+  <!-- Catalog Toolbar & Grid -->
+  <section class="store-section">
+    <div class="container">
+      <div class="store-toolbar">
+        <div class="category-tabs" id="categoryFilters" style="margin-bottom: 0;">
+          <button type="button" class="tab-btn active" data-filter="all">🌟 Todos</button>
+          <button type="button" class="tab-btn" data-filter="matrimonio">💍 Matrimonios</button>
+          <button type="button" class="tab-btn" data-filter="cumpleanos">🎂 Cumpleaños</button>
+          <button type="button" class="tab-btn" data-filter="bautizo">👶 Bautizos & Baby</button>
+          <button type="button" class="tab-btn" data-filter="graduacion">🎓 Graduaciones</button>
+          <button type="button" class="tab-btn" data-filter="web">💻 Invitaciones Web</button>
+        </div>
+
+        <div class="store-search-wrap">
+          <label for="catalogSearch" class="sr-only">Buscar producto</label>
+          <input type="search" id="catalogSearch" class="form-control store-search" placeholder="🔍 Buscar producto...">
+        </div>
+      </div>
+
+      <div class="store-grid" id="catalogGrid"></div>
+
+      <div class="store-empty" id="emptyState" hidden>
+        <p>No encontramos productos con ese filtro.</p>
+        <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">Ver todos los productos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">✨ Cositas para Eventos</div>
+      <p style="margin-bottom: 14px;">Papelería personalizada, juegos e invitaciones web para celebrar momentos únicos.</p>
+      <p>© 2026 Cositas para Eventos — cositaspaeventos.cl</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal (<dialog>) -->
+  <dialog id="productModal" class="dark-dialog" aria-labelledby="modalTitle">
+    <div class="dark-modal-card">
+      <button type="button" class="dark-close" id="closeModalBtn" aria-label="Cerrar">✕</button>
+      <div class="dark-modal-grid">
+        <div class="dark-modal-media" id="modalMedia"></div>
+        <div>
+          <span class="section-tag" id="modalCategory" style="margin-bottom: 8px; display: inline-block;"></span>
+          <h3 id="modalTitle" style="font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 10px;"></h3>
+          <p id="modalDesc" style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px;"></p>
+          <ul id="modalFeatures" class="feature-list" style="margin-bottom: 20px;"></ul>
+          <div class="card-footer" style="padding-top: 14px; border-top: 1px solid var(--border-light);">
+            <div class="card-price">
+              <span id="modalUnit"></span>
+              <strong id="modalPrice"></strong>
+            </div>
+            <button type="button" class="btn btn-primary" id="modalAddBtn">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Shopping Cart Drawer (<dialog>) -->
+  <dialog id="cartDrawer" class="dark-drawer" aria-labelledby="cartTitle">
+    <div class="dark-drawer-panel">
+      <div class="dark-drawer-header">
+        <div>
+          <h2 id="cartTitle" style="font-family: var(--font-display); font-size: 1.35rem;">🛍️ Tu Carrito</h2>
+          <p id="cartSubtitle" style="font-size: 0.85rem; color: var(--text-muted);">0 productos</p>
+        </div>
+        <button type="button" class="dark-close" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="dark-drawer-items" id="cartItemsContainer"></div>
+
+      <div class="dark-drawer-footer" id="cartFooter">
+        <div style="display: grid; gap: 10px; margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="cartEventType">Tipo de evento</label>
+            <select id="cartEventType" class="form-control">
+              <option value="Matrimonio">💍 Matrimonio</option>
+              <option value="Cumpleaños">🎂 Cumpleaños</option>
+              <option value="Bautizo / Baby Shower">👶 Bautizo / Baby Shower</option>
+              <option value="Graduación / Gala">🎓 Graduación / Gala</option>
+              <option value="Otro evento">✨ Otro evento</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cartEventNotes">Temática / Fecha (opcional)</label>
+            <input type="text" id="cartEventNotes" class="form-control" placeholder="Ej: Noviembre 2026, tonos salvia y dorado">
+          </div>
+        </div>
+
+        <div class="summary-total-row" style="margin-bottom: 14px;">
+          <span style="color: var(--text-muted);">Total estimado</span>
+          <strong class="total-amount" id="cartTotal">$0 CLP</strong>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="checkoutWhatsappBtn" style="width: 100%; margin-bottom: 8px;">
+          💬 Pedir por WhatsApp
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="clearCartBtn" style="width: 100%;">
+          Vaciar carrito
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="store-toast" id="cartToast" role="status" aria-live="polite"></div>
+
+  <script src="tienda.js"></script>
+</body>
+</html>
