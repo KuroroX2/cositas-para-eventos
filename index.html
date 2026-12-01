@@ -41,72 +41,99 @@
     </nav>
   </header>
 
-  <!-- Editorial Hero -->
-  <section class="hero">
-    <div class="hero-aura" aria-hidden="true"></div>
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow-pill">
-          <span class="pulse-dot"></span>
-          <span>Estudio Creativo · Santiago, Chile</span>
-        </div>
-        <h1 class="hero-title">
-          Papelería de autor e <span class="serif-accent">invitaciones web</span> para celebrar bonito.
-        </h1>
-        <p class="hero-subtitle">
-          Combinamos diseño editorial minimalista, juegos interactivos para tus invitados y páginas web con RSVP en tiempo real. Elige tus piezas favoritas y ármalas en tu carrito.
-        </p>
+  <!-- Impactful Modern Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
 
-        <div class="hero-actions">
-          <a href="#catalogo" class="btn btn-dark">
-            <span>Explorar Catálogo</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
-          <a href="#invitaciones-web" class="btn btn-glass">Ver Invitaciones Web</a>
+    <div class="container hero-banner-inner">
+      <div class="hero-banner-top">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            <span>Matrimonios · Cumpleaños · Bautizos · Graduaciones</span>
+          </div>
+          <h1 class="hero-title">
+            Tu evento merece <span class="serif-accent">diseño inolvidable</span> en web y papel.
+          </h1>
+          <p class="hero-subtitle">
+            Invitaciones web interactivas con confirmación en vivo, juegos que encienden la fiesta y papelería personalizada hecha a tu medida.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-accent">
+              <span>Explorar Catálogo</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="#invitaciones-web" class="btn btn-banner-ghost">Ver Invitaciones Web</a>
+          </div>
         </div>
 
-        <div class="hero-metrics">
-          <div class="metric">
+        <div class="hero-stats-card">
+          <div class="stat-row">
             <strong>+20</strong>
-            <span>Piezas de papelería y juegos</span>
+            <span>Productos reales listos para personalizar</span>
           </div>
-          <div class="metric-sep"></div>
-          <div class="metric">
-            <strong>100%</strong>
-            <span>Personalizable por evento</span>
-          </div>
-          <div class="metric-sep"></div>
-          <div class="metric">
+          <div class="stat-row">
             <strong>Web + Papel</strong>
-            <span>Experiencia completa</span>
+            <span>Invitaciones digitales con RSVP + papelería física</span>
+          </div>
+          <div class="stat-row">
+            <strong>Todo Evento</strong>
+            <span>Bodas, cumpleaños, bautizos y graduaciones</span>
           </div>
         </div>
       </div>
 
-      <!-- Editorial Bento Visual -->
-      <div class="hero-bento">
-        <div class="bento-card bento-tall">
-          <img src="assets/productos/invitacion-1.png" alt="Invitación personalizada estilo pixel art" loading="eager">
-          <div class="bento-caption">
-            <span>Invitaciones</span>
-            <strong>Diseño a medida</strong>
+      <!-- Banner Product Showcase Strip -->
+      <div class="banner-strip" aria-label="Productos destacados">
+        <article class="banner-item" data-banner-id="invitacion-fisica" role="button" tabindex="0">
+          <img src="assets/productos/invitacion-1.png" alt="Invitaciones personalizadas" loading="eager">
+          <div class="banner-item-meta">
+            <span>Papelería</span>
+            <strong>Invitaciones a medida</strong>
           </div>
-        </div>
-        <div class="bento-stack">
-          <div class="bento-card bento-square">
-            <img src="assets/productos/sobre-itinerario.jpeg" alt="Sobre e itinerario de boda" loading="eager">
-            <div class="bento-caption">
-              <span>Papelería</span>
-              <strong>Sobre + Itinerario</strong>
-            </div>
+        </article>
+
+        <article class="banner-item" data-banner-id="sobre-itinerario" role="button" tabindex="0">
+          <img src="assets/productos/sobre-itinerario.jpeg" alt="Sobre e itinerario de evento" loading="eager">
+          <div class="banner-item-meta">
+            <span>Programa</span>
+            <strong>Sobre + Itinerario</strong>
           </div>
-          <div class="bento-card bento-square bento-interactive" id="heroScratchCard" role="button" tabindex="0" title="Haz clic para descubrir">
-            <img src="assets/productos/quien-tiene-novio.png" alt="Juego Raspa y Gana ¿Quién tiene al novio?" loading="eager">
-            <div class="scratch-overlay" id="heroScratchOverlay">
-              <span class="scratch-shine">✨ Toca para raspar</span>
-            </div>
+        </article>
+
+        <article class="banner-item" data-banner-id="captura-amor-qr" role="button" tabindex="0">
+          <img src="assets/productos/captura-amor.png" alt="Captura el Amor QR y desafíos" loading="eager">
+          <div class="banner-item-meta">
+            <span>Dinámica QR</span>
+            <strong>Caza de Fotos</strong>
           </div>
-        </div>
+        </article>
+
+        <article class="banner-item" data-banner-id="quien-tiene-novio" role="button" tabindex="0">
+          <img src="assets/productos/quien-tiene-novio.png" alt="Raspa y Gana ¿Quién tiene al novio?" loading="eager">
+          <div class="banner-item-meta">
+            <span>Juego en mesa</span>
+            <strong>Raspa y Gana</strong>
+          </div>
+        </article>
+
+        <article class="banner-item" data-banner-id="kit-resaca" role="button" tabindex="0">
+          <img src="assets/productos/kit-resaca.jpeg" alt="Kit anti-resaca personalizado" loading="eager">
+          <div class="banner-item-meta">
+            <span>Recuerdos</span>
+            <strong>Kit Anti-Resaca</strong>
+          </div>
+        </article>
+
+        <article class="banner-item" data-banner-id="numeros-mesa" role="button" tabindex="0">
+          <img src="assets/productos/mesa-1.png" alt="Números de mesa botánicos" loading="eager">
+          <div class="banner-item-meta">
+            <span>Señalética</span>
+            <strong>Números de Mesa</strong>
+          </div>
+        </article>
       </div>
     </div>
   </section>

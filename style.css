@@ -8,28 +8,28 @@
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
 
-  /* Editorial Surfaces */
-  --bg: #faf9f6;
-  --bg-alt: #f3efe9;
+  /* High-Contrast Modern Surfaces */
+  --bg: #ffffff;
+  --bg-alt: #f4f6f9;
   --surface: #ffffff;
-  --ink: #18181b;
-  --ink-muted: #52525b;
-  --ink-soft: #71717a;
-  --border: rgba(24, 24, 27, 0.08);
-  --border-strong: rgba(24, 24, 27, 0.16);
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --ink-soft: #64748b;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
 
-  /* Curated Color Accents */
-  --rose: #e11d48;
+  /* Impactful Modern Accents */
+  --rose: #f43f5e;
   --rose-soft: #fff1f2;
-  --sage: #2f6f5e;
-  --sage-soft: #ecf5f2;
-  --coral: #d95d39;
-  --coral-soft: #fdf2ee;
-  --sky: #0284c7;
+  --sage: #10b981;
+  --sage-soft: #ecfdf5;
+  --coral: #f97316;
+  --coral-soft: #fff7ed;
+  --sky: #0ea5e9;
   --sky-soft: #f0f9ff;
-  --plum: #7c3aed;
+  --plum: #8b5cf6;
   --plum-soft: #f5f3ff;
-  --gold: #b78a41;
+  --gold: #eab308;
 
   --radius-sm: 12px;
   --radius-md: 18px;
@@ -263,30 +263,57 @@ img {
 }
 
 /* ==========================================================================
-   HERO
+   IMPACTFUL MODERN HERO BANNER
    ========================================================================== */
-.hero {
+.site-header {
+  background: #09090b;
+  padding-top: 14px;
+}
+
+.hero-banner {
   position: relative;
-  padding: 56px 0 80px;
+  background: #09090b;
+  color: #ffffff;
+  padding: 52px 0 64px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.hero-aura {
+.hero-glow {
   position: absolute;
-  inset: -60px 0 auto 0;
-  height: 520px;
-  background:
-    radial-gradient(circle at 18% 25%, rgba(217, 93, 57, 0.11), transparent 45%),
-    radial-gradient(circle at 78% 20%, rgba(124, 58, 237, 0.09), transparent 42%),
-    radial-gradient(circle at 52% 75%, rgba(47, 111, 94, 0.09), transparent 48%);
+  border-radius: 50%;
+  filter: blur(90px);
   pointer-events: none;
-  z-index: -1;
+  opacity: 0.5;
 }
 
-.hero-grid {
+.hero-glow-1 {
+  width: 460px;
+  height: 460px;
+  top: -120px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.45), transparent 70%);
+}
+
+.hero-glow-2 {
+  width: 520px;
+  height: 520px;
+  top: -80px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.42), transparent 70%);
+}
+
+.hero-banner-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-banner-top {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 52px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
   align-items: center;
+  margin-bottom: 44px;
 }
 
 .eyebrow-pill {
@@ -295,163 +322,177 @@ img {
   gap: 8px;
   padding: 6px 14px;
   border-radius: var(--radius-full);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--ink-muted);
-  margin-bottom: 22px;
-  box-shadow: var(--shadow-soft);
+  color: #e2e8f0;
+  margin-bottom: 20px;
 }
 
 .pulse-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--sage);
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
 }
 
 .hero-title {
-  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  font-size: clamp(2.4rem, 4.4vw, 3.65rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.03em;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  color: #ffffff;
+}
+
+.hero-banner .serif-accent {
+  background: linear-gradient(120deg, #fb7185, #fb923c, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .hero-subtitle {
   font-size: 1.04rem;
-  color: var(--ink-muted);
-  max-width: 530px;
-  margin-bottom: 30px;
+  color: #cbd5e1;
+  max-width: 540px;
+  margin-bottom: 28px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 36px;
 }
 
-.hero-metrics {
+.btn-accent {
+  background: linear-gradient(135deg, #f43f5e, #8b5cf6);
+  color: #ffffff;
+  box-shadow: 0 12px 28px -8px rgba(244, 63, 94, 0.55);
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -8px rgba(139, 92, 246, 0.65);
+}
+
+.btn-banner-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.btn-banner-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+.hero-stats-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.stat-row {
   display: flex;
-  align-items: center;
-  gap: 22px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.metric strong {
-  display: block;
-  font-size: 1.1rem;
+.stat-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.stat-row strong {
+  font-size: 1.25rem;
   font-weight: 700;
+  color: #ffffff;
 }
 
-.metric span {
-  font-size: 0.8rem;
-  color: var(--ink-soft);
+.stat-row span {
+  font-size: 0.84rem;
+  color: #94a3b8;
 }
 
-.metric-sep {
-  width: 1px;
-  height: 28px;
-  background: var(--border-strong);
-}
-
-/* Hero Bento */
-.hero-bento {
+/* Product Showcase Strip inside Hero Banner */
+.banner-strip {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: repeat(6, 1fr);
   gap: 14px;
 }
 
-.bento-stack {
-  display: grid;
-  gap: 14px;
-}
-
-.bento-card {
+.banner-item {
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
+  aspect-ratio: 3 / 4;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
 }
 
-.bento-tall {
-  height: 394px;
+.banner-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
-.bento-square {
-  height: 190px;
-}
-
-.bento-card img {
+.banner-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s var(--ease);
 }
 
-.bento-card:hover img {
-  transform: scale(1.04);
+.banner-item:hover img {
+  transform: scale(1.06);
 }
 
-.bento-caption {
+.banner-item-meta {
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(10px);
+  inset: auto 0 0 0;
+  padding: 28px 12px 12px;
+  background: linear-gradient(to top, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.55) 60%, transparent 100%);
   display: flex;
   flex-direction: column;
 }
 
-.bento-caption span {
-  font-size: 0.7rem;
+.banner-item-meta span {
+  font-size: 0.66rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-soft);
-  font-weight: 700;
+  color: #fb7185;
 }
 
-.bento-caption strong {
-  font-size: 0.88rem;
-  color: var(--ink);
-}
-
-/* Interactive Scratch Card in Hero */
-.bento-interactive {
-  cursor: pointer;
-}
-
-.scratch-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #d4d4d8 0%, #f4f4f5 50%, #d4d4d8 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
-}
-
-.scratch-overlay.revealed {
-  opacity: 0;
-  transform: scale(1.08);
-  pointer-events: none;
-}
-
-.scratch-shine {
-  padding: 8px 14px;
-  border-radius: var(--radius-full);
-  background: rgba(24, 24, 27, 0.86);
+.banner-item-meta strong {
+  font-size: 0.84rem;
   color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 600;
-  box-shadow: var(--shadow-soft);
+  line-height: 1.2;
+}
+
+@media (max-width: 1024px) {
+  .hero-banner-top {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .banner-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* ==========================================================================

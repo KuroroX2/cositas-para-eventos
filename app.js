@@ -686,19 +686,17 @@ function openQuickView(productId) {
 // 5. Events & WhatsApp Checkout
 // --------------------------------------------------------------------------
 function bindEvents() {
-  // Interactive Scratch Card in Hero
-  const scratchCard = document.getElementById('heroScratchCard');
-  const scratchOverlay = document.getElementById('heroScratchOverlay');
-  if (scratchCard && scratchOverlay) {
-    const toggleScratch = () => scratchOverlay.classList.toggle('revealed');
-    scratchCard.addEventListener('click', toggleScratch);
-    scratchCard.addEventListener('keydown', e => {
+  // Hero Banner Product Showcase Strip
+  document.querySelectorAll('[data-banner-id]').forEach(card => {
+    const id = card.getAttribute('data-banner-id');
+    card.addEventListener('click', () => openQuickView(id));
+    card.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggleScratch();
+        openQuickView(id);
       }
     });
-  }
+  });
 
   // Mood Switcher tabs
   document.querySelectorAll('.mood-tab').forEach(tab => {
