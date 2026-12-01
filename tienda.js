@@ -62,7 +62,7 @@ const CATALOG = [
     tags: ['matrimonio'],
     price: 1800,
     unit: 'Por unidad (mín. 20)',
-    image: 'assets/productos/invitacion-1.png',
+    image: '/assets/productos/invitacion-1.png',
     desc: 'Tarjeta de invitación impresa en papel texturado de alto gramaje, ilustración a medida y código de pase.',
     features: ['Papel premium 300g', 'Personalizada con nombres y código de pase', 'Adaptable a otros estilos y eventos']
   },
@@ -74,7 +74,7 @@ const CATALOG = [
     tags: ['matrimonio'],
     price: 2200,
     unit: 'Por unidad (mín. 20)',
-    image: 'assets/productos/sobre-itinerario.jpeg',
+    image: '/assets/productos/sobre-itinerario.jpeg',
     desc: 'Sobre con tarjeta de itinerario ilustrada paso a paso para que tus invitados no se pierdan ningún momento.',
     features: ['Sobre calado o clásico incluido', 'Íconos personalizados de horarios', 'Ideal para ceremonias y recepción']
   },
@@ -86,7 +86,7 @@ const CATALOG = [
     tags: ['matrimonio', 'cumpleanos', 'graduacion'],
     price: 18000,
     unit: 'Pack 30 tarjetas',
-    image: 'assets/productos/desafio-fotos-frente.png',
+    image: '/assets/productos/desafio-fotos-frente.png',
     desc: 'Tarjetas doble cara con retos fotográficos divertidos para repartir en cada mesa durante la celebración.',
     features: ['Impresión frente y reverso', 'Retos personalizables por evento', 'Fomenta la participación de todos']
   },
@@ -98,7 +98,7 @@ const CATALOG = [
     tags: ['matrimonio'],
     price: 14000,
     unit: 'Set de 2 láminas',
-    image: 'assets/productos/captura-amor.png',
+    image: '/assets/productos/captura-amor.png',
     desc: 'Láminas con código QR para subir fotos y lista de 12 desafíos fotográficos con premio al más votado.',
     features: ['Incluye QR funcional de tu álbum', '12 desafíos editables', 'Formato ideal para portarretratos']
   },
@@ -110,7 +110,7 @@ const CATALOG = [
     tags: ['matrimonio', 'graduacion'],
     price: 16000,
     unit: 'Set de 10 mesas',
-    image: 'assets/productos/mesa-1.png',
+    image: '/assets/productos/mesa-1.png',
     desc: 'Tarjetas numeradas para identificar cada mesa con tipografía elegante y detalles en acuarela verde.',
     features: ['Numeración del 1 en adelante', 'Cartulina rígida 300g', 'Personalizable con nombres']
   },
@@ -122,7 +122,7 @@ const CATALOG = [
     tags: ['matrimonio', 'graduacion'],
     price: 22000,
     unit: 'Lámina gran formato',
-    image: 'assets/productos/busca-tu-mesa.jpeg',
+    image: '/assets/productos/busca-tu-mesa.jpeg',
     desc: 'Organizador visual de mesas para recibir a tus invitados en la entrada del salón con claridad y estilo.',
     features: ['Listado ordenado por mesa o apellido', 'Diseño a juego con los números de mesa', 'Listo para enmarcar o caballete']
   },
@@ -134,7 +134,7 @@ const CATALOG = [
     tags: ['matrimonio'],
     price: 24000,
     unit: 'Pack 40 tarjetas',
-    image: 'assets/productos/quien-tiene-novio.png',
+    image: '/assets/productos/quien-tiene-novio.png',
     desc: 'Divertido juego raspa y gana para sorprender a los invitados durante el banquete o la fiesta.',
     features: ['Incluye stickers raspables colocados', 'Versión novio y novia', 'Premio sorpresa customizable']
   },
@@ -146,7 +146,7 @@ const CATALOG = [
     tags: ['matrimonio'],
     price: 24000,
     unit: 'Pack 40 tarjetas',
-    image: 'assets/productos/quien-tiene-novia.png',
+    image: '/assets/productos/quien-tiene-novia.png',
     desc: 'Versión novia del juego raspa y gana para repartir entre los invitados y premiar al ganador.',
     features: ['Stickers raspables incluidos', 'Personalizable con foto o ilustración', 'Ideal para combinar con la versión novio']
   },
@@ -158,7 +158,7 @@ const CATALOG = [
     tags: ['matrimonio', 'cumpleanos'],
     price: 15000,
     unit: 'Pack 40 tarjetas',
-    image: 'assets/productos/encuentra-invitado.jpg',
+    image: '/assets/productos/encuentra-invitado.jpg',
     desc: 'Dinámica rompehielos donde los invitados deben conversar entre sí para completar el tablero.',
     features: ['Consignas personalizables', 'Ideal para cóctel o sobremesa', 'Diseño limpio y fácil de leer']
   },
@@ -170,7 +170,7 @@ const CATALOG = [
     tags: ['matrimonio', 'bautizo'],
     price: 18000,
     unit: 'Pack 30 conos',
-    image: 'assets/productos/cono-petalos.jpeg',
+    image: '/assets/productos/cono-petalos.jpeg',
     desc: 'Conos armados y personalizados con nombres y fecha para la salida de la ceremonia.',
     features: ['Papel texturado resistente', 'Listos para rellenar', 'Personalización con iniciales']
   },
@@ -182,7 +182,7 @@ const CATALOG = [
     tags: ['matrimonio', 'cumpleanos'],
     price: 12000,
     unit: 'Pack 40 etiquetas',
-    image: 'assets/productos/etiqueta-pantuflas.png',
+    image: '/assets/productos/etiqueta-pantuflas.png',
     desc: 'Tags o fajas personalizadas para entregar pantuflas cómodas en la pista de baile.',
     features: ['Frases divertidas a elección', 'Troqueladas o en cinta', 'Colores combinables con tu evento']
   },
@@ -194,7 +194,7 @@ const CATALOG = [
     tags: ['matrimonio', 'cumpleanos'],
     price: 25000,
     unit: 'Pack 25 sobres/etiquetas',
-    image: 'assets/productos/kit-resaca.jpeg',
+    image: '/assets/productos/kit-resaca.jpeg',
     desc: 'Sobres kraft con sello de lacre e ilustración para armar el kit de recuperación post-fiesta.',
     features: ['Diseño personalizado con nombres', 'Tamaño ideal para analgésicos y dulces', 'Acabado prolijo y divertido']
   },
@@ -206,7 +206,7 @@ const CATALOG = [
     tags: ['matrimonio', 'bautizo'],
     price: 28000,
     unit: 'Pack 40 unidades',
-    image: 'assets/productos/sopla-burbujas.jpeg',
+    image: '/assets/productos/sopla-burbujas.jpeg',
     desc: 'Tarjetas de agradecimiento con espacio para burbujero, perfectas para la salida de los novios.',
     features: ['Incluye diseño personalizado', 'Ideal para fotos mágicas al aire libre', 'Adaptable a bautizos y cumpleaños']
   },
@@ -218,7 +218,7 @@ const CATALOG = [
     tags: ['matrimonio', 'bautizo'],
     price: 16000,
     unit: 'Lámina + cartel guía',
-    image: 'assets/productos/deja-tu-huella.png',
+    image: '/assets/productos/deja-tu-huella.png',
     desc: 'Árbol de huellas con instrucciones para que cada invitado deje su marca y recuerdo imborrable.',
     features: ['Papel artístico de alto gramaje', 'Cartel de instrucciones incluido', 'Adaptable a bautizos y baby shower']
   },
@@ -230,7 +230,7 @@ const CATALOG = [
     tags: ['matrimonio'],
     price: 9500,
     unit: 'Lámina A4 / A3',
-    image: 'assets/productos/abraza-arbol.png',
+    image: '/assets/productos/abraza-arbol.png',
     desc: 'Cartel botánico con humor para decorar jardines o zonas de descanso al aire libre.',
     features: ['Impresión en papel rígido', 'Colores vibrantes y nítidos', 'Ideal para bodas campestres']
   },
@@ -242,7 +242,7 @@ const CATALOG = [
     tags: ['matrimonio', 'graduacion'],
     price: 8500,
     unit: 'Lámina A4',
-    image: 'assets/productos/rincon-fumador.png',
+    image: '/assets/productos/rincon-fumador.png',
     desc: 'Señalética amable y estética para delimitar la zona de fumadores manteniendo la armonía visual.',
     features: ['Tipografía elegante', 'Personalizable con nombres y fecha', 'Listo para marco o atril']
   },
@@ -254,7 +254,7 @@ const CATALOG = [
     tags: ['matrimonio', 'cumpleanos', 'bautizo'],
     price: 9500,
     unit: 'Lámina A4',
-    image: 'assets/productos/fotos-recuerdo.png',
+    image: '/assets/productos/fotos-recuerdo.png',
     desc: 'Guía visual para tu estación de cámara instantánea y libro de dedicatorias.',
     features: ['Pasos claros para invitados', 'Estilo botánico minimalista', 'Compatible con Polaroid / Instax']
   },
@@ -266,7 +266,7 @@ const CATALOG = [
     tags: ['matrimonio', 'cumpleanos', 'graduacion'],
     price: 11000,
     unit: 'Lámina para barra',
-    image: 'assets/productos/carta-bar.png',
+    image: '/assets/productos/carta-bar.png',
     desc: 'Menú de cócteles y tragos personalizado para lucir en la barra libre de tu evento.',
     features: ['Lista de tragos 100% editable', 'Diseño limpio fácil de leer de noche', 'Personalizable con tu temática']
   },
@@ -278,7 +278,7 @@ const CATALOG = [
     tags: ['matrimonio', 'cumpleanos', 'graduacion'],
     price: 12000,
     unit: 'Pack 40 cupones',
-    image: 'assets/productos/vales-shot.png',
+    image: '/assets/productos/vales-shot.png',
     desc: 'Cupones canjeables en barra para premiar a los ganadores de juegos o animar la pista.',
     features: ['Cortados y listos para repartir', 'Fecha y nombres personalizados', 'Papel grueso resistente']
   },
@@ -290,7 +290,7 @@ const CATALOG = [
     tags: ['matrimonio', 'cumpleanos'],
     price: 15000,
     unit: 'Kit tarjetas + ruta',
-    image: 'assets/productos/desafios-cocteles.png',
+    image: '/assets/productos/desafios-cocteles.png',
     desc: 'Tarjetas de retos de baile, canto y shots + tarjeta de ruta de cócteles para timbrar en barra.',
     features: ['Retos divertidos para la fiesta', 'Incluye tarjeta Ruta de Cócteles', 'Ideal para activar la pista']
   },
@@ -302,7 +302,7 @@ const CATALOG = [
     tags: ['matrimonio', 'cumpleanos'],
     price: 14000,
     unit: 'Pack 20 tarjetas',
-    image: 'assets/productos/desafios-memes.png',
+    image: '/assets/productos/desafios-memes.png',
     desc: 'Tarjetas temáticas de pose y retos virales estilo Wisin & Yandel y memes para fotos épicas.',
     features: ['Humor actual y cercano', 'Perfecto para photobooth o mesas', 'Impresión full color']
   },
@@ -671,3 +671,4 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
 }
+
