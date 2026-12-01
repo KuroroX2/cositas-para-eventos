@@ -3,653 +3,290 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cositas para Eventos — Invitaciones Virtuales, Dinámicas & Souvenirs Únicos con IA</title>
-  <meta name="description" content="Transforma tu matrimonio, cumpleaños o evento en una experiencia inolvidable. Invitaciones interactivas con juegos y confirmación de asistencia en tiempo real, cartas coleccionables y recuerdos personalizados con IA.">
-  <meta property="og:title" content="Cositas para Eventos — Recuerdos & Experiencias Mágicas">
-  <meta property="og:description" content="Invitaciones virtuales personalizadas, dinámicas de caza de fotos y recuerdos únicos como cartas coleccionables y tazos personalizados.">
+  <title>Cositas para Eventos — Papelería Personalizada & Invitaciones Web</title>
+  <meta name="description" content="Papelería personalizada, juegos para fiestas e invitaciones web interactivas para matrimonios, cumpleaños, bautizos, baby showers y graduaciones.">
+  <meta property="og:title" content="Cositas para Eventos — Papelería & Invitaciones Web">
+  <meta property="og:description" content="Diseños minimalistas y personalizados para todo tipo de eventos: invitaciones digitales con RSVP, juegos de mesa, señalética y recuerdos únicos.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <nav class="navbar">
+  <!-- Top Navigation -->
+  <nav class="navbar" aria-label="Navegación principal">
     <div class="container nav-container">
-      <a href="#" class="brand-logo" id="brandLogo">
-        <div class="brand-icon">✨</div>
-        <span>Cositas para <span class="brand-highlight">Eventos</span></span>
+      <a href="#" class="brand-logo">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Cositas para <strong>Eventos</strong></span>
       </a>
 
       <ul class="nav-links">
-        <li><a href="#categorias" class="nav-link">Categorías</a></li>
-        <li><a href="#servicios-digitales" class="nav-link">Servicios Digitales</a></li>
-        <li><a href="#recuerdos-fisicos" class="nav-link">Souvenirs con IA</a></li>
-        <li><a href="#demo-matrimonio" class="nav-link">Matrimonio</a></li>
-        <li><a href="cumpleanos/index.html" class="nav-link">Cumpleaños</a></li>
-        <li><a href="#cotizador" class="nav-link">Cotizador</a></li>
+        <li><a href="#invitaciones-web" class="nav-link">Invitaciones Web</a></li>
+        <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
+        <li><a href="#otros-eventos" class="nav-link">Otros Eventos</a></li>
+        <li><a href="#como-funciona" class="nav-link">Cómo pedir</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="#cotizador" class="btn btn-primary" id="navQuoteBtn">Armar Presupuesto</a>
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Abrir carrito de compras">
+          <span class="cart-icon" aria-hidden="true">🛍️</span>
+          <span class="cart-label">Carrito</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- Minimalist Colorful Hero -->
   <header class="hero">
-    <div class="container">
-      <div class="badge-tag">
-        <span>🚀 Experiencias y Recuerdos de Próxima Generación</span>
-      </div>
-      <h1 class="hero-title">
-        Hacemos de tu celebración un momento <span class="brand-highlight">mágico e inolvidable!!</span>
-      </h1>
-      <p class="hero-subtitle">
-        Invitaciones interactivas con confirmación de asistencia en tiempo real, juegos de "Caza de Fotos" para los invitados y souvenirs únicos personalizados con Inteligencia Artificial.
-      </p>
-      
-      <div class="hero-cta">
-        <a href="#demo-matrimonio" class="btn btn-wedding" id="heroDemoBtn">
-          💍 Ver Matrimonio
-        </a>
-        <a href="#recuerdos-fisicos" class="btn btn-secondary" id="heroProductsBtn">
-          🃏 Ver Cartas & Souvenirs con IA
-        </a>
-        <a href="#cotizador" class="btn btn-primary" id="heroQuoteBtn">
-          ⚡ Cotizar mi Evento
-        </a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill-tag">✨ Matrimonios · Cumpleaños · Bautizos · Graduaciones</span>
+        <h1 class="hero-title">
+          Papelería bonita e <span class="text-gradient">invitaciones web</span> para celebrar a tu estilo.
+        </h1>
+        <p class="hero-subtitle">
+          Creamos invitaciones digitales interactivas con RSVP en vivo, juegos para tus invitados y papelería física personalizada. Elige tus favoritos, ármalos en el carrito y personalizamos todo para tu evento.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
+          <a href="#invitaciones-web" class="btn btn-outline">Ver Invitaciones Web</a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-chip"><span class="dot dot-emerald"></span> 100% Personalizable</div>
+          <div class="highlight-chip"><span class="dot dot-coral"></span> Diseño Minimalista & Alegre</div>
+          <div class="highlight-chip"><span class="dot dot-violet"></span> Web + Papel en un solo lugar</div>
+        </div>
       </div>
 
-      <!-- Quick Stats -->
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-icon">💌</div>
-          <div class="stat-text">
-            <strong>Confirmación en Vivo</strong>
-            Confirmaciones al instante
-          </div>
+      <!-- Clean Visual Collage -->
+      <div class="hero-showcase" aria-hidden="true">
+        <div class="showcase-card showcase-main">
+          <img src="assets/productos/invitacion-1.png" alt="" loading="eager">
+          <span class="showcase-pill pill-emerald">Matrimonio</span>
         </div>
-        <div class="stat-item">
-          <div class="stat-icon">📸</div>
-          <div class="stat-text">
-            <strong>Caza de Fotos</strong>
-            Dinámica y juego en vivo
-          </div>
+        <div class="showcase-card showcase-top">
+          <img src="assets/productos/captura-amor.png" alt="" loading="eager">
+          <span class="showcase-pill pill-coral">Dinámicas</span>
         </div>
-        <div class="stat-item">
-          <div class="stat-icon">🎨</div>
-          <div class="stat-text">
-            <strong>Personalizado con IA</strong>
-            Cartas y recuerdos únicos
-          </div>
+        <div class="showcase-card showcase-bottom">
+          <img src="assets/productos/quien-tiene-novio.png" alt="" loading="eager">
+          <span class="showcase-pill pill-violet">Juegos</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Category Filter Section -->
-  <section class="categories-section" id="categorias">
+  <!-- Interactive Web Invitations Section -->
+  <section class="section section-tinted" id="invitaciones-web">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Tipos de Celebración</span>
-        <h2 class="section-title">¿Qué tipo de evento estás planeando?</h2>
-        <p class="section-subtitle">Diseños y dinámicas exclusivas adaptadas a cada ocasión especial.</p>
+        <span class="section-eyebrow eyebrow-violet">Experiencias Digitales</span>
+        <h2 class="section-title">Páginas Web de Invitaciones</h2>
+        <p class="section-subtitle">
+          No solo hacemos papelería física: diseñamos tu invitación web interactiva con confirmación RSVP, mapas, cuenta regresiva, música y muro de fotos en vivo.
+        </p>
       </div>
 
-      <div class="category-tabs" id="categoryTabs">
-        <button class="tab-btn active" data-category="all">🌟 Todos los Servicios</button>
-        <button class="tab-btn" data-category="matrimonios">💍 Matrimonios & Bodas</button>
-        <a href="cumpleanos/index.html" class="tab-btn" data-category="cumpleanos" style="text-decoration: none;" title="Ver Invitación de Cumpleaños">🎂 Cumpleaños & Fiestas</a>
-        <button class="tab-btn" data-category="babyshower">👶 Baby Shower & Bautizos</button>
-        <button class="tab-btn" data-category="graduaciones">🎓 Graduaciones & Gala</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Digital Services Section -->
-  <section class="services-section" id="servicios-digitales">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Innovación Digital</span>
-        <h2 class="section-title">Servicios Digitales e Interactivos</h2>
-        <p class="section-subtitle">Olvídate de las tarjetas de papel tradicionales. Dale a tus invitados una experiencia web interactiva.</p>
-      </div>
-
-      <div class="services-grid" id="servicesGrid">
-        <!-- Service 1 -->
-        <article class="feature-card" data-cat="matrimonios cumpleanos graduaciones">
-          <div class="card-badge">Más Popular</div>
-          <div class="card-icon-wrapper">💌</div>
-          <h3 class="card-title">Invitación Web Interactiva</h3>
-          <p class="card-desc">Página web personalizada con diseño responsive, música de fondo, cuenta regresiva, Google Maps / Waze y código de vestimenta.</p>
-          <ul class="feature-list">
-            <li><span>✓</span> Confirmación de asistencia en tiempo real</li>
-            <li><span>✓</span> Restricciones alimentarias (vegano, celíaco, etc.)</li>
-            <li><span>✓</span> Integración con calendario Google / Apple</li>
-            <li><span>✓</span> Mesa de regalos / Datos de transferencia</li>
-          </ul>
-          <div class="card-footer">
-            <div class="card-price">
-              Desde
-              <strong>$45.000 CLP</strong>
-            </div>
-            <a href="#cotizador" class="btn btn-secondary btn-sm select-service-btn" data-service="invitacion-web">Agregar</a>
+      <div class="web-invites-grid">
+        <!-- Web Invite 1: Matrimonio -->
+        <article class="invite-card invite-emerald">
+          <div class="invite-preview">
+            <img src="assets/demo_hero_couple.jpg" alt="Ejemplo de invitación web para matrimonio" loading="lazy">
+            <span class="invite-badge badge-emerald">Demo en vivo</span>
           </div>
-        </article>
-
-        <!-- Service 2 -->
-        <article class="feature-card" data-cat="matrimonios cumpleanos graduaciones">
-          <div class="card-badge">Super Dinámica</div>
-          <div class="card-icon-wrapper">📸</div>
-          <h3 class="card-title">Caza de Fotos en Vivo (Photo Quest)</h3>
-          <p class="card-desc">Convierte a tus invitados en cazadores de momentos. Cumplen misiones de fotos durante la fiesta y suben sus capturas para ganar puntos.</p>
-          <ul class="feature-list">
-            <li><span>✓</span> Desafíos personalizados para el evento</li>
-            <li><span>✓</span> Muro de fotos en vivo para proyectar en pantallas</li>
-            <li><span>✓</span> Ranking y puntuación en tiempo real</li>
-            <li><span>✓</span> Descarga de álbum completo en alta resolución</li>
-          </ul>
-          <div class="card-footer">
-            <div class="card-price">
-              Desde
-              <strong>$35.000 CLP</strong>
-            </div>
-            <a href="#cotizador" class="btn btn-secondary btn-sm select-service-btn" data-service="caza-fotos">Agregar</a>
-          </div>
-        </article>
-
-        <!-- Service 3 -->
-        <article class="feature-card" data-cat="matrimonios cumpleanos">
-          <div class="card-icon-wrapper">🎵</div>
-          <h3 class="card-title">Pase de Música / Sugerencias DJ</h3>
-          <p class="card-desc">Los invitados sugieren y votan las canciones que no pueden faltar en la fiesta antes y durante la celebración.</p>
-          <ul class="feature-list">
-            <li><span>✓</span> Búsqueda de canciones en Spotify</li>
-            <li><span>✓</span> Lista organizada lista para el DJ del evento</li>
-            <li><span>✓</span> Votación de los temas más prendidos</li>
-          </ul>
-          <div class="card-footer">
-            <div class="card-price">
-              Desde
-              <strong>$15.000 CLP</strong>
-            </div>
-            <a href="#cotizador" class="btn btn-secondary btn-sm select-service-btn" data-service="playlist-dj">Agregar</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Physical Souvenirs Section -->
-  <section class="products-section" id="recuerdos-fisicos">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Recuerdos Físicos & Creativos</span>
-        <h2 class="section-title">Souvenirs Únicos & Dinámicas Físicas</h2>
-        <p class="section-subtitle">Recuerdos fuera de lo común que tus invitados querrán coleccionar y guardar para siempre.</p>
-      </div>
-
-      <div class="products-grid" id="productsGrid">
-        <!-- Product 1: Pokémon TCG IA -->
-        <article class="feature-card" data-cat="cumpleanos matrimonios">
-          <div class="card-badge">Exclusivo</div>
-          <div class="product-preview-box">
-            <div class="card-pokemon-mockup">
-              <div class="card-pokemon-inner">
-                <div class="card-pokemon-img">✨</div>
-                <div class="card-pokemon-name">INVITADO VIP</div>
-                <div class="card-pokemon-hp">HP 150 🔥</div>
+          <div class="invite-body">
+            <div class="invite-meta">💍 Matrimonios</div>
+            <h3>Invitación Web Matrimonio</h3>
+            <p>Cuenta regresiva, confirmación RSVP en tiempo real, restricciones alimentarias, mesa de regalos y galería interactiva.</p>
+            <div class="invite-footer">
+              <div class="price-tag">
+                <span>Desde</span>
+                <strong>$45.000 CLP</strong>
+              </div>
+              <div class="invite-btns">
+                <a href="matrimonio/index.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Ver Demo ↗</a>
+                <button type="button" class="btn btn-sm btn-primary add-direct-btn" data-id="web-matrimonio">+ Carrito</button>
               </div>
             </div>
           </div>
-          <h3 class="card-title">Sobres de Cartas Coleccionables con IA</h3>
-          <p class="card-desc">Sobres sellados estilo Pokémon/TCG. Cada sobre contiene cartas del evento y una carta especial holográfica con la foto del invitado transformada en ilustración épica con IA.</p>
-          <ul class="feature-list">
-            <li><span>✓</span> Ilustración personalizada de cada invitado</li>
-            <li><span>✓</span> Ataques y habilidades graciosas del invitado</li>
-            <li><span>✓</span> Acabado foil brillante de alta calidad</li>
-          </ul>
-          <div class="card-footer">
-            <div class="card-price">
-              Pack 30 Sobres
-              <strong>$65.000 CLP</strong>
+        </article>
+
+        <!-- Web Invite 2: Cumpleaños -->
+        <article class="invite-card invite-coral">
+          <div class="invite-preview invite-preview-illus illus-coral">
+            <div class="illus-badge">🎂</div>
+            <div class="illus-text">¡Te invito a mi Cumple!</div>
+            <div class="illus-sub">RSVP · Música · Ubicación</div>
+            <span class="invite-badge badge-coral">Demo en vivo</span>
+          </div>
+          <div class="invite-body">
+            <div class="invite-meta">🎂 Cumpleaños & Fiestas</div>
+            <h3>Invitación Web Cumpleaños</h3>
+            <p>Ideal para cumpleaños infantiles, 30s, 40s o fiestas temáticas. Incluye lista de regalos, mapa Waze y confirmación rápida.</p>
+            <div class="invite-footer">
+              <div class="price-tag">
+                <span>Desde</span>
+                <strong>$35.000 CLP</strong>
+              </div>
+              <div class="invite-btns">
+                <a href="cumpleanos/index.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Ver Demo ↗</a>
+                <button type="button" class="btn btn-sm btn-primary add-direct-btn" data-id="web-cumpleanos">+ Carrito</button>
+              </div>
             </div>
-            <a href="#cotizador" class="btn btn-secondary btn-sm select-product-btn" data-product="cartas-pokemon">Agregar</a>
           </div>
         </article>
 
-        <!-- Product 2: Tazos Retro -->
-        <article class="feature-card" data-cat="cumpleanos matrimonios">
-          <div class="card-badge">Nostalgia 90s</div>
-          <div class="product-preview-box">
-            <div class="tazo-mockup">
-              ⭐<br>TAZO<br>EVENT
-            </div>
+        <!-- Web Invite 3: Bautizos & Baby Shower -->
+        <article class="invite-card invite-sky">
+          <div class="invite-preview invite-preview-illus illus-sky">
+            <div class="illus-badge">🕊️</div>
+            <div class="illus-text">Bautizo & Baby Shower</div>
+            <div class="illus-sub">Confirmación · Lista de deseos</div>
+            <span class="invite-badge badge-sky">Personalizable</span>
           </div>
-          <h3 class="card-title">Tazos Retro Personalizados</h3>
-          <p class="card-desc">Tazos plásticos de colección conmemorativos del evento, entregados dentro de bolsas de papas fritas o snacks temáticos para los invitados.</p>
-          <ul class="feature-list">
-            <li><span>✓</span> Material plástico grueso y duradero</li>
-            <li><span>✓</span> Diseños de novios, festejado o memes del grupo</li>
-            <li><span>✓</span> Presentación retro en empaque sellado</li>
-          </ul>
-          <div class="card-footer">
-            <div class="card-price">
-              Pack 50 Unidades
-              <strong>$40.000 CLP</strong>
+          <div class="invite-body">
+            <div class="invite-meta">👶 Bautizos & Baby Shower</div>
+            <h3>Invitación Web Bautizo / Baby</h3>
+            <p>Diseño tierno en tonos pastel con detalles de la ceremonia, padrinos, sugerencias de regalo y confirmación de asistentes.</p>
+            <div class="invite-footer">
+              <div class="price-tag">
+                <span>Desde</span>
+                <strong>$35.000 CLP</strong>
+              </div>
+              <div class="invite-btns">
+                <button type="button" class="btn btn-sm btn-primary add-direct-btn" data-id="web-bautizo">+ Carrito</button>
+              </div>
             </div>
-            <a href="#cotizador" class="btn btn-secondary btn-sm select-product-btn" data-product="tazos-retro">Agregar</a>
-          </div>
-        </article>
-
-        <!-- Product 3: Tarjetas con Burbujeros -->
-        <article class="feature-card" data-cat="matrimonios babyshower">
-          <div class="product-preview-box">
-            <div class="bubble-card-mockup">
-              <span style="font-size: 0.75rem; font-weight: 700;">¡Llena de burbujas!</span>
-              <div class="bubble-wand-stick"></div>
-              <span style="font-size: 0.65rem; color: #64748b;">Nuestra Boda</span>
-            </div>
-          </div>
-          <h3 class="card-title">Tarjetas de Recuerdos con Burbujero</h3>
-          <p class="card-desc">Tarjetas de recuerdo con diseño exclusivo en papel texturado, acompañadas de un tubito de burbujas para la salida de la ceremonia.</p>
-          <ul class="feature-list">
-            <li><span>✓</span> Papel fotográfico premium 300g</li>
-            <li><span>✓</span> Mensaje personalizado de agradecimiento</li>
-            <li><span>✓</span> Tubito de burbujas incluido y listo para usar</li>
-          </ul>
-          <div class="card-footer">
-            <div class="card-price">
-              Pack 50 Unidades
-              <strong>$30.000 CLP</strong>
-            </div>
-            <a href="#cotizador" class="btn btn-secondary btn-sm select-product-btn" data-product="tarjetas-burbujas">Agregar</a>
           </div>
         </article>
 
-        <!-- Product 4: Dinámicas y Juegos de Mesa para Invitados -->
-        <article class="feature-card" data-cat="matrimonios cumpleanos">
-          <div class="card-icon-wrapper">🎲</div>
-          <h3 class="card-title">Misiones Secretas & Bingo de Mesa</h3>
-          <p class="card-desc">Tarjetas de dinámicas para romper el hielo en las mesas: misiones secretas divertidas, bingo de bodas y raspaditas con premios.</p>
-          <ul class="feature-list">
-            <li><span>✓</span> Dinámicas personalizadas según el público</li>
-            <li><span>✓</span> Genera interacción y risas entre desconocidos</li>
-            <li><span>✓</span> Incluye tarjetas raspaditas y fichas</li>
-          </ul>
-          <div class="card-footer">
-            <div class="card-price">
-              Kit Completo
-              <strong>$25.000 CLP</strong>
+        <!-- Web Invite 4: Caza de Fotos en Vivo -->
+        <article class="invite-card invite-amber">
+          <div class="invite-preview invite-preview-illus illus-amber">
+            <div class="illus-badge">📸</div>
+            <div class="illus-text">Caza de Fotos en Vivo</div>
+            <div class="illus-sub">Muro QR · Ranking · Álbum</div>
+            <span class="invite-badge badge-amber">Complemento</span>
+          </div>
+          <div class="invite-body">
+            <div class="invite-meta">✨ Para cualquier evento</div>
+            <h3>Web Caza de Fotos + Álbum QR</h3>
+            <p>Tus invitados escanean el QR, cumplen misiones fotográficas durante la fiesta y compiten por likes en vivo.</p>
+            <div class="invite-footer">
+              <div class="price-tag">
+                <span>Desde</span>
+                <strong>$35.000 CLP</strong>
+              </div>
+              <div class="invite-btns">
+                <button type="button" class="btn btn-sm btn-primary add-direct-btn" data-id="web-caza-fotos">+ Carrito</button>
+              </div>
             </div>
-            <a href="#cotizador" class="btn btn-secondary btn-sm select-product-btn" data-product="juegos-mesa">Agregar</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Live Wedding Demo Section (Generic Showcase) -->
-  <section class="wedding-demo-section" id="demo-matrimonio">
+  <!-- Main Storefront Catalog (Products from Productos/ + New Event Examples) -->
+  <section class="section" id="catalogo">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag" style="color: #34d399;">Matrimonio</span>
-        <h2 class="section-title">Así lucirá la Invitación Virtual de tu Evento</h2>
-        <p class="section-subtitle">Ejemplo de diseño interactivo estilo Campestre & Botánico. ¡Pruébalo e interactúa con la confirmación de asistencia simulada y la dinámica de fotos!</p>
-        <div class="demo-cta-wrapper" style="margin-top: 22px;">
-          <a href="matrimonio/index.html" target="_blank" class="btn btn-wedding" id="btnVerInvitacionCompleta" style="box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4); font-size: 1.05rem; padding: 13px 26px; display: inline-flex; align-items: center; gap: 9px;">
-            <span>💍 Ver Invitación Completa</span>
-            <span style="font-size: 1.15rem;">↗</span>
-          </a>
+        <span class="section-eyebrow eyebrow-coral">Tienda & Catálogo</span>
+        <h2 class="section-title">Papelería, Juegos y Recuerdos</h2>
+        <p class="section-subtitle">
+          Productos reales listos para personalizar con los colores, nombres y temática de tu matrimonio, cumpleaños, bautizo o celebración.
+        </p>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="catalog-toolbar">
+        <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Filtrar por tipo de evento">
+          <button type="button" class="filter-pill active" data-filter="all">Todos</button>
+          <button type="button" class="filter-pill" data-filter="matrimonio">💍 Matrimonios</button>
+          <button type="button" class="filter-pill" data-filter="cumpleanos">🎂 Cumpleaños</button>
+          <button type="button" class="filter-pill" data-filter="bautizo">👶 Bautizos & Baby</button>
+          <button type="button" class="filter-pill" data-filter="graduacion">🎓 Graduaciones</button>
+          <button type="button" class="filter-pill" data-filter="web">💻 Invitaciones Web</button>
+        </div>
+
+        <div class="search-box">
+          <label for="catalogSearch" class="sr-only">Buscar producto</label>
+          <input type="search" id="catalogSearch" class="search-input" placeholder="Buscar tarjeta, juego, cartel...">
         </div>
       </div>
 
-      <div class="wedding-demo-container">
-        <!-- Mock Browser Top Bar -->
-        <div class="wedding-browser-bar">
-          <div class="browser-dots">
-            <div class="browser-dot red"></div>
-            <div class="browser-dot yellow"></div>
-            <div class="browser-dot green"></div>
-          </div>
-          <div class="browser-url">https://cositasparaeventos.cl/matrimonio/</div>
-          <a href="matrimonio/index.html" target="_blank" style="font-size: 0.82rem; color: #34d399; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; background: rgba(52, 211, 153, 0.12); padding: 5px 12px; border-radius: 6px; border: 1px solid rgba(52, 211, 153, 0.3); transition: all 0.2s ease;">
-            <span>Ver invitación completa</span>
-            <span>↗</span>
-          </a>
+      <!-- Product Grid (rendered dynamically by app.js) -->
+      <div class="catalog-grid" id="catalogGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p>No encontramos productos con ese filtro. Prueba con otra categoría o término de búsqueda.</p>
+        <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">Ver todos los productos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adaptable Examples Banner for Other Events -->
+  <section class="section section-tinted" id="otros-eventos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow eyebrow-emerald">Adaptable a tu Celebración</span>
+        <h2 class="section-title">¿Planeas otro tipo de evento?</h2>
+        <p class="section-subtitle">
+          Todo lo que ves en matrimonio lo adaptamos con ilustraciones, colores y textos nuevos para tu evento.
+        </p>
+      </div>
+
+      <div class="events-banner-grid">
+        <div class="event-type-card card-coral">
+          <div class="event-emoji">🎂</div>
+          <h3>Cumpleaños</h3>
+          <p>Invitaciones web temáticas, cartas coleccionables con IA, tazos retro, banderines, toppers y juegos de trivia del festejado.</p>
+          <button type="button" class="btn-link" data-jump-filter="cumpleanos">Ver ejemplos de Cumpleaños →</button>
         </div>
 
-        <div class="wedding-content">
-          <!-- Wedding Hero -->
-          <div class="wedding-hero" style="background-image: url('assets/demo_hero_couple.jpg');">
-            <div class="wedding-hero-overlay"></div>
-            <div class="wedding-hero-text">
-              <div class="wedding-tag">¡Nos casamos!</div>
-              <h2 class="wedding-names">Cristopher & Reny</h2>
-              <div class="wedding-date-location">
-                <span>📅 Sábado, 14 de Noviembre 2026</span>
-                <span>📍 Casona Los Olivos, Pirque</span>
-              </div>
-              
-              <!-- Countdown -->
-              <div class="countdown-box" id="weddingCountdown">
-                <div class="countdown-unit">
-                  <div class="countdown-num" id="countDays">84</div>
-                  <div class="countdown-label">Días</div>
-                </div>
-                <div class="countdown-unit">
-                  <div class="countdown-num" id="countHours">14</div>
-                  <div class="countdown-label">Horas</div>
-                </div>
-                <div class="countdown-unit">
-                  <div class="countdown-num" id="countMins">32</div>
-                  <div class="countdown-label">Min</div>
-                </div>
-                <div class="countdown-unit">
-                  <div class="countdown-num" id="countSecs">45</div>
-                  <div class="countdown-label">Seg</div>
-                </div>
-              </div>
+        <div class="event-type-card card-sky">
+          <div class="event-emoji">👶</div>
+          <h3>Bautizos & Baby Shower</h3>
+          <p>Estampitas y recuerdos, cuadros de huellas, etiquetas para botellitas o dulces, bingo de bebé e invitaciones web en tonos pastel.</p>
+          <button type="button" class="btn-link" data-jump-filter="bautizo">Ver ejemplos de Bautizo →</button>
+        </div>
 
-              <div style="margin-top: 22px;">
-                <a href="matrimonio/index.html" target="_blank" class="btn btn-wedding" style="font-size: 0.95rem; padding: 12px 24px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,0.4); text-decoration: none;">
-                  <span>💍 Ver Invitación Completa</span>
-                  <span style="font-size: 1.1rem;">↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Wedding Gallery (100% IA Generated Images) -->
-          <div class="wedding-gallery-grid">
-            <div class="wedding-photo-card" id="demoPhoto1">
-              <img src="assets/demo_forest_walk.jpg" alt="Paseo en el bosque - Pareja generada con IA">
-              <span class="photo-overlay-tag">🌿 Paseo en el Bosque</span>
-            </div>
-            <div class="wedding-photo-card" id="demoPhoto2">
-              <img src="assets/demo_closeup_smile.jpg" alt="Risas y complicidad - Pareja generada con IA">
-              <span class="photo-overlay-tag">💖 Risas & Complicidad</span>
-            </div>
-            <div class="wedding-photo-card" id="demoPhoto3">
-              <img src="assets/demo_sunset_tree.jpg" alt="Atardecer dorado - Pareja generada con IA">
-              <span class="photo-overlay-tag">🌅 Atardecer Dorado</span>
-            </div>
-          </div>
-
-          <!-- Interactive Tabs inside Demo -->
-          <div class="demo-interactive-tabs">
-            <div class="demo-tab-nav">
-              <button class="demo-tab-btn active" data-target="rsvp-tab">💌 Confirmar Asistencia</button>
-              <button class="demo-tab-btn" data-target="quest-tab">📸 Juego: Caza de Fotos (Misiones)</button>
-              <button class="demo-tab-btn" data-target="info-tab">📍 Lugar & Dress Code</button>
-            </div>
-
-            <!-- Tab 1: Formulario de Confirmación -->
-            <div class="demo-tab-content active" id="rsvp-tab">
-              <form id="demoRsvpForm" class="rsvp-form-grid">
-                <div class="form-group">
-                  <label class="form-label" for="guestName">Nombre y Apellido</label>
-                  <input type="text" id="guestName" class="form-control" placeholder="Ej: Camilo Henríquez" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="guestPhone">Teléfono / WhatsApp</label>
-                  <input type="tel" id="guestPhone" class="form-control" placeholder="+56 9 1234 5678" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="guestDiet">Preferencia de Menú</label>
-                  <select id="guestDiet" class="form-control">
-                    <option value="estandar">Menú Estándar</option>
-                    <option value="vegetariano">Vegetariano</option>
-                    <option value="vegano">Vegano</option>
-                    <option value="celiaco">Sin Gluten / Celíaco</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="guestSong">Canción que te hará bailar</label>
-                  <input type="text" id="guestSong" class="form-control" placeholder="Artista - Canción">
-                </div>
-                <div class="form-group full-width">
-                  <label class="form-label" for="guestMessage">Mensaje para los novios</label>
-                  <textarea id="guestMessage" class="form-control" rows="2" placeholder="¡Muchas felicidades a los novios!"></textarea>
-                </div>
-                <div class="form-group full-width">
-                  <button type="submit" class="btn btn-wedding" style="width: 100%;">
-                    ✅ Probar Confirmación Demo
-                  </button>
-                </div>
-              </form>
-              <div id="rsvpSuccessMsg" style="display: none; padding: 20px; background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; border-radius: 8px; text-align: center; margin-top: 15px;">
-                🎉 <strong>¡Confirmación simulada con éxito!</strong> Así de fácil tus invitados confirmarán en tiempo real y recibirán su pase digital.
-              </div>
-            </div>
-
-            <!-- Tab 2: Photo Quest -->
-            <div class="demo-tab-content" id="quest-tab">
-              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
-                Durante la fiesta, los invitados cumplen estas misiones fotografiando momentos clave. ¡Gana puntos y sé el campeón del álbum colectivo!
-              </p>
-              <div class="quest-list">
-                <div class="quest-item">
-                  <div class="quest-info">
-                    <div class="quest-icon">👰</div>
-                    <div>
-                      <div class="quest-title">Foto de la novia riendo</div>
-                      <div class="quest-points">+100 Puntos</div>
-                    </div>
-                  </div>
-                  <button class="quest-upload-btn simulate-upload" data-quest="Novia Riendo">📸 Subir Foto</button>
-                </div>
-
-                <div class="quest-item">
-                  <div class="quest-info">
-                    <div class="quest-icon">🕺</div>
-                    <div>
-                      <div class="quest-title">El mejor paso en la pista</div>
-                      <div class="quest-points">+80 Puntos</div>
-                    </div>
-                  </div>
-                  <button class="quest-upload-btn simulate-upload" data-quest="Mejor Baile">📸 Subir Foto</button>
-                </div>
-
-                <div class="quest-item">
-                  <div class="quest-info">
-                    <div class="quest-icon">🥂</div>
-                    <div>
-                      <div class="quest-title">Brindis grupal en la mesa</div>
-                      <div class="quest-points">+50 Puntos</div>
-                    </div>
-                  </div>
-                  <button class="quest-upload-btn simulate-upload" data-quest="Brindis">📸 Subir Foto</button>
-                </div>
-              </div>
-              <div id="questUploadSuccess" style="display: none; padding: 15px; background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; border-radius: 8px; margin-top: 16px; font-size: 0.9rem;">
-                ✨ <strong>¡Foto cazada con éxito!</strong> Has ganado puntos para el álbum de Yimmy & Eve.
-              </div>
-            </div>
-
-            <!-- Tab 3: Location & Info -->
-            <div class="demo-tab-content" id="info-tab">
-              <div style="background: rgba(30, 41, 59, 0.4); padding: 24px; border-radius: 12px; border: 1px solid var(--border-light);">
-                <h4 style="font-size: 1.1rem; margin-bottom: 12px; color: #34d399;">🌿 Casona del Bosque Mágico</h4>
-                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px;">
-                  Av. Los Helechos 1234, Pirque, Región Metropolitana.<br>
-                  <strong>Código de vestimenta:</strong> Elegante Campestre / Formal Cómodo.
-                </p>
-                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                  <a href="https://maps.google.com" target="_blank" class="btn btn-secondary btn-sm">🗺️ Abrir en Google Maps</a>
-                  <a href="https://waze.com" target="_blank" class="btn btn-secondary btn-sm">🚗 Abrir en Waze</a>
-                </div>
-              </div>
-            </div>
-
-          </div>
+        <div class="event-type-card card-violet">
+          <div class="event-emoji">🎓</div>
+          <h3>Graduaciones & Galas</h3>
+          <p>Pases VIP personalizados, números de mesa elegantes, carteles de bienvenida, retos de pista y muro de fotos QR en vivo.</p>
+          <button type="button" class="btn-link" data-jump-filter="graduacion">Ver ejemplos de Graduación →</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Budget Calculator Section -->
-  <section class="calculator-section" id="cotizador">
+  <!-- How it works -->
+  <section class="section" id="como-funciona">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Transparente & Personalizado</span>
-        <h2 class="section-title">Calcula y Arma el Pack para tu Evento</h2>
-        <p class="section-subtitle">Selecciona los servicios que deseas y calcula el presupuesto estimado en tiempo real.</p>
+        <span class="section-eyebrow eyebrow-amber">Simple y Rápido</span>
+        <h2 class="section-title">¿Cómo hacer tu pedido?</h2>
       </div>
 
-      <div class="calculator-wrapper">
-        <!-- Controls -->
-        <div class="calc-controls">
-          <div class="slider-container">
-            <div class="slider-header">
-              <span style="font-weight: 600;">Número estimado de invitados:</span>
-              <span class="slider-value" id="guestsDisplay">80 invitados</span>
-            </div>
-            <input type="range" id="guestsRange" class="custom-range" min="20" max="300" step="10" value="80">
-          </div>
-
-          <div class="calc-options-title">
-            <span>💻</span> Servicios Digitales
-          </div>
-          <div class="checkbox-cards-grid">
-            <label class="service-check-card checked">
-              <input type="checkbox" id="checkWeb" checked data-price="45000" data-name="Invitación Web Interactiva">
-              <div class="custom-checkbox-mark">✓</div>
-              <div class="check-card-info">
-                <h4>Invitación Web Interactiva</h4>
-                <span class="check-card-price">$45.000 CLP</span>
-              </div>
-            </label>
-
-            <label class="service-check-card checked">
-              <input type="checkbox" id="checkQuest" checked data-price="35000" data-name="Juego Caza de Fotos">
-              <div class="custom-checkbox-mark">✓</div>
-              <div class="check-card-info">
-                <h4>Caza de Fotos en Vivo</h4>
-                <span class="check-card-price">$35.000 CLP</span>
-              </div>
-            </label>
-
-            <label class="service-check-card">
-              <input type="checkbox" id="checkMusic" data-price="15000" data-name="Pase de Música DJ">
-              <div class="custom-checkbox-mark">✓</div>
-              <div class="check-card-info">
-                <h4>Pase de Música para DJ</h4>
-                <span class="check-card-price">$15.000 CLP</span>
-              </div>
-            </label>
-          </div>
-
-          <div class="calc-options-title">
-            <span>🎁</span> Recuerdos & Souvenirs Físicos
-          </div>
-          <div class="checkbox-cards-grid">
-            <label class="service-check-card">
-              <input type="checkbox" id="checkCards" data-price-per-guest="1500" data-name="Sobres Cartas Pokémon IA">
-              <div class="custom-checkbox-mark">✓</div>
-              <div class="check-card-info">
-                <h4>Cartas Coleccionables IA</h4>
-                <span class="check-card-price">$1.500 c/u</span>
-              </div>
-            </label>
-
-            <label class="service-check-card">
-              <input type="checkbox" id="checkTazos" data-price-per-guest="800" data-name="Tazos Retro en Snacks">
-              <div class="custom-checkbox-mark">✓</div>
-              <div class="check-card-info">
-                <h4>Tazos Retro en Snacks</h4>
-                <span class="check-card-price">$800 c/u</span>
-              </div>
-            </label>
-
-            <label class="service-check-card">
-              <input type="checkbox" id="checkBubbles" data-price-per-guest="600" data-name="Tarjetas de Recuerdos con Burbujas">
-              <div class="custom-checkbox-mark">✓</div>
-              <div class="check-card-info">
-                <h4>Tarjetas + Burbujeros</h4>
-                <span class="check-card-price">$600 c/u</span>
-              </div>
-            </label>
-
-            <label class="service-check-card">
-              <input type="checkbox" id="checkGames" data-price="25000" data-name="Juegos y Retos de Mesa">
-              <div class="custom-checkbox-mark">✓</div>
-              <div class="check-card-info">
-                <h4>Retos y Juegos de Mesa</h4>
-                <span class="check-card-price">$25.000 CLP</span>
-              </div>
-            </label>
-          </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num step-coral">1</span>
+          <h3>Arma tu carrito</h3>
+          <p>Agrega las invitaciones web, juegos o papelería que quieras para tu celebración.</p>
         </div>
-
-        <!-- Summary & WhatsApp Order -->
-        <div class="calc-summary-box">
-          <div>
-            <h3 class="summary-title">Resumen de tu Pack</h3>
-            <ul class="summary-items-list" id="calcItemsList">
-              <li><span>Invitación Web Interactiva</span> <span>$45.000</span></li>
-              <li><span>Caza de Fotos en Vivo</span> <span>$35.000</span></li>
-            </ul>
-          </div>
-
-          <div>
-            <div class="summary-total-row">
-              <div>
-                <span style="font-size: 0.85rem; color: var(--text-dim); display: block;">Total Estimado</span>
-                <span style="font-size: 0.85rem; color: var(--text-muted);">(Para <span id="summaryGuests">80</span> personas)</span>
-              </div>
-              <div class="total-amount" id="totalPriceDisplay">$80.000 CLP</div>
-            </div>
-
-            <button class="btn btn-primary" id="btnWhatsappQuote" style="width: 100%; font-size: 1.05rem;">
-              💬 Pedir Cotización por WhatsApp
-            </button>
-          </div>
+        <div class="step-card">
+          <span class="step-num step-emerald">2</span>
+          <h3>Envía por WhatsApp</h3>
+          <p>Desde el carrito envías el detalle con tu tipo de evento y fecha estimada en un clic.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Technical Deployment & Integration Guide -->
-  <section class="deploy-guide-section" id="guia-tecnica">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Infraestructura & Despliegue</span>
-        <h2 class="section-title">Cómo Conectar NIC.cl, Vercel y Supabase</h2>
-        <p class="section-subtitle">Pasos claros para que tu proyecto esté 100% en línea con dominio propio y base de datos.</p>
-      </div>
-
-      <div class="guide-accordion">
-        <div class="guide-step">
-          <h3><span class="step-num-badge">1</span> Comprar Dominio en NIC Chile (nic.cl)</h3>
-          <p>
-            Entra a <strong>nic.cl</strong> y registra tu dominio (ej. <code>cositasparaeventos.cl</code>). 
-            No necesitas tener el servidor listo de inmediato: al comprarlo, déjalo con la opción por defecto. 
-            Más adelante, en la sección de Servidores DNS de NIC.cl, solo tendrás que ingresar los nombres de servidor que te dé Vercel (ej: <code>ns1.vercel-dns.com</code> y <code>ns2.vercel-dns.com</code>).
-          </p>
-        </div>
-
-        <div class="guide-step">
-          <h3><span class="step-num-badge">2</span> Conectar Repositorio de GitHub en Vercel</h3>
-          <p>
-            Crea una cuenta en <strong>vercel.com</strong> (puedes iniciar sesión con tu cuenta de GitHub). 
-            Haz clic en <em>"Add New... Project"</em>, selecciona el repositorio donde están colaborando y presiona <em>"Deploy"</em>. 
-            ¡Vercel compilará la web y te dará una URL inmediata con HTTPS gratuito!
-          </p>
-          <div class="code-snippet">
-            # Comandos para subir cambios a GitHub:
-            git add .
-            git commit -m "Web Cositas para Eventos lista para Vercel"
-            git push origin main
-          </div>
-        </div>
-
-        <div class="guide-step">
-          <h3><span class="step-num-badge">3</span> Configurar Base de Datos en Supabase</h3>
-          <p>
-            Crea un proyecto gratuito en <strong>supabase.com</strong>. Ve a la pestaña <em>"SQL Editor"</em> y pega el contenido del archivo <code>supabase_schema.sql</code> que preparamos en tu proyecto. 
-            Esto creará automáticamente las tablas para guardar las confirmaciones de asistencia y las fotos que suban los invitados en la Caza de Fotos.
-          </p>
+        <div class="step-card">
+          <span class="step-num step-violet">3</span>
+          <h3>Personalizamos juntos</h3>
+          <p>Adaptamos colores, nombres, textos e ilustraciones a tu gusto antes de imprimir o publicar.</p>
         </div>
       </div>
     </div>
@@ -657,12 +294,100 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-logo">✨ Cositas para Eventos</div>
-      <p style="margin-bottom: 20px;">Haciendo que cada evento sea único, inolvidable y mágico con tecnología y cariño.</p>
-      <p>© 2026 Cositas para Eventos. Todos los derechos reservados.</p>
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-logo footer-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Cositas para <strong>Eventos</strong></span>
+        </div>
+        <p class="footer-note">Papelería personalizada, juegos e invitaciones web para celebrar momentos únicos.</p>
+      </div>
+      <div class="footer-links">
+        <a href="matrimonio/index.html" target="_blank" rel="noopener">Demo Matrimonio</a>
+        <a href="cumpleanos/index.html" target="_blank" rel="noopener">Demo Cumpleaños</a>
+        <a href="#catalogo">Catálogo</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Cositas para Eventos — cositaspaeventos.cl</p>
     </div>
   </footer>
+
+  <!-- Quick View Product Modal (<dialog>) -->
+  <dialog id="productModal" class="modal-dialog" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Cerrar vista rápida">✕</button>
+      <div class="modal-grid">
+        <div class="modal-media" id="modalMedia"></div>
+        <div class="modal-info">
+          <span class="modal-cat-pill" id="modalCategory"></span>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <p id="modalDesc" class="modal-desc"></p>
+          <ul id="modalFeatures" class="modal-features"></ul>
+          <div class="modal-footer">
+            <div class="modal-price">
+              <span id="modalUnit"></span>
+              <strong id="modalPrice"></strong>
+            </div>
+            <button type="button" class="btn btn-primary" id="modalAddBtn">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Shopping Cart Drawer (<dialog>) -->
+  <dialog id="cartDrawer" class="cart-drawer" aria-labelledby="cartTitle">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <h2 id="cartTitle">Tu Carrito</h2>
+          <p class="cart-subtitle" id="cartSubtitle">0 productos seleccionados</p>
+        </div>
+        <button type="button" class="modal-close" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItemsContainer">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-meta-inputs">
+          <div class="input-group">
+            <label for="cartEventType">Tipo de evento</label>
+            <select id="cartEventType" class="form-select">
+              <option value="Matrimonio">💍 Matrimonio</option>
+              <option value="Cumpleaños">🎂 Cumpleaños</option>
+              <option value="Bautizo / Baby Shower">👶 Bautizo / Baby Shower</option>
+              <option value="Graduación / Gala">🎓 Graduación / Gala</option>
+              <option value="Otro evento">✨ Otro evento</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="cartEventNotes">Temática / Fecha (opcional)</label>
+            <input type="text" id="cartEventNotes" class="form-input" placeholder="Ej: Noviembre 2026, tonos salvia y dorado">
+          </div>
+        </div>
+
+        <div class="cart-total-row">
+          <span>Total estimado</span>
+          <strong id="cartTotal">$0 CLP</strong>
+        </div>
+
+        <div class="cart-actions">
+          <button type="button" class="btn btn-primary btn-block" id="checkoutWhatsappBtn">
+            💬 Pedir por WhatsApp
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearCartBtn">
+            Vaciar carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast notification -->
+  <div class="toast" id="cartToast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
