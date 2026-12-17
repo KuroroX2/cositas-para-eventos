@@ -249,11 +249,11 @@ class CumpleStore {
           localStorage.setItem(this.storageKey, JSON.stringify(this.data));
         } catch (e) {}
         window.dispatchEvent(new CustomEvent('cumple_store_updated', { detail: this.data }));
-        window.dispatchEvent(new CustomEvent('cumple_cloud_status', { detail: { status: 'synced', message: 'Base de Datos Conectada' } }));
+        window.dispatchEvent(new CustomEvent('cumple_cloud_status', { detail: { status: 'synced', message: 'Todo al día' } }));
       }
     } catch (e) {
       console.warn('[CumpleStore] Error al leer de la base de datos:', e);
-      window.dispatchEvent(new CustomEvent('cumple_cloud_status', { detail: { status: 'error', message: 'Modo local' } }));
+      window.dispatchEvent(new CustomEvent('cumple_cloud_status', { detail: { status: 'error', message: 'Guardado solo en este equipo' } }));
     }
   }
 
@@ -266,7 +266,7 @@ class CumpleStore {
     try {
       await window.cumpleSupabase.uploadState(this.isDemo, this.data);
       const count = (this.data.comida?.length || 0) + (this.data.invitados?.length || 0);
-      window.dispatchEvent(new CustomEvent('cumple_cloud_status', { detail: { status: 'synced', message: `Guardado en Base de Datos (${count} ítems)` } }));
+      window.dispatchEvent(new CustomEvent('cumple_cloud_status', { detail: { status: 'synced', message: `Guardado (${count} ítems)` } }));
     } catch (err) {
       console.warn('[CumpleStore] Error al guardar en Supabase:', err);
     } finally {
