@@ -239,7 +239,7 @@ class CumpleStore {
 
     try {
       if (!silent) {
-        window.dispatchEvent(new CustomEvent('cumple_cloud_status', { detail: { status: 'syncing', message: 'Conectando a base de datos...' } }));
+        window.dispatchEvent(new CustomEvent('cumple_cloud_status', { detail: { status: 'syncing', message: 'Cargando...' } }));
       }
       const dbData = await window.cumpleSupabase.downloadState(this.isDemo);
 
@@ -261,7 +261,7 @@ class CumpleStore {
   async saveToDatabase() {
     if (!window.cumpleSupabase) return;
     this.isSaving = true;
-    window.dispatchEvent(new CustomEvent('cumple_cloud_status', { detail: { status: 'syncing', message: 'Guardando en base de datos...' } }));
+    window.dispatchEvent(new CustomEvent('cumple_cloud_status', { detail: { status: 'syncing', message: 'Guardando...' } }));
 
     try {
       await window.cumpleSupabase.uploadState(this.isDemo, this.data);
