@@ -24,11 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const { status, message } = e.detail || {};
     badge.className = 'org-cloud-badge ' + (status || '');
     if (status === 'syncing') {
-      badge.innerHTML = `<i class="ri-refresh-line"></i> <span>${message || 'Guardando en Supabase...'}</span>`;
+      badge.innerHTML = `<i class="ri-refresh-line"></i> <span>${message || 'Guardando...'}</span>`;
     } else if (status === 'synced') {
-      badge.innerHTML = `<i class="ri-checkbox-circle-line"></i> <span>${message || 'Nube Supabase Sincronizada'}</span>`;
+      badge.innerHTML = `<i class="ri-checkbox-circle-line"></i> <span>${message || 'Todo guardado'}</span>`;
     } else {
-      badge.innerHTML = `<i class="ri-cloud-line"></i> <span>${message || 'Nube Supabase'}</span>`;
+      badge.innerHTML = `<i class="ri-cloud-line"></i> <span>${message || 'Guardado en la nube'}</span>`;
     }
   });
 
@@ -39,21 +39,21 @@ document.addEventListener('DOMContentLoaded', () => {
     cloudBadgeEl.addEventListener('click', async () => {
       const localCount = (window.cumpleStore.data?.comida?.length || 0) + (window.cumpleStore.data?.invitados?.length || 0);
       const action = confirm(
-        `☁️ Sincronización con Supabase Cloud\n\n` +
+        `☁️ Guardado en la nube\n\n` +
         `Tu equipo actual tiene: ${localCount} ítems guardados.\n\n` +
         `• Haz clic en ACEPTAR para FORZAR SUBIDA de tus datos a la nube.\n` +
         `• Haz clic en CANCELAR para FORZAR DESCARGA de lo que haya en la nube.`
       );
       if (action) {
-        cloudBadgeEl.innerHTML = `<i class="ri-refresh-line"></i> <span>Subiendo a Supabase...</span>`;
+        cloudBadgeEl.innerHTML = `<i class="ri-refresh-line"></i> <span>Subiendo...</span>`;
         const ok = await window.cumpleStore.forcePushToCloud();
         if (ok) {
-          alert('¡Tus datos locales fueron subidos a Supabase Cloud con éxito! 🎉 Ahora cualquier otro equipo los verá al instante.');
+          alert('¡Tus datos locales se guardaron en la nube con éxito! 🎉 Ahora cualquier otro equipo los verá al instante.');
         } else {
-          alert('No se pudo subir a Supabase. Revisa tu conexión a internet.');
+          alert('No se pudo guardar en la nube. Revisa tu conexión a internet.');
         }
       } else {
-        cloudBadgeEl.innerHTML = `<i class="ri-refresh-line"></i> <span>Descargando de Supabase...</span>`;
+        cloudBadgeEl.innerHTML = `<i class="ri-refresh-line"></i> <span>Descargando...</span>`;
         await window.cumpleStore.pullFromCloud(false);
       }
     });

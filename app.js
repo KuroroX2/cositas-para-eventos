@@ -17,12 +17,8 @@ function initCategoryFilters() {
   const cards = document.querySelectorAll('.feature-card');
 
   tabs.forEach(tab => {
-    tab.addEventListener('click', (e) => {
+    tab.addEventListener('click', () => {
       const selectedCat = tab.getAttribute('data-category');
-      if (selectedCat === 'cumpleanos') {
-        window.location.href = 'cumpleanos/index.html';
-        return;
-      }
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
 
@@ -33,6 +29,11 @@ function initCategoryFilters() {
         } else {
           card.style.display = 'none';
         }
+      });
+
+      // Ocultar la seccion completa si no le queda ninguna tarjeta
+      document.querySelectorAll('[data-filtrable]').forEach(sec => {
+        sec.hidden = ![...sec.querySelectorAll('.feature-card')].some(c => c.style.display !== 'none');
       });
     });
   });
@@ -66,10 +67,9 @@ function initWeddingDemo() {
     rsvpForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('guestName').value;
-      const diet = document.getElementById('guestDiet').value;
 
       if (successMsg) {
-        successMsg.innerHTML = `🎉 <strong>¡Asistencia confirmada, ${name}!</strong> Preferencia: ${diet}. Los datos se guardarían en Supabase en tiempo real.`;
+        successMsg.textContent = `¡Asistencia confirmada, ${name}! Así de fácil confirman tus invitados, y tú ves la lista al día.`;
         successMsg.style.display = 'block';
       }
       rsvpForm.reset();
@@ -83,12 +83,11 @@ function initWeddingDemo() {
   questBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const questName = btn.getAttribute('data-quest');
-      btn.innerText = '✅ ¡Cazada!';
-      btn.style.background = '#10b981';
-      btn.style.color = 'white';
+      btn.innerText = '¡Lista!';
+      btn.classList.add('done');
 
       if (questSuccess) {
-        questSuccess.innerHTML = `✨ <strong>¡Foto cazada para el desafío "${questName}"!</strong> Se ha sumado al muro colectivo y al ranking del evento.`;
+        questSuccess.innerHTML = `<strong>¡Misión "${questName}" cumplida!</strong> La foto ya está en el álbum y suma puntos.`;
         questSuccess.style.display = 'block';
       }
     });
@@ -96,10 +95,19 @@ function initWeddingDemo() {
 }
 
 // --------------------------------------------------------------------------
-// 3. Countdown Timer (Mock for Nov 28, 2026)
+// 3. Cuenta regresiva del ejemplo (siempre el proximo segundo sabado de noviembre)
 // --------------------------------------------------------------------------
 function initCountdown() {
-  const targetDate = new Date('November 28, 2026 17:00:00').getTime();
+  const segundoSabado = (anio) => {
+    const d = new Date(anio, 10, 1, 17, 0, 0);
+    d.setDate(1 + ((6 - d.getDay() + 7) % 7) + 7);
+    return d;
+  };
+  let fecha = segundoSabado(new Date().getFullYear());
+  if (fecha - Date.now() < 30 * 24 * 60 * 60 * 1000) fecha = segundoSabado(new Date().getFullYear() + 1);
+  const targetDate = fecha.getTime();
+  const fechaEl = document.getElementById('demoFecha');
+  if (fechaEl) fechaEl.textContent = `Sábado ${fecha.getDate()} de noviembre de ${fecha.getFullYear()}`;
 
   function update() {
     const now = new Date().getTime();

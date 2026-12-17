@@ -10,36 +10,25 @@
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Principal">
     <div class="container nav-container">
-      <a href="/" class="brand-logo">
-        <div class="brand-icon">✨</div>
-        <span>Cositas para <span class="brand-highlight">Eventos</span></span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="/" class="nav-link">Inicio</a></li>
+      <a href="/" class="brand-logo">Cositas para <span class="brand-highlight">Eventos</span></a>
+      <button type="button" class="btn btn-primary btn-sm nav-cart" id="openCartBtn">Carrito (<span id="cartBadge">0</span>)</button>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
+      <ul class="nav-links" id="menu">
+        <li><a href="/#servicios-digitales" class="nav-link">Invitaciones</a></li>
+        <li><a href="/#recuerdos-fisicos" class="nav-link">Recuerdos</a></li>
         <li><a href="/#demo-matrimonio" class="nav-link">Matrimonio</a></li>
         <li><a href="/cumpleanos/" class="nav-link">Cumpleaños</a></li>
+        <li><a href="/tienda/" class="nav-link active">Tienda</a></li>
         <li><a href="/#cotizador" class="nav-link">Cotizador</a></li>
-        <li><a href="/tienda/" class="nav-link active">🛍️ Tienda</a></li>
       </ul>
-
-      <div class="nav-actions">
-        <button type="button" class="btn btn-primary" id="openCartBtn">
-          🛍️ Carrito (<span id="cartBadge">0</span>)
-        </button>
-      </div>
     </div>
   </nav>
 
   <!-- Store Header -->
   <header class="store-header">
     <div class="container">
-      <div class="badge-tag">
-        <span>🛍️ Catálogo Completo & Carrito de Compras</span>
-      </div>
       <h1 class="hero-title" style="font-size: clamp(2rem, 4vw, 3rem);">
         Elige tus <span class="brand-highlight">Cositas para Eventos</span>
       </h1>
@@ -54,17 +43,17 @@
     <div class="container">
       <div class="store-toolbar">
         <div class="category-tabs" id="categoryFilters" style="margin-bottom: 0;">
-          <button type="button" class="tab-btn active" data-filter="all">🌟 Todos</button>
-          <button type="button" class="tab-btn" data-filter="matrimonio">💍 Matrimonios</button>
-          <button type="button" class="tab-btn" data-filter="cumpleanos">🎂 Cumpleaños</button>
-          <button type="button" class="tab-btn" data-filter="bautizo">👶 Bautizos & Baby</button>
-          <button type="button" class="tab-btn" data-filter="graduacion">🎓 Graduaciones</button>
-          <button type="button" class="tab-btn" data-filter="web">💻 Invitaciones Web</button>
+          <button type="button" class="tab-btn active" data-filter="all">Todos</button>
+          <button type="button" class="tab-btn" data-filter="matrimonio">Matrimonios</button>
+          <button type="button" class="tab-btn" data-filter="cumpleanos">Cumpleaños</button>
+          <button type="button" class="tab-btn" data-filter="bautizo">Bautizos & Baby</button>
+          <button type="button" class="tab-btn" data-filter="graduacion">Graduaciones</button>
+          <button type="button" class="tab-btn" data-filter="web">Invitaciones Web</button>
         </div>
 
         <div class="store-search-wrap">
           <label for="catalogSearch" class="sr-only">Buscar producto</label>
-          <input type="search" id="catalogSearch" class="form-control store-search" placeholder="🔍 Buscar producto...">
+          <input type="search" id="catalogSearch" class="form-control store-search" placeholder="Buscar producto">
         </div>
       </div>
 
@@ -80,9 +69,9 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-logo">✨ Cositas para Eventos</div>
+      <div class="footer-logo">Cositas para Eventos</div>
       <p style="margin-bottom: 14px;">Papelería personalizada, juegos e invitaciones web para celebrar momentos únicos.</p>
-      <p>© 2026 Cositas para Eventos — cositaspaeventos.cl</p>
+      <p>© 2026 Cositas para Eventos</p>
     </div>
   </footer>
 
@@ -114,7 +103,7 @@
     <div class="dark-drawer-panel">
       <div class="dark-drawer-header">
         <div>
-          <h2 id="cartTitle" style="font-family: var(--font-display); font-size: 1.35rem;">🛍️ Tu Carrito</h2>
+          <h2 id="cartTitle" style="font-family: var(--font-display); font-size: 1.35rem;">Tu carrito</h2>
           <p id="cartSubtitle" style="font-size: 0.85rem; color: var(--text-muted);">0 productos</p>
         </div>
         <button type="button" class="dark-close" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
@@ -146,7 +135,7 @@
         </div>
 
         <button type="button" class="btn btn-primary" id="checkoutWhatsappBtn" style="width: 100%; margin-bottom: 8px;">
-          💬 Pedir por WhatsApp
+          Pedir por WhatsApp
         </button>
         <button type="button" class="btn btn-secondary btn-sm" id="clearCartBtn" style="width: 100%;">
           Vaciar carrito
@@ -157,6 +146,7 @@
 
   <div class="store-toast" id="cartToast" role="status" aria-live="polite"></div>
 
+  <script src="/menu.js"></script>
   <script src="/tienda.js"></script>
 </body>
 </html>
