@@ -302,7 +302,7 @@
             <div style="display: flex; justify-content: space-between;"><strong style="color: #5A6578;">Invitado(s):</strong> <span style="font-weight: 700; color: #1A233A;">${escapeHtml(displayName)}</span></div>
             <div style="display: flex; justify-content: space-between;"><strong style="color: #5A6578;">Estado:</strong> <span style="color: #27ae60; font-weight: 700;">✓ Asistencia Confirmada (結び)</span></div>
             <div style="display: flex; justify-content: space-between;"><strong style="color: #5A6578;">Pase(s) Asignado(s):</strong> <span style="font-weight: 700;">${pasesCount} Persona${pasesCount > 1 ? 's' : ''}</span></div>
-            <div style="display: flex; justify-content: space-between; border-top: 1px dashed rgba(212, 175, 55, 0.3); padding-top: 0.4rem;"><strong style="color: #D81B60;">Código de Pase Oficial:</strong> <span class="code-mono" style="font-weight: 800; font-size: 1.05rem; color: #D81B60;">${escapeHtml(conf.code || 'LN-2026')}</span></div>
+            <div style="display: flex; justify-content: space-between; border-top: 1px dashed rgba(212, 175, 55, 0.3); padding-top: 0.4rem;"><strong style="color: #D81B60;">Código de Pase Oficial:</strong> <span class="code-mono" style="font-weight: 800; font-size: 1.05rem; color: #D81B60;">${escapeHtml(conf.code || 'LN-2027')}</span></div>
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 0.75rem;">
@@ -435,7 +435,7 @@
 
     if (guestNameEl) guestNameEl.textContent = displayName;
     if (passCountEl) passCountEl.textContent = `${pasesCount} Persona${pasesCount > 1 ? 's' : ''}`;
-    if (passCodeEl) passCodeEl.textContent = conf.code || 'LN-2026';
+    if (passCodeEl) passCodeEl.textContent = conf.code || 'LN-2027';
 
     // Dieta display
     let dietarySummary = [];

@@ -1240,7 +1240,7 @@
     try {
       if (typeof window.JSZip === 'function') {
         const zip = new window.JSZip();
-        const folder = zip.folder('Fotos_Matrimonio_Laura_Nico_2026');
+        const folder = zip.folder('Fotos_Matrimonio_Laura_Nico_2027');
 
         for (let i = 0; i < photos.length; i++) {
           const p = photos[i];

@@ -154,7 +154,7 @@ window.dbSupabase = {
         .insert([{
           event_slug: 'laura-y-nico',
           invitation_id: rsvpData.invCode || null,
-          pass_code: rsvpData.code || 'LN-2026',
+          pass_code: rsvpData.code || 'LN-2027',
           name1: rsvpData.name,
           attendance1: rsvpData.attendance === 'si' || rsvpData.attendance1 === 'si',
           dietary1: rsvpData.dietary || 'Ninguna',
