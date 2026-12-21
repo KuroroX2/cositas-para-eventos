@@ -1,7 +1,7 @@
 /**
  * LAURA & NICO — NUESTRO MATRIMONIO
  * Panel de Administración para los Novios con SUPABASE CLOUD + Datos Semilla
- * (Clave: "sakura" o "pastox" • Registro de Invitados • Generador de Links • Sorteo & Fotos)
+ * (Clave: "Wantan" • Registro de Invitados • Generador de Links • Sorteo & Fotos)
  */
 
 (function() {
@@ -26,7 +26,7 @@
     }
   } catch(e) {}
 
-  const ADMIN_PIN = 'sakura'; // Clave de acceso principal
+  const ADMIN_PIN = 'wantan'; // Clave de acceso principal
 
   // 19 Invitaciones oficiales iniciales preparadas para el evento
   const DEFAULT_SEED_INVITATIONS = [];
@@ -136,7 +136,7 @@
       });
     }
 
-    // Login Form: Check PIN ("sakura" o "pastox")
+    // Login Form: Check PIN ("Wantan")
     if (loginForm) {
       loginForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -144,7 +144,7 @@
         const pin = (pinInput ? pinInput.value : '').trim().toLowerCase();
         const errEl = document.getElementById('admin-login-error');
 
-        if (pin === ADMIN_PIN || pin === 'pastox' || pin === 'lauranico' || pin === '17102026' || pin === '2026' || pin === 'laura' || pin === 'nico') {
+        if (pin === ADMIN_PIN) {
           sessionStorage.setItem('novios_logged_in', 'true');
           if (errEl) errEl.style.display = 'none';
           showDashboard();
