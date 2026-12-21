@@ -153,10 +153,10 @@ function initAtmosphereParticles() {
 }
 
 /* ==========================================================================
-   1. COUNTDOWN TIMER (17 de Octubre de 2026 a las 16:30 hrs)
+   1. COUNTDOWN TIMER (10 de Abril de 2027 a las 14:30 hrs)
    ========================================================================== */
 function initCountdown() {
-  const weddingDate = new Date('2026-10-17T16:30:00-03:00').getTime();
+  const weddingDate = new Date('2027-04-10T14:30:00-04:00').getTime();
 
   const daysEl = document.getElementById('cd-days');
   const hoursEl = document.getElementById('cd-hours');
@@ -207,10 +207,10 @@ function initCalendarActions() {
   ];
 
   const title = encodeURIComponent("Matrimonio Laura & Nico 🌸 (結び)");
-  const details = encodeURIComponent("¡Celebración del Matrimonio de Laura & Nico en Jardín Botánico & Casona Sakura! Ceremonia de Unión (Musubi), Brindis Sake & Fiesta de las Linternas.");
-  const location = encodeURIComponent("Jardín Botánico & Casona Sakura, Camino El Olivar 4500, Santiago / Pirque, Chile");
-  const startIso = "20261017T193000Z";
-  const endIso = "20261018T063000Z";
+  const details = encodeURIComponent("¡Celebración del Matrimonio de Laura & Nico en Parcela 4, Condominio Mirador del Valle, Curacaví! Ceremonia de Unión (Musubi), Brindis Sake & Fiesta de las Linternas.");
+  const location = encodeURIComponent("Parcela 4, Condominio Mirador del Valle, Curacaví, Región Metropolitana, Chile");
+  const startIso = "20270410T183000Z";
+  const endIso = "20270411T053000Z";
 
   // Google Calendar
   googleBtns.forEach(btn => {
@@ -238,16 +238,16 @@ function downloadAppleIcsCalendar() {
   const icsData = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Laura & Nico//Matrimonio 2026//ES',
+    'PRODID:-//Laura & Nico//Matrimonio 2027//ES',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    'UID:boda-laura-nico-20261017@casonasakura',
+    'UID:boda-laura-nico-20270410@miradordelvalle',
     'SUMMARY:🌸 Matrimonio Laura & Nico (結び)',
-    'DESCRIPTION:¡Celebración de nuestro matrimonio en Jardín Botánico & Casona Sakura! Ceremonia Musubi, Brindis Sake y Fiesta de las Linternas.',
-    'LOCATION:Jardín Botánico & Casona Sakura, Camino El Olivar 4500, Santiago / Pirque, Chile',
-    'DTSTART:20261017T193000Z',
-    'DTEND:20261018T063000Z',
+    'DESCRIPTION:¡Celebración de nuestro matrimonio en Parcela 4, Condominio Mirador del Valle, Curacaví! Ceremonia Musubi, Brindis Sake y Fiesta de las Linternas.',
+    'LOCATION:Parcela 4, Condominio Mirador del Valle, Curacaví, Región Metropolitana, Chile',
+    'DTSTART:20270410T183000Z',
+    'DTEND:20270411T053000Z',
     'STATUS:CONFIRMED',
     'END:VEVENT',
     'END:VCALENDAR'

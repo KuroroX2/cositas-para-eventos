@@ -640,7 +640,7 @@
       const verb = isPlural ? 'invitarlos' : 'invitarte';
       const waitVerb = isPlural ? '¡Los esperamos con todo nuestro cariño y honor!' : '¡Te esperamos con todo nuestro cariño y honor!';
 
-      const waMsg = `${greeting} 🌸\nCon muchísima alegría queremos ${verb} a nuestro matrimonio en el Jardín Botánico & Casona Sakura el sábado 17 de octubre de 2026.\n\nAquí tienes tu invitación oficial con tus pases reservados:\n${link}\n\n${waitVerb}\n— Laura & Nico (結び)`;
+      const waMsg = `${greeting} 🌸\nCon muchísima alegría queremos ${verb} a nuestro matrimonio en Parcela 4, Condominio Mirador del Valle, Curacaví el sábado 10 de abril de 2027 a las 14:30 hrs.\n\nAquí tienes tu invitación oficial con tus pases reservados:\n${link}\n\n${waitVerb}\n— Laura & Nico (結び)`;
 
       let cleanPhone = (inv.phone || '').replace(/\D/g, '');
       if (cleanPhone.length === 9 && cleanPhone.startsWith('9')) {
@@ -1113,7 +1113,7 @@
           <div class="ticket-brand" style="color: #D81B60; font-weight: 700; letter-spacing: 0.12em; font-size: 0.78rem;">🌸 MATRIMONIO LAURA & NICO • SORTEO 結び</div>
           <div class="ticket-guest-name" style="font-family: 'Playfair Display', serif; font-size: 1.45rem; color: #1A233A; margin: 0.4rem 0; font-weight: 700;">${namesText}</div>
           <div class="ticket-code-box" style="margin: 0.5rem 0; font-size: 0.88rem; color: #5A6578;">CÓDIGO DE PASE: <strong style="color: #D81B60; font-family: monospace; font-size: 1.15rem; background: rgba(216, 27, 96, 0.1); padding: 3px 9px; border-radius: 5px;">${escapeHtml(r.code || 'LN-0000')}</strong></div>
-          <div class="ticket-foot" style="font-size: 0.74rem; color: #5A6578; margin-top: 0.4rem;">17 de Octubre de 2026 • Jardín Botánico & Casona Sakura 🎁</div>
+          <div class="ticket-foot" style="font-size: 0.74rem; color: #5A6578; margin-top: 0.4rem;">10 de Abril de 2027 • 14:30 hrs • Parcela 4, Condominio Mirador del Valle, Curacaví 🎁</div>
         </div>
       `;
     }).join('');

@@ -295,7 +295,7 @@
             ¡Asistencia Confirmada con Éxito! 🌸
           </h3>
           <p style="font-size: 0.88rem; color: #5A6578; margin-bottom: 1.4rem; line-height: 1.5;">
-            ¡Qué honor contar con tu presencia! Ya tenemos tu lugar reservado para celebrar juntos en el Jardín Botánico &amp; Casona Sakura.
+            ¡Qué honor contar con tu presencia! Ya tenemos tu lugar reservado para celebrar juntos en Parcela 4, Condominio Mirador del Valle, Curacaví.
           </p>
 
           <div style="background: #FFFFFF; border: 1.5px dashed rgba(212, 175, 55, 0.5); padding: 1.1rem 1.2rem; border-radius: 12px; margin-bottom: 1.5rem; text-align: left; font-size: 0.84rem; display: flex; flex-direction: column; gap: 0.5rem;">
