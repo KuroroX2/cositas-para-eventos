@@ -5,3 +5,6 @@ node_modules/
 .env.local
 .vscode/
 .idea/
+
+# Contiene datos personales de invitados: solo copia local
+supabase_schema.sql
