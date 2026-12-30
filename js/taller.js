@@ -408,6 +408,9 @@
   });
   ojo.observe($('taller')); ojo.observe($('vista'));
 
+  // Si el panel fijo no cabe en una pantalla bajita, sube lo justo para que se alcance el botón de pedir.
+  new ResizeObserver(() => $('vista').style.setProperty('--alto', `${$('vista').offsetHeight}px`)).observe($('vista'));
+
   // Un link compartido abre directo en la plancha.
   if (location.hash.includes('k=')) vista = 'plancha';
   E.simbolos(); lista(); leer(); categoria = E.DIBUJOS[e.d].c || categoria;
