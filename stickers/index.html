@@ -27,7 +27,7 @@
   <main id="contenido">
     <section class="titular rosa papel">
       <h1>Arma tus stickers</h1>
-      <p>Escribe un nombre, toca un diseño y listo. Todo lo demás es opcional.</p>
+      <p>Escribe un nombre, toca un diseño y listo. Cada hoja A4 cuesta $5.990.</p>
       <div class="secciones" id="secciones" role="group" aria-label="Tipo de sticker">
         <button type="button" data-k="pack"><svg data-m="pack" viewBox="0 0 80 50"></svg>Pack escolar</button>
         <button type="button" data-k="cosas"><svg data-m="marcar" viewBox="0 0 45 17"></svg>Marcar cosas</button>
@@ -50,11 +50,14 @@
           <div class="dospor" data-para="pack cuadernos"><input class="campo" id="curso" placeholder="Curso (opcional)" aria-label="Curso, opcional"><input class="campo" id="colegio" placeholder="Colegio (opcional)" aria-label="Colegio, opcional"></div>
           <input class="campo" id="red" data-para="negocio" placeholder="Instagram o web (opcional)" aria-label="Instagram o página web, opcional">
         </div>
-        <div class="grupo" id="grupoFoto"><h2 id="tituloFoto">Tu foto</h2>
-          <label class="subir"><input type="file" id="archivo" accept="image/*"><span id="nombreFoto">Elegir una foto</span></label>
-          <p class="error" id="errorFoto" role="alert" hidden>No pudimos abrir esa imagen. Prueba con una JPG o PNG.</p>
+        <div class="grupo" id="grupoCon" data-para="cosas lapices logros"><h2>¿Qué imagen llevan?</h2><div class="ops" id="con" role="radiogroup" aria-label="Qué imagen llevan"></div></div>
+        <div class="grupo" id="grupoFoto"><h2 id="tituloFoto">Tus fotos</h2>
+          <ul class="fotos" id="fotos" hidden></ul>
+          <label class="subir" id="subir"><input type="file" id="archivo" accept="image/*" multiple><span id="nombreFoto">Elegir una o varias fotos</span></label>
+          <ul class="fotosramo" id="fotosRamo" hidden></ul>
+          <p class="error" id="errorFoto" role="alert" hidden></p>
           <p id="ayudaFoto"></p>
-          <label class="ajuste" id="ajuste" hidden><b>Acercar</b><input type="range" id="zoom" min="1" max="2.5" step="0.05" value="1"></label>
+          <label class="ajuste" id="ajuste" hidden><b id="queAjusta">Acercar</b><input type="range" id="zoom" min="1" max="2.5" step="0.05" value="1"></label>
         </div>
         <div class="grupo" id="grupoFigura" data-para="sellos negocio"><h2 id="tituloFigura">¿Qué lleva el sello?</h2><div class="ops tres" id="figuras" role="radiogroup" aria-label="Qué lleva el sello"></div></div>
         <div class="grupo" data-para="sellos foto negocio"><h2 id="tituloFrase">¿Qué dice?</h2>
@@ -100,10 +103,11 @@
         <div class="escena" id="escena"></div>
         <div class="hoja" id="hoja" hidden></div>
         <div class="paginas" id="paginas" hidden><button type="button" id="antes" aria-label="Hoja anterior">‹</button><span id="pagina"></span><button type="button" id="despues" aria-label="Hoja siguiente">›</button></div>
+        <p class="cuesta"><b id="valor"></b> <span id="cadaUno"></span></p>
         <p><b id="resumen"></b> <span id="llega"></span></p>
         <button class="btn" type="submit" form="taller" id="pedir">Pedir por WhatsApp</button>
         <button class="btn claro" type="button" id="sumar">Agregar y armar otra plancha</button>
-        <p>Te confirmamos el valor y el envío por WhatsApp. Las imágenes son de referencia.</p>
+        <p>El envío se paga aparte y lo vemos por WhatsApp. Las imágenes son de referencia.</p>
       </div>
     </section>
     <section class="banda otros" data-para="cosas"><div class="dentro"><h2>Un tamaño para cada cosa</h2><ul class="trae">
@@ -136,8 +140,9 @@
     <header><h2 id="tituloPedido">Mi pedido</h2><button type="button" class="cerrar" id="cerrarPedido" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></header>
     <div class="items" id="items"></div>
     <footer class="cielo">
+      <p class="total"><span>Total sin envío</span><b id="total"></b></p>
       <div class="dospor"><input class="campo" id="comuna" maxlength="40" placeholder="Comuna" aria-label="Comuna de envío, opcional"><input class="campo" id="fecha" maxlength="40" placeholder="¿Para cuándo?" aria-label="Para cuándo lo necesitas, opcional"></div>
-      <p id="notaFotos" hidden>Recuerda mandarnos tu foto o logo en el mismo chat.</p>
+      <p id="notaFotos" hidden>Recuerda mandarnos tus fotos o tu logo en el mismo chat.</p>
       <button type="button" class="btn" id="enviar">Pedir todo por WhatsApp</button>
       <button type="button" class="btn claro" id="seguir">Armar otra plancha</button>
       <button type="button" class="enlace" id="vaciar">Vaciar pedido</button>

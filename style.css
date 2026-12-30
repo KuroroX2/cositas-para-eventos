@@ -185,17 +185,22 @@ textarea.campo{font-size:17px;font-weight:500;line-height:1.5}
 .ops.tres{grid-template-columns:repeat(3,1fr)}
 .subir{position:relative;display:grid;place-items:center;min-height:110px;border:3px dashed var(--tinta);border-radius:22px;background:#ffffff8c;font-weight:800;font-size:19px;cursor:pointer}.subir:hover{background:#fff}
 .subir input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.subir:has(:focus-visible){outline:3px solid var(--tinta);outline-offset:2px}
+.fotos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}.fotos li{position:relative}
+.cuadro{border:3px solid #fff;border-radius:18px;padding:0;overflow:hidden;background:#fff;width:100%;aspect-ratio:1;display:block}.cuadro svg{width:100%;height:100%;display:block}.cuadro[aria-pressed=true]{border-color:var(--tinta)}.cuadro:disabled{cursor:default}
+.sacar{border:0;background:var(--tinta);color:#fff;width:44px;height:44px;border-radius:15px;font:800 24px/1 "M PLUS Rounded 1c"}.fotos .sacar{position:absolute;top:-7px;right:-7px;width:34px;height:34px;border-radius:50%;font-size:20px}
+.fotosramo{list-style:none;padding:0;display:grid;gap:8px}.fotosramo li{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:12px;align-items:center;font-weight:800;line-height:1.3}.fotosramo .ajuste{grid-column:1/-1}.fotosramo .cuadro{border-radius:14px}.fotosramo .btn{position:relative;min-height:44px;padding:6px 16px;font-size:16px;border-radius:15px;cursor:pointer}.fotosramo .btn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.fotosramo .btn:has(:focus-visible){outline:3px solid var(--tinta);outline-offset:2px}
+.vista .cuesta{font-size:17px;line-height:1.1}.cuesta b{font:400 28px/1.1 var(--titulo)}.item .cantidad strong{margin-left:auto}
 .ajuste{display:flex;gap:16px;align-items:center}.ajuste input{flex:1;height:44px;accent-color:var(--frutilla)}
 .paginas{display:flex;align-items:center;gap:12px;font-weight:800}.paginas button{width:46px;height:46px;border:0;border-radius:15px;background:#fff;font:800 26px/1 "M PLUS Rounded 1c"}
 .mandos>.btn{justify-self:start}
 .mas{background:#ffffff8c;border-radius:22px;padding:4px 20px}.mas summary{cursor:pointer;font-weight:800;padding:14px 0}
 .mas>div{display:grid;gap:24px;padding:8px 0 22px}.mas legend{font:800 17px/1.3 "M PLUS Rounded 1c";margin-bottom:10px}.mas .ops label{background:#fff}
-.escena{width:min(100%,calc((100vh - 365px)*.862),620px);min-width:min(100%,220px);border-radius:26px;overflow:hidden;box-shadow:var(--sombra)}.escena svg{width:100%}
+.escena{width:min(100%,calc((100vh - 408px)*.862),620px);min-width:min(100%,220px);border-radius:26px;overflow:hidden;box-shadow:var(--sombra)}.escena svg{width:100%}
 .vista .filtros{justify-content:center}
 .barraprev{display:none}.barraprev .cuadrada{width:58px!important}
 .vista{position:sticky;top:min(0px,calc(100vh - var(--alto,0px)));padding:20px var(--lado);display:grid;gap:12px;justify-items:center;align-content:center;min-height:min(100vh,980px)}
-.vista .hoja{width:min(100%,calc((100vh - var(--resto,380px))*.707),560px);min-width:min(100%,200px)}
-.vista:has(.paginas:not([hidden])){--resto:440px}
+.vista .hoja{width:min(100%,calc((100vh - var(--resto,423px))*.707),560px);min-width:min(100%,200px)}
+.vista:has(.paginas:not([hidden])){--resto:483px}
 .vista .btn{width:min(100%,420px)}
 .vista p{text-align:center;font-size:16px;line-height:1.4;max-width:62ch}
 .cantidad{display:flex;align-items:center;gap:14px}

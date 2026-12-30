@@ -34,7 +34,7 @@ const Escenas = (() => {
   // op: datos del diseño; pieza(w, h, i) dibuja una etiqueta de ese tamaño.
   function cosas(op) {
     const p = Etiquetas.PALETAS[op.paleta], n = p.colores.length;
-    const pieza = (w, h, i) => Etiquetas.etiqueta({ ...op, w, h, color: p.colores[i % n], tinta: p.tinta });
+    const pieza = (w, h, i) => Etiquetas.etiqueta({ ...op, i, w, h, color: p.colores[i % n], tinta: p.tinta });
     return marco(250, 290, `${fondo(250, 290, 150)}${recorteLapiz}
       ${sombra(62, 203, 42)}${sombra(172, 200, 74, 8)}
       ${botella(pieza(45, 32, 4))}
@@ -45,7 +45,7 @@ const Escenas = (() => {
   }
 
   function libretas(op) {
-    const p = Etiquetas.PALETAS[op.paleta], F = Etiquetas.FORMATOS[op.formato], ramos = op.ramos.length ? op.ramos : [''], n = ramos.length;
+    const p = Etiquetas.PALETAS[op.paleta], F = Etiquetas.FORMATOS[op.formato], ramos = op.ramos.length ? op.vistos || op.ramos : [''], n = ramos.length;
     const tapas = ['#b9a6f5', '#8fcdf5', '#f59fbd'];
     return (x, y, giro, i) => {
       const ramo = ramos[i % n], k = Math.min(1.35, 122 / F.w), w = F.w * k;
@@ -54,7 +54,7 @@ const Escenas = (() => {
         <rect width="148" height="200" rx="7" fill="${tapas[i]}"/><path d="M15 0v200" stroke="#1d1230" stroke-opacity=".13" stroke-width="2"/>
         ${[0, 1, 2, 3].map(j => `<circle cx="${35 + j * 31}" cy="${172 + (j % 2) * 9}" r="5" fill="#fff" opacity=".28"/>`).join('')}
         <rect width="148" height="200" rx="7" fill="url(#e-luz)"/>
-        <g transform="translate(${18 + (128 - w) / 2} 42) scale(${k})">${pega(Etiquetas.cuaderno({ ...op, w: F.w, h: F.h, color: p.colores[(n > 1 ? i % n : i) % p.colores.length], tinta: p.tinta, ramo, dibujo: op.porRamo && ramo ? Etiquetas.RAMOS[ramo] || 'lapiz' : op.dibujo }))}</g>
+        <g transform="translate(${18 + (128 - w) / 2} 42) scale(${k})">${pega(Etiquetas.cuaderno({ ...op, w: F.w, h: F.h, color: p.colores[(n > 1 ? op.ramos.indexOf(ramo) : i) % p.colores.length], tinta: p.tinta, ramo, ...Etiquetas.imagenRamo(op, ramo, i) }))}</g>
         ${Array.from({ length: 13 }, (_, j) => `<circle cx="8" cy="${13 + j * 14.500}" r="2.300" fill="#1d1230" opacity=".5"/><path d="M8 ${13 + j * 14.5}c-13-1-13-8 0-7" fill="none" stroke="#a5a0b3" stroke-width="2.200" stroke-linecap="round"/>`).join('')}</g>`;
     };
   }
@@ -64,7 +64,7 @@ const Escenas = (() => {
   }
 
   const seis = ['#ffd447', '#6fc7a0', '#7fb2f5', '#f59fbd', '#b9a6f5', '#ffae7a'];
-  const angosta = op => { const p = Etiquetas.PALETAS[op.paleta]; return i => Etiquetas.etiqueta({ ...op, w: 45, h: 9, color: p.colores[i % p.colores.length], tinta: p.tinta }); };
+  const angosta = op => { const p = Etiquetas.PALETAS[op.paleta]; return i => Etiquetas.etiqueta({ ...op, i, w: 45, h: 9, color: p.colores[i % p.colores.length], tinta: p.tinta }); };
   function lapices(op) {
     const pieza = angosta(op);
     return marco(250, 290, `<rect width="250" height="290" fill="url(#e-mesa)"/>${recorteLapiz}
@@ -78,7 +78,7 @@ const Escenas = (() => {
 
   function sellos(op) {
     const p = Etiquetas.PALETAS[op.paleta], n = p.colores.length;
-    const pieza = (mm, i) => pega(Etiquetas.sello({ ...op, mm, color: p.colores[i % n], tinta: p.tinta }));
+    const pieza = (mm, i) => pega(Etiquetas.sello({ ...op, foto: op.fotos && Etiquetas.turno(op.fotos, i), mm, color: p.colores[i % n], tinta: p.tinta }));
     return marco(250, 290, `${fondo(250, 290, 120)}${sombra(158, 172, 84, 9)}${sombra(52, 175, 42, 7)}
       <path d="m92 72 14-22h108l16 22Z" fill="url(#e-kraft2)"/><rect x="92" y="72" width="138" height="98" rx="2" fill="url(#e-kraft)"/><path d="M150 50h22l2 22v98h-26V72Z" fill="#fff" opacity=".34"/><path d="M92 73h138" stroke="#8f6438" stroke-width="1.200" opacity=".6"/>
       <g transform="translate(131 88)">${pieza(60, 0)}</g>
@@ -89,7 +89,7 @@ const Escenas = (() => {
 
   function foto(op) {
     const p = Etiquetas.PALETAS[op.paleta], n = p.colores.length;
-    const pieza = (mm, i) => pega(Etiquetas.sello({ ...op, mm, color: p.colores[i % n], tinta: p.tinta }));
+    const pieza = (mm, i) => pega(Etiquetas.sello({ ...op, foto: op.fotos && Etiquetas.turno(op.fotos, i), mm, color: p.colores[i % n], tinta: p.tinta }));
     return marco(250, 290, `${fondo(250, 290, 150)}${sombra(130, 186, 110, 8)}
       <rect x="26" y="34" width="198" height="138" rx="10" fill="url(#e-metal)"/><rect x="27" y="35" width="196" height="136" rx="9" fill="none" stroke="#fff" stroke-opacity=".7"/><path d="M14 172h222l-5 10c-1 2-3 3-5 3H24c-2 0-4-1-5-3Z" fill="#b8b4c5"/><path d="M14 172h222" stroke="#fff" stroke-width="1.500"/>
       <g transform="translate(44 50) rotate(-7 32 32)">${pieza(66, 0)}</g><g transform="translate(134 82) rotate(6 32 32)">${pieza(72, 1)}</g>

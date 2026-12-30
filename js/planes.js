@@ -29,16 +29,16 @@ const Planes = (() => {
   // Un pack alcanza para pegar un sticker por tarea, todos los días del mes.
   const planchasLogros = n => Math.ceil((n || 6) * 7 * SEMANAS / POR_PLANCHA);
 
-  const logro = (op, i, x, y, mm) => { const p = E.PALETAS[op.paleta]; return E.sello({ ...op, x, y, mm, uno: ELOGIOS[i % ELOGIOS.length], dos: '', grande: true, color: p.colores[i % p.colores.length], tinta: p.tinta, foto: '', logo: '' }); };
-  const completa = (op, i, x, y, mm) => { const p = E.PALETAS[op.paleta]; return E.sello({ ...op, x, y, mm, uno: '¡Semana', dos: 'completa!', color: p.colores[i % p.colores.length], tinta: p.tinta, foto: '', logo: '' }); };
+  const logro = (op, i, x, y, mm) => { const p = E.PALETAS[op.paleta]; return E.sello({ ...op, x, y, mm, uno: ELOGIOS[i % ELOGIOS.length], dos: '', grande: true, color: p.colores[i % p.colores.length], tinta: p.tinta, foto: op.fotos && E.turno(op.fotos, i), logo: '' }); };
+  const completa = (op, i, x, y, mm) => { const p = E.PALETAS[op.paleta]; return E.sello({ ...op, x, y, mm, uno: '¡Semana', dos: 'completa!', color: p.colores[i % p.colores.length], tinta: p.tinta, foto: op.fotos && E.turno(op.fotos, i), logo: '' }); };
 
   // El interior de la hoja semanal, en milímetros. «pegados» la muestra en uso.
   function semana(op, n = 0, pegados = 0) {
     const p = E.PALETAS[op.paleta], color = p.colores[n % p.colores.length], suave = p.colores[(n + 1) % p.colores.length], osc = p.tinta === '#ffffff' ? TINTA : p.tinta, clara = p.tinta === '#ffffff';
     const filas = op.tareas.length ? op.tareas : Array(6).fill(''), alto = Math.min(40, 188 / filas.length), X = 8, TX = 56, CX = (191 - TX) / 7, Y = 61;
     let s = `<rect width="210" height="297" fill="#fff"/><rect x="${X}" y="8" width="194" height="41" rx="8" fill="${color}"${borde(color, .5)}/>`;
-    const con = E.DIBUJOS[op.dibujo] && E.DIBUJOS[op.dibujo].r, x0 = con ? 50 : 16;
-    s += (con ? `<circle cx="30" cy="28.500" r="17.500" fill="#fff" opacity=".75"/>` + figuraDibujo(op.dibujo, 15, 13.5, 30, 30) : '');
+    const con = op.fotos || (E.DIBUJOS[op.dibujo] && E.DIBUJOS[op.dibujo].r), x0 = con ? 50 : 16;
+    s += (op.fotos ? E.retrato(E.turno(op.fotos, n), op.forma, 12.5, 11, 35, 35) : con ? `<circle cx="30" cy="28.500" r="17.500" fill="#fff" opacity=".75"/>` + figuraDibujo(op.dibujo, 15, 13.5, 30, 30) : '');
     s += linea('¡Ya lo hice!', op.letra, x0, 17.5, 80, 7.5, p.tinta, 'start') + linea(op.nombre, op.letra, x0, 31, 92, 15, p.tinta, 'start') + linea('Semana del ________ al ________', op.letra, x0, 43, 92, 4.4, p.tinta, 'start');
     s += `<rect x="150" y="14" width="44" height="29" rx="6" fill="#fff" opacity=".85"/>` + linea('Semana', op.letra, 172, 20.5, 38, 5.5, osc) + linea(String(n + 1), op.letra, 172, 33, 38, 17, osc);
     DIAS.forEach((d, i) => { s += linea(d, op.letra, X + TX + CX * (i + .5), 55.5, CX - 2, 6, osc); });
