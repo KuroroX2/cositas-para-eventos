@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stickers con su nombre | Cositas para Eventos</title>
-  <meta name="description" content="Stickers personalizados para el colegio, cuadernos y regalos. Escribe el nombre, mira tu plancha y pídela por WhatsApp. Envíos a todo Chile.">
+  <title>Cositas personalizadas con tu nombre | Cositas para Eventos</title>
+  <meta name="description" content="Stickers personalizados, papelería y juegos para eventos, e invitaciones virtuales. Todo hecho con tu nombre y enviado a todo Chile.">
   <meta name="theme-color" content="#fff0a8">
-  <meta property="og:title" content="Stickers con su nombre | Cositas para Eventos">
-  <meta property="og:description" content="Stickers personalizados para el colegio, cuadernos y regalos. Escribe el nombre, mira tu plancha y pídela por WhatsApp. Envíos a todo Chile.">
+  <meta property="og:title" content="Cositas personalizadas con tu nombre | Cositas para Eventos">
+  <meta property="og:description" content="Stickers personalizados, papelería y juegos para eventos, e invitaciones virtuales. Todo hecho con tu nombre y enviado a todo Chile.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.cositasparaeventos.cl/assets/compartir.png">
   <link rel="icon" href="/assets/dibujos/icono.svg" type="image/svg+xml">
@@ -19,78 +19,56 @@
   <header class="cabeza">
     <a class="marca limon papel" href="/">Cositas para Eventos</a>
     <nav class="menu" aria-label="Principal">
-      <a href="/stickers/">Stickers</a>
-      <a href="/tienda/">Papelería y juegos</a>
-      
-      <a href="/invitaciones/" class="aparte">Invitaciones virtuales</a>
+      <a class="rosa" href="/stickers/">Stickers</a>
+      <a class="menta" href="/tienda/">Eventos</a>
+      <a class="lila" href="/invitaciones/">Invitaciones</a>
     </nav>
   </header>
   <main id="contenido">
-
-    <section class="lienzo">
-      <div class="lema lila papel">
-        <h1>Su nombre en todas sus cosas</h1>
-        <p>Stickers tiernos para el colegio, los cuadernos y todo lo que siempre se pierde.</p>
-        <svg class="nubes" viewBox="0 0 140 100" aria-hidden="true"><use href="#d-nube"/></svg>
-      </div>
-      <div class="abanico rosa papel" id="abanico"></div>
-      <form class="pide menta papel" id="pide" action="/stickers/">
-        <fieldset class="caras" id="caras"><legend class="oculto">Elige un dibujo</legend></fieldset>
-        <label for="nombre">¿Cómo se llama?</label>
-        <div class="fila"><input class="campo" id="nombre" maxlength="22" autocomplete="off" placeholder="Ej.: Martina" value="Martina"><button class="btn">Ver mi plancha</button></div>
-      </form>
+    <section class="saludo cielo papel">
+      <h1>Cositas con tu nombre</h1>
+      <div class="pide"><label for="nombre">Escribe un nombre y mira lo que hacemos</label><input class="campo" id="nombre" maxlength="16" autocomplete="off" placeholder="Ej.: Martina" value="Martina"></div>
     </section>
 
-    <section class="cuadros" aria-label="Tipos de stickers">
-      <a class="cuadro limon papel" href="/stickers/"><div><h2>Para marcar cosas</h2><p>Botellas, loncheras, lápices y más.</p></div><svg data-m="marcar" viewBox="0 0 45 17"></svg></a>
-      <a class="cuadro cielo papel" href="/stickers/#cuadernos"><div><h2>Para cuadernos</h2><p>Con su nombre y cada materia.</p></div><svg data-m="cuaderno" viewBox="0 0 80 50"></svg></a>
-      <a class="cuadro durazno papel" href="/stickers/#sellos"><div><h2>Sellos para cajas</h2><p>Para cerrar regalos, bolsas y sobres.</p></div><svg class="redondo" data-m="sello" viewBox="0 0 50 50"></svg></a>
-      <a class="cuadro rosa papel" href="/stickers/#a-tu-gusto"><div><h2>A tu gusto</h2><p>Tu foto, tu logo o tu idea.</p></div><svg data-m="gusto" viewBox="0 0 80 50"></svg></a>
-    </section>
-
-    <section class="banda cielo">
-      <div class="dentro muestra">
-        <div class="hoja" id="hoja"></div>
-        <div>
-          <h2>Una plancha trae 74 stickers</h2>
-          <p>Vienen en cuatro tamaños, para que haya uno para cada cosa. Te llega la hoja completa y la recortas con tijeras.</p>
-          <ul class="trae" id="trae"></ul>
-          <p class="rotulo" style="margin-bottom:10px">Elige el brillo del laminado</p>
-          <fieldset class="ops" id="laminados"><legend class="oculto">Laminado</legend></fieldset>
-        </div>
-      </div>
-    </section>
-
-    <section class="eventos" aria-labelledby="t-eventos">
-      <div class="texto menta papel"><h2 id="t-eventos">También hacemos cositas para tu evento</h2><p>Papelería, recuerdos y juegos impresos con los nombres y la fecha de la celebración.</p><a class="btn" href="/tienda/">Ver papelería y juegos</a></div>
-      <a class="limon papel" href="/tienda/"><img src="/assets/tienda/sopla-burbujas.webp" alt="Tarjeta con burbujero, pañuelo y sello de lacre" loading="lazy"></a>
-      <a class="rosa papel" href="/tienda/"><img src="/assets/tienda/quien-tiene-novio.webp" alt="Tarjeta raspable ¿Quién tiene al novio?" loading="lazy"></a>
-      <a class="durazno papel" href="/tienda/"><img src="/assets/tienda/kit-resaca.webp" alt="Bolsa kraft con sello de lacre e ilustración de los novios" loading="lazy"></a>
-      <a class="lila papel" href="/tienda/"><img src="/assets/tienda/mesa-1.webp" alt="Número de mesa con los novios ilustrados" loading="lazy"></a>
-      <a class="cielo papel" href="/tienda/"><img src="/assets/tienda/sobre-itinerario.webp" alt="Sobre blanco con hojas en acuarela y cinta dorada" loading="lazy"></a>
-      <a class="menta papel" href="/tienda/"><img src="/assets/tienda/carta-bar.webp" alt="Carta de tragos con hojas en acuarela" loading="lazy"></a>
+    <section class="puertas" aria-label="Lo que hacemos">
+      <a class="puerta rosa papel" href="/stickers/"><div><h2>Stickers</h2><p>Para el colegio, los cuadernos, los regalos o lo que se te ocurra.</p></div><div class="arte" id="arteStickers"></div><span class="btn">Armar mis stickers</span></a>
+      <a class="puerta menta papel" href="/tienda/"><div><h2>Eventos</h2><p>Papelería, recuerdos y juegos para tu matrimonio o celebración.</p></div><div class="arte" id="arteEventos"></div><span class="btn">Ver cositas para eventos</span></a>
+      <a class="puerta lila papel" href="/invitaciones/"><div><h2>Invitaciones</h2><p>Una página virtual donde tus invitados confirman desde el celular.</p></div><div class="arte" id="arteInvitaciones"></div><span class="btn">Ver invitaciones</span></a>
     </section>
 
     <section class="banda">
       <div class="dentro">
-        <h2>Pedir es cortito</h2>
-        <ol class="pasos">
-          <li><h3>Escribe el nombre</h3><p>Elige un set listo o cambia los colores, la letra y el dibujo.</p></li>
-          <li><h3>Mira tu plancha</h3><p>Ves la hoja completa antes de pedirla.</p></li>
-          <li><h3>Mándanos el pedido</h3><p>Lo confirmamos por WhatsApp, lo hacemos a mano y te lo enviamos.</p></li>
-        </ol>
+        <h2>¿Qué estás preparando?</h2>
+        <ul class="ocasiones">
+          <li><h3>La vuelta a clases</h3><a href="/stickers/">Stickers para sus cosas</a><a href="/stickers/#cuadernos">Etiquetas para cuadernos</a></li>
+          <li><h3>Un matrimonio</h3><a href="/invitaciones/">Invitación virtual</a><a href="/tienda/">Papelería, recuerdos y juegos</a></li>
+          <li><h3>Un cumpleaños</h3><a href="/invitaciones/">Invitación virtual</a><a href="/stickers/#sellos">Stickers para las sorpresas</a></li>
+          <li><h3>Un emprendimiento</h3><a href="/stickers/#sellos">Sellos para cerrar cajas</a><a href="/stickers/#a-tu-gusto">Stickers con tu logo</a></li>
+        </ul>
       </div>
     </section>
 
-    <section class="modulo limon">
-      <div><h2>¿Buscas una invitación virtual?</h2><p>Una página para tu matrimonio o cumpleaños, donde los invitados confirman desde el celular.</p><a class="btn" href="/invitaciones/">Ver invitaciones</a></div>
-      <div class="tels" aria-hidden="true"><div class="tel"><img src="/assets/tienda/invitacion-matrimonio.webp" alt="" loading="lazy"></div><div class="tel"><img src="/assets/tienda/invitacion-cumpleanos.webp" alt="" loading="lazy"></div></div>
+    <section class="eventos" aria-label="Algunos trabajos">
+      <a class="limon papel" href="/tienda/"><img src="/assets/tienda/sopla-burbujas.webp" alt="Tarjeta con burbujero, pañuelo y sello de lacre" loading="lazy"></a>
+      <a class="cielo papel" href="/stickers/" aria-label="Plancha de stickers personalizados"><div class="hoja" id="hoja"></div></a>
+      <a class="durazno papel" href="/tienda/"><img src="/assets/tienda/kit-resaca.webp" alt="Bolsa kraft con sello de lacre e ilustración de los novios" loading="lazy"></a>
+      <a class="rosa papel" href="/stickers/#a-tu-gusto" aria-label="Stickers a tu gusto"><svg data-m="gusto" viewBox="0 0 80 50"></svg></a>
     </section>
 
+    <section class="banda">
+      <div class="dentro">
+        <h2>Cómo pedir</h2>
+        <ol class="pasos">
+          <li><h3>Elige tu cosita</h3><p>Stickers, algo para tu evento o una invitación virtual.</p></li>
+          <li><h3>Ponle tu nombre</h3><p>Cuéntanos los nombres, la fecha y el estilo que te gusta.</p></li>
+          <li><h3>Escríbenos</h3><p>Confirmamos el pedido por WhatsApp y lo hacemos a mano. Lo impreso se envía a todo Chile.</p></li>
+        </ol>
+      </div>
+    </section>
   </main>
   <footer class="pie lila">
     <div><p class="nombre">Cositas para Eventos</p><p>Hacemos cada pedido a mano y lo enviamos a todo Chile.</p></div>
-    <nav aria-label="Productos"><a href="/stickers/">Stickers</a><a href="/tienda/">Papelería y juegos</a><a href="/invitaciones/">Invitaciones virtuales</a></nav>
+    <nav aria-label="Productos"><a href="/stickers/">Stickers</a><a href="/tienda/">Papelería y juegos para eventos</a><a href="/invitaciones/">Invitaciones virtuales</a></nav>
     <nav aria-label="Contacto"><a href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Tengo%20una%20consulta." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></nav>
   </footer>
   <script src="/js/etiquetas.js"></script>

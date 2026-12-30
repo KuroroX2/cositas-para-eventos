@@ -183,7 +183,7 @@ const PRODUCTOS = [
 ];
 
 {
-  const COLORES = ['limon', 'rosa', 'cielo', 'menta', 'durazno', 'lila'];
+  const COLORES = ['menta', 'limon', 'cielo', 'durazno'];
   const GRUPOS = { todo: 'Todo', papeleria: 'Papelería', carteles: 'Carteles', recuerdos: 'Recuerdos', juegos: 'Juegos' };
   const $ = id => document.getElementById(id);
   const plata = n => '$' + n.toLocaleString('es-CL');
@@ -198,7 +198,7 @@ const PRODUCTOS = [
   function mostrar() {
     $('filtros').innerHTML = Object.entries(GRUPOS).map(([k, t]) => `<button type="button" data-g="${k}" aria-pressed="${k === grupo}">${t}</button>`).join('');
     $('productos').innerHTML = PRODUCTOS.filter(p => grupo === 'todo' || p.grupo === grupo).map((p, i) => `
-      <li class="prod"><div class="foto papel ${COLORES[(i + Math.floor(i / 4)) % 6]}"><img src="${p.img}" alt="${p.titulo}" loading="${i < 4 ? 'eager' : 'lazy'}"></div>
+      <li class="prod"><div class="foto papel ${COLORES[(i + Math.floor(i / 4)) % 4]}"><img src="${p.img}" alt="${p.titulo}" loading="${i < 4 ? 'eager' : 'lazy'}"></div>
         <div class="dato"><h3>${p.titulo}</h3><p>${p.texto}</p><p class="pre">${plata(p.precio)} <span>${p.unidad}</span></p>
         <button type="button" class="btn" data-suma="${p.id}" aria-label="Agregar ${p.titulo}">Agregar</button></div></li>`).join('');
   }
