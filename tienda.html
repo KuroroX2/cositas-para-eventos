@@ -1,153 +1,49 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tienda & Carrito — Cositas para Eventos</title>
-  <meta name="description" content="Catálogo completo de papelería personalizada, juegos para fiestas e invitaciones web para matrimonios, cumpleaños, bautizos y graduaciones.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papelería y juegos para eventos | Cositas para Eventos</title>
+  <meta name="description" content="Papelería, carteles, recuerdos y juegos impresos para matrimonios y celebraciones, personalizados con nombres y fecha.">
+  <meta name="theme-color" content="#fff0a8">
+  <meta property="og:title" content="Papelería y juegos para eventos | Cositas para Eventos">
+  <meta property="og:description" content="Papelería, carteles, recuerdos y juegos impresos para matrimonios y celebraciones, personalizados con nombres y fecha.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.cositasparaeventos.cl/assets/compartir.png">
+  <link rel="icon" href="/assets/dibujos/icono.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fuentes/mochiy-pop-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/tienda.css">
 </head>
 <body>
-
-  <nav class="navbar" aria-label="Principal">
-    <div class="container nav-container">
-      <a href="/" class="brand-logo">Cositas para <span class="brand-highlight">Eventos</span></a>
-      <button type="button" class="btn btn-primary btn-sm nav-cart" id="openCartBtn">Carrito (<span id="cartBadge">0</span>)</button>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
-      <ul class="nav-links" id="menu">
-        <li><a href="/#servicios-digitales" class="nav-link">Invitaciones</a></li>
-        <li><a href="/#recuerdos-fisicos" class="nav-link">Recuerdos</a></li>
-        <li><a href="/#demo-matrimonio" class="nav-link">Matrimonio</a></li>
-        <li><a href="/cumpleanos/" class="nav-link">Cumpleaños</a></li>
-        <li><a href="/tienda/" class="nav-link active">Tienda</a></li>
-        <li><a href="/#cotizador" class="nav-link">Cotizador</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- Store Header -->
-  <header class="store-header">
-    <div class="container">
-      <h1 class="hero-title" style="font-size: clamp(2rem, 4vw, 3rem);">
-        Elige tus <span class="brand-highlight">Cositas para Eventos</span>
-      </h1>
-      <p class="hero-subtitle" style="margin-bottom: 0;">
-        Papelería personalizada, juegos de mesa e invitaciones web para matrimonios, cumpleaños, bautizos y graduaciones. Agrega tus favoritos al carrito y envíanos tu pedido por WhatsApp.
-      </p>
-    </div>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <header class="cabeza">
+    <a class="marca limon papel" href="/">Cositas para Eventos</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/stickers/">Stickers</a>
+      <a href="/tienda/" aria-current="page">Papelería y juegos</a>
+      <button type="button" id="verPedido">Mi pedido <span class="cuenta" id="cuenta">0</span></button>
+      <a href="/invitaciones/" class="aparte">Invitaciones virtuales</a>
+    </nav>
   </header>
+  <main id="contenido">
 
-  <!-- Catalog Toolbar & Grid -->
-  <section class="store-section">
-    <div class="container">
-      <div class="store-toolbar">
-        <div class="category-tabs" id="categoryFilters" style="margin-bottom: 0;">
-          <button type="button" class="tab-btn active" data-filter="all">Todos</button>
-          <button type="button" class="tab-btn" data-filter="matrimonio">Matrimonios</button>
-          <button type="button" class="tab-btn" data-filter="cumpleanos">Cumpleaños</button>
-          <button type="button" class="tab-btn" data-filter="bautizo">Bautizos & Baby</button>
-          <button type="button" class="tab-btn" data-filter="graduacion">Graduaciones</button>
-          <button type="button" class="tab-btn" data-filter="web">Invitaciones Web</button>
-        </div>
+    <section class="titular rosa papel"><h1>Papelería y juegos para tu evento</h1><p>Todo se personaliza con los nombres, la fecha y el estilo de tu celebración.</p></section>
+    <section class="banda cielo" style="padding-block:22px"><div class="dentro filtros" id="filtros" role="group" aria-label="Filtrar productos"></div></section>
+    <section class="banda" style="padding-top:40px"><div class="dentro"><h2 class="oculto">Productos</h2><ul class="prods" id="productos"></ul></div></section>
+    <section class="banda limon"><div class="dentro"><h2>¿Necesitas otra cosa?</h2><p style="margin:14px 0 22px">También adaptamos estos diseños a cumpleaños, bautizos, baby showers y graduaciones.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Quiero%20papeler%C3%ADa%20para%20mi%20evento.%20Es%20un%3A%20">Cuéntanos tu idea</a></div></section>
+    <dialog class="cajon" id="cajon" aria-labelledby="t-pedido">
+      <header><h2 id="t-pedido" style="font-size:28px">Tu pedido</h2><button type="button" class="cerrar" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m3 3 14 14M17 3 3 17"/></svg></button></header>
+      <div class="items" id="items"></div>
+      <footer class="menta" id="resumen"><label for="nota"><b>Evento, fecha y estilo</b></label><input class="campo" id="nota" maxlength="160" placeholder="Ej.: matrimonio, 12 de abril, verde"><p class="total"><span>Total estimado</span><span id="total"></span></p><button type="button" class="btn" id="pedir">Pedir por WhatsApp</button></footer>
+    </dialog>
+    <div class="aviso" id="aviso" role="status"></div>
 
-        <div class="store-search-wrap">
-          <label for="catalogSearch" class="sr-only">Buscar producto</label>
-          <input type="search" id="catalogSearch" class="form-control store-search" placeholder="Buscar producto">
-        </div>
-      </div>
-
-      <div class="store-grid" id="catalogGrid"></div>
-
-      <div class="store-empty" id="emptyState" hidden>
-        <p>No encontramos productos con ese filtro.</p>
-        <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">Ver todos los productos</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-logo">Cositas para Eventos</div>
-      <p style="margin-bottom: 14px;">Papelería personalizada, juegos e invitaciones web para celebrar momentos únicos.</p>
-      <p>© 2026 Cositas para Eventos</p>
-    </div>
+  </main>
+  <footer class="pie lila">
+    <div><p class="nombre">Cositas para Eventos</p><p>Hacemos cada pedido a mano y lo enviamos a todo Chile.</p></div>
+    <nav aria-label="Productos"><a href="/stickers/">Stickers</a><a href="/tienda/">Papelería y juegos</a><a href="/invitaciones/">Invitaciones virtuales</a></nav>
+    <nav aria-label="Contacto"><a href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Tengo%20una%20consulta." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></nav>
   </footer>
-
-  <!-- Quick View Modal (<dialog>) -->
-  <dialog id="productModal" class="dark-dialog" aria-labelledby="modalTitle">
-    <div class="dark-modal-card">
-      <button type="button" class="dark-close" id="closeModalBtn" aria-label="Cerrar">✕</button>
-      <div class="dark-modal-grid">
-        <div class="dark-modal-media" id="modalMedia"></div>
-        <div>
-          <span class="section-tag" id="modalCategory" style="margin-bottom: 8px; display: inline-block;"></span>
-          <h3 id="modalTitle" style="font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 10px;"></h3>
-          <p id="modalDesc" style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px;"></p>
-          <ul id="modalFeatures" class="feature-list" style="margin-bottom: 20px;"></ul>
-          <div class="card-footer" style="padding-top: 14px; border-top: 1px solid var(--border-light);">
-            <div class="card-price">
-              <span id="modalUnit"></span>
-              <strong id="modalPrice"></strong>
-            </div>
-            <button type="button" class="btn btn-primary" id="modalAddBtn">Agregar al carrito</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- Shopping Cart Drawer (<dialog>) -->
-  <dialog id="cartDrawer" class="dark-drawer" aria-labelledby="cartTitle">
-    <div class="dark-drawer-panel">
-      <div class="dark-drawer-header">
-        <div>
-          <h2 id="cartTitle" style="font-family: var(--font-display); font-size: 1.35rem;">Tu carrito</h2>
-          <p id="cartSubtitle" style="font-size: 0.85rem; color: var(--text-muted);">0 productos</p>
-        </div>
-        <button type="button" class="dark-close" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
-      </div>
-
-      <div class="dark-drawer-items" id="cartItemsContainer"></div>
-
-      <div class="dark-drawer-footer" id="cartFooter">
-        <div style="display: grid; gap: 10px; margin-bottom: 14px;">
-          <div class="form-group">
-            <label class="form-label" for="cartEventType">Tipo de evento</label>
-            <select id="cartEventType" class="form-control">
-              <option value="Matrimonio">💍 Matrimonio</option>
-              <option value="Cumpleaños">🎂 Cumpleaños</option>
-              <option value="Bautizo / Baby Shower">👶 Bautizo / Baby Shower</option>
-              <option value="Graduación / Gala">🎓 Graduación / Gala</option>
-              <option value="Otro evento">✨ Otro evento</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="cartEventNotes">Temática / Fecha (opcional)</label>
-            <input type="text" id="cartEventNotes" class="form-control" placeholder="Ej: Noviembre 2026, tonos salvia y dorado">
-          </div>
-        </div>
-
-        <div class="summary-total-row" style="margin-bottom: 14px;">
-          <span style="color: var(--text-muted);">Total estimado</span>
-          <strong class="total-amount" id="cartTotal">$0 CLP</strong>
-        </div>
-
-        <button type="button" class="btn btn-primary" id="checkoutWhatsappBtn" style="width: 100%; margin-bottom: 8px;">
-          Pedir por WhatsApp
-        </button>
-        <button type="button" class="btn btn-secondary btn-sm" id="clearCartBtn" style="width: 100%;">
-          Vaciar carrito
-        </button>
-      </div>
-    </div>
-  </dialog>
-
-  <div class="store-toast" id="cartToast" role="status" aria-live="polite"></div>
-
-  <script src="/menu.js"></script>
-  <script src="/tienda.js"></script>
+  <script src="/js/tienda.js"></script>
 </body>
 </html>
-

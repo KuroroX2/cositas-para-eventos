@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arma tu plancha de stickers | Cositas para Eventos</title>
+  <meta name="description" content="Elige un set de stickers, escribe el nombre y mira tu plancha A4 con 74 etiquetas antes de pedirla. Envíos a todo Chile.">
+  <meta name="theme-color" content="#fff0a8">
+  <meta property="og:title" content="Arma tu plancha de stickers | Cositas para Eventos">
+  <meta property="og:description" content="Elige un set de stickers, escribe el nombre y mira tu plancha A4 con 74 etiquetas antes de pedirla. Envíos a todo Chile.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.cositasparaeventos.cl/assets/compartir.png">
+  <link rel="icon" href="/assets/dibujos/icono.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fuentes/mochiy-pop-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="taller-pagina">
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <header class="cabeza">
+    <a class="marca limon papel" href="/">Cositas para Eventos</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/stickers/" aria-current="page">Stickers</a>
+      <a href="/tienda/">Papelería y juegos</a>
+      
+      <a href="/invitaciones/" class="aparte">Invitaciones virtuales</a>
+    </nav>
+  </header>
+  <main id="contenido">
+
+    <section class="titular lila papel"><h1>Arma tu plancha de stickers</h1><p>Elige un set, escribe el nombre y listo. Si quieres, cambias el resto.</p></section>
+    <section class="taller">
+      <form class="mandos menta" id="taller">
+        <div class="grupo"><label for="nombre">¿Qué nombre ponemos?</label><input class="campo" id="nombre" maxlength="22" autocomplete="off" placeholder="Ej.: Martina" aria-describedby="error"><p class="error" id="error" role="alert" hidden>Escribe un nombre para poder pedir tu plancha.</p></div>
+        <div class="grupo"><h2 id="t-sets">Elige un set</h2><div class="sets" id="sets" role="group" aria-labelledby="t-sets"></div></div>
+        <details class="mas" id="mas"><summary>Cambiar dibujo, colores y letra</summary><div>
+          <fieldset class="grupo"><legend>Dibujo</legend><div class="caras" id="caras"></div></fieldset>
+          <fieldset class="grupo"><legend>Colores</legend><div class="ops" id="paletas"></div></fieldset>
+          <fieldset class="grupo"><legend>Letra</legend><div class="ops" id="letras"></div></fieldset>
+        </div></details>
+        <fieldset class="grupo"><legend>Brillo del laminado</legend><div class="ops" id="laminados"></div></fieldset>
+        <div class="grupo"><h2 id="t-cant">¿Cuántas planchas iguales?</h2><div class="cantidad" role="group" aria-labelledby="t-cant"><button type="button" id="menos" aria-label="Quitar una plancha">−</button><output id="cantidad">1</output><button type="button" id="mas1" aria-label="Agregar una plancha">+</button></div></div>
+      </form>
+      <div class="vista cielo">
+        <div class="hoja" id="hoja"></div>
+        <button class="btn" type="submit" form="taller">Pedir por WhatsApp</button>
+        <p>Trae 74 stickers en 4 tamaños. Llega la hoja A4 completa, para recortar con tijeras. Te confirmamos el valor y el envío por WhatsApp.</p>
+      </div>
+    </section>
+    <section class="otros" aria-label="Otros stickers">
+      <div class="banda limon" id="cuadernos"><div class="dentro muestra"><svg data-m="cuaderno" viewBox="0 0 80 50" style="width:100%"></svg><div><h2>Para sus cuadernos</h2><p>Con su nombre, su curso y una materia distinta en cada uno. Mándanos la lista y te mostramos el diseño antes de imprimir.</p><p style="margin-top:22px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Quiero%20stickers%20para%20cuadernos.%20Nombre%3A%20%2C%20curso%3A%20%2C%20materias%3A%20">Pedir para cuadernos</a></p></div></div></div>
+      <div class="banda durazno" id="sellos"><div class="dentro muestra"><svg data-m="sello" viewBox="0 0 50 50" style="width:min(72%,340px);margin:auto"></svg><div><h2>Sellos para cajas y sobres</h2><p>Para cerrar regalos, bolsas o los envíos de tu emprendimiento. Con tu texto, tu fecha o tu logo.</p><p style="margin-top:22px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Quiero%20stickers%20para%20cerrar%20cajas%20o%20sobres.%20El%20texto%20o%20logo%20ser%C3%ADa%3A%20">Pedir sellos</a></p></div></div></div>
+      <div class="banda rosa" id="a-tu-gusto"><div class="dentro muestra"><svg data-m="gusto" viewBox="0 0 80 50" style="width:100%"></svg><div><h2>Una plancha a tu gusto</h2><p>Mezcla tamaños, usa tu foto o inventa algo distinto: la cara de tus compañeros de pega, tu mascota o un recuerdo del curso.</p><p style="margin-top:22px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Quiero%20una%20plancha%20de%20stickers%20a%20mi%20gusto.%20Mi%20idea%20es%3A%20">Contar mi idea</a></p></div></div></div>
+    </section>
+
+  </main>
+  <footer class="pie lila">
+    <div><p class="nombre">Cositas para Eventos</p><p>Hacemos cada pedido a mano y lo enviamos a todo Chile.</p></div>
+    <nav aria-label="Productos"><a href="/stickers/">Stickers</a><a href="/tienda/">Papelería y juegos</a><a href="/invitaciones/">Invitaciones virtuales</a></nav>
+    <nav aria-label="Contacto"><a href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Tengo%20una%20consulta." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></nav>
+  </footer>
+  <script src="/js/etiquetas.js"></script>
+  <script src="/js/muestras.js"></script>
+  <script src="/js/taller.js"></script>
+</body>
+</html>

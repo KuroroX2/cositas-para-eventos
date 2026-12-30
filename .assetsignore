@@ -3,13 +3,14 @@
 !/index.html
 !/organizador.html
 !/tienda.html
-!/*.js
-!/*.css
+!/js
+!/style.css
 !/mapa.png
 !/assets
 !/cumpleanos
 !/matrimonio
 !/stickers
+!/invitaciones
 # Archivos internos dentro de las carpetas publicadas
 *.md
 *.ps1
