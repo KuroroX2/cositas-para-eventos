@@ -546,7 +546,7 @@ function buildWhatsAppMessage(inv, url) {
   return `${greeting}
 Con muchísimo cariño queremos invitarte a celebrar el Primer Cumpleaños de Dominique ("Bajo el Mar").
 
-📅 Sábado 31 de Octubre, 15:00 hrs
+📅 ${window.FechaDemo ? window.FechaDemo.sabado : 'Sábado 31 de Octubre'}, 15:00 hrs
 📍 Club Valle del Sol (Senecio 4593, Puente Alto)
 💌 ${detallePersonas}
 

@@ -247,8 +247,13 @@ function initCalendar() {
     startDate: "20261031T180000Z",
     endDate: "20261101T000000Z"
   };
+  if (window.FechaDemo) {
+    eventDetails.title += ' (demo)';
+    eventDetails.startDate = window.FechaDemo.calendario('15:00');
+    eventDetails.endDate = window.FechaDemo.calendario('21:00');
+  }
 
-  const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventDetails.title)}&dates=${eventDetails.startDate}/${eventDetails.endDate}&details=${encodeURIComponent(eventDetails.description)}&location=${encodeURIComponent(eventDetails.location)}`;
+  const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventDetails.title)}&dates=${eventDetails.startDate}/${eventDetails.endDate}&ctz=America/Santiago&details=${encodeURIComponent(eventDetails.description)}&location=${encodeURIComponent(eventDetails.location)}`;
 
   const googleBtns = [
     document.getElementById('btnGoogleCal'),
@@ -413,7 +418,7 @@ function initRsvpForm() {
 
     // Armar enlace de WhatsApp para los papás
     const eventData = window.cumpleStore ? window.cumpleStore.getData().evento : {};
-    let waMsg = `¡Hola! Vengo a confirmar asistencia para el cumpleaños de ${eventData.nombreCumpleanera || 'Dominique'} (31 de Octubre, 15:00 hrs).\n\n`;
+    let waMsg = `¡Hola! Vengo a confirmar asistencia para el cumpleaños de ${eventData.nombreCumpleanera || 'Dominique'} (${window.FechaDemo ? window.FechaDemo.corta : '31 de Octubre'}, 15:00 hrs).\n\n`;
     waMsg += `👤 *Invitado / Familia:* ${nombre}\n`;
     if (existingGuest && existingGuest.nombresIntegrantes) {
       waMsg += `👨‍👩‍👧‍👦 *Integrantes:* ${existingGuest.nombresIntegrantes}\n`;

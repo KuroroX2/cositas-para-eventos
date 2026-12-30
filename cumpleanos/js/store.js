@@ -287,6 +287,8 @@ class CumpleStore {
   }
 
   getData() {
+    // El demo siempre es en tres meses más, aunque haya otra fecha guardada.
+    if (this.isDemo && window.FechaDemo && this.data.evento) this.data.evento.fecha = window.FechaDemo.iso;
     return this.data;
   }
 

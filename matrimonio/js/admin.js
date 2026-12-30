@@ -597,7 +597,7 @@
       const verb = isPlural ? 'invitarlos' : 'invitarte';
       const waitVerb = isPlural ? '¡Los esperamos con todo nuestro cariño!' : '¡Te esperamos con todo nuestro cariño!';
 
-      const waMsg = `${greeting}\nCon muchísima alegría queremos ${verb} a nuestro matrimonio en Casona Los Olivos, Pirque el sábado 21 de noviembre de 2026.\n\nAquí tienes tu invitación oficial con tus pases reservados:\n${link}\n\n${waitVerb}\n— Cristopher & Reny`;
+      const waMsg = `${greeting}\nCon muchísima alegría queremos ${verb} a nuestro matrimonio en Casona Los Olivos, Pirque el ${FechaDemo.sabado.toLowerCase()}.\n\nAquí tienes tu invitación oficial con tus pases reservados:\n${link}\n\n${waitVerb}\n— Cristopher & Reny`;
 
       let cleanPhone = (inv.phone || '').replace(/\D/g, '');
       if (cleanPhone.length === 9 && cleanPhone.startsWith('9')) {
@@ -1068,10 +1068,10 @@
 
       return `
         <div class="raffle-ticket">
-          <div class="ticket-brand">MATRIMONIO EVELYN & YIMMY • SORTEO</div>
+          <div class="ticket-brand">MATRIMONIO CRISTOPHER & RENY • SORTEO</div>
           <div class="ticket-guest-name">${namesText}</div>
           <div class="ticket-code-box">CÓDIGO DE PASE: <strong>${escapeHtml(r.code || 'CR-0000')}</strong></div>
-          <div class="ticket-foot">21 de Noviembre de 2026 • Casona Los Olivos, Pirque 🎁</div>
+          <div class="ticket-foot">${FechaDemo.larga} • Casona Los Olivos, Pirque 🎁</div>
         </div>
       `;
     }).join('');
@@ -1206,7 +1206,7 @@
     try {
       if (typeof window.JSZip === 'function') {
         const zip = new window.JSZip();
-        const folder = zip.folder('Fotos_Matrimonio_Reny_Cristopher_2026');
+        const folder = zip.folder('Fotos_Matrimonio_Reny_Cristopher');
 
         for (let i = 0; i < photos.length; i++) {
           const p = photos[i];

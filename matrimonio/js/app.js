@@ -136,10 +136,10 @@ function initAtmosphereParticles() {
 }
 
 /* ==========================================================================
-   1. COUNTDOWN TIMER (November 21, 2026 at 11:30 AM Santiago)
+   1. COUNTDOWN TIMER (fecha móvil del demo: ver /js/fecha-demo.js)
    ========================================================================== */
 function initCountdown() {
-  const weddingDate = new Date('2026-11-14T11:30:00-03:00').getTime();
+  const weddingDate = new Date(`${FechaDemo.iso}T11:30:00`).getTime();
 
   const daysEl = document.getElementById('cd-days');
   const hoursEl = document.getElementById('cd-hours');
@@ -188,18 +188,18 @@ function initCalendarActions() {
     document.getElementById('btn-apple-cal-hero')
   ];
 
-  const title = encodeURIComponent("Matrimonio Reny López & Cristopher Salgado 💍");
+  const title = encodeURIComponent("Matrimonio de Cristopher y Reny (demo) 💍");
   const details = encodeURIComponent("¡Celebración del matrimonio de Cristopher y Reny en Casona Los Olivos, Pirque! Dress Code: Campestre Elegante. Recuerda traer tu manta para instalarte en el césped 🧺🌿.");
   const location = encodeURIComponent("Casona Los Olivos, Pirque, Pirque, Región Metropolitana, Chile");
-  const startIso = "20261121T143000Z";
-  const endIso = "20261122T040000Z";
+  const startIso = FechaDemo.calendario('11:30');
+  const endIso = FechaDemo.calendario('01:00', 1);
 
   // Google Calendar
   googleBtns.forEach(btn => {
     if (btn) {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startIso}/${endIso}&details=${details}&location=${location}`;
+        const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startIso}/${endIso}&ctz=America/Santiago&details=${details}&location=${location}`;
         window.open(url, '_blank');
       });
     }
@@ -220,16 +220,16 @@ function downloadAppleIcsCalendar() {
   const icsData = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Cristopher & Reny//Matrimonio 2026//ES',
+    'PRODID:-//Cristopher & Reny//Matrimonio//ES',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    'UID:boda-cristopher-reny-20261121@casapirque',
-    'SUMMARY:💍 Matrimonio Reny López & Cristopher Salgado',
+    `UID:demo-boda-${FechaDemo.iso}@cositasparaeventos`,
+    'SUMMARY:💍 Matrimonio de Cristopher y Reny (demo)',
     'DESCRIPTION:¡Celebración de nuestro matrimonio en Casona Los Olivos, Pirque! Dress Code: Campestre Elegante. Recuerda traer tu manta para el momento pasto 🧺🌿.',
     'LOCATION:Casona Los Olivos, Pirque, Pirque, Región Metropolitana, Chile',
-    'DTSTART:20261121T143000Z',
-    'DTEND:20261122T040000Z',
+    `DTSTART:${FechaDemo.calendario('11:30')}`,
+    `DTEND:${FechaDemo.calendario('01:00', 1)}`,
     'STATUS:CONFIRMED',
     'END:VEVENT',
     'END:VCALENDAR'
@@ -288,7 +288,7 @@ function initBankModal() {
 
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
-      const textToCopy = `DATOS DE TRANSFERENCIA DIRECTA MATRIMONIO EVELYN & YIMMY\nBanco: Banco Santander\nTipo de Cuenta: Cuenta Corriente\nN° de Cuenta: 00-78451239-4\nRUT: 18.765.432-1\nTitular: Cristopher Salgado\nEmail: novios@cositasparaeventos.cl`;
+      const textToCopy = `DATOS DE TRANSFERENCIA (DEMO) MATRIMONIO CRISTOPHER & RENY\nBanco: Banco Santander\nTipo de Cuenta: Cuenta Corriente\nN° de Cuenta: 00-78451239-4\nRUT: 18.765.432-1\nTitular: Cristopher Salgado\nEmail: novios@cositasparaeventos.cl`;
       navigator.clipboard.writeText(textToCopy).then(() => {
         copyBtn.innerHTML = '<i class="ri-check-line"></i> ¡Datos Copiados!';
         setTimeout(() => {

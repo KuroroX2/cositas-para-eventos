@@ -302,7 +302,7 @@
             <div style="display: flex; justify-content: space-between;"><strong style="color: #4B634C;">Invitado(s):</strong> <span style="font-weight: 700; color: #243525;">${escapeHtml(displayName)}</span></div>
             <div style="display: flex; justify-content: space-between;"><strong style="color: #4B634C;">Estado:</strong> <span style="color: #27ae60; font-weight: 700;">✓ Asistencia Confirmada</span></div>
             <div style="display: flex; justify-content: space-between;"><strong style="color: #4B634C;">Pase(s) Asignado(s):</strong> <span style="font-weight: 700;">${pasesCount} Persona${pasesCount > 1 ? 's' : ''}</span></div>
-            <div style="display: flex; justify-content: space-between; border-top: 1px dashed rgba(82, 122, 80, 0.2); padding-top: 0.4rem;"><strong style="color: #527A50;">Código de Sorteo:</strong> <span class="code-mono" style="font-weight: 800; font-size: 1.05rem; color: #527A50;">${escapeHtml(conf.code || 'CR-2026')}</span></div>
+            <div style="display: flex; justify-content: space-between; border-top: 1px dashed rgba(82, 122, 80, 0.2); padding-top: 0.4rem;"><strong style="color: #527A50;">Código de Sorteo:</strong> <span class="code-mono" style="font-weight: 800; font-size: 1.05rem; color: #527A50;">${escapeHtml(conf.code || 'CR-DEMO')}</span></div>
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 0.75rem;">
@@ -435,7 +435,7 @@
 
     if (guestNameEl) guestNameEl.textContent = displayName;
     if (passCountEl) passCountEl.textContent = `${pasesCount} Persona${pasesCount > 1 ? 's' : ''}`;
-    if (passCodeEl) passCodeEl.textContent = conf.code || 'CR-2026';
+    if (passCodeEl) passCodeEl.textContent = conf.code || 'CR-DEMO';
 
     // Dieta display
     let dietarySummary = [];
