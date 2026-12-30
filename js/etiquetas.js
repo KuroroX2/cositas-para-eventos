@@ -177,18 +177,18 @@ const Etiquetas = (() => {
       s += `<rect x="${x0}" y="${h * 0.07}" width="${an}" height="${h * 0.86}" rx="${r * 0.7}" fill="#fff"/>` + (con ? figura(dibujo, w * 0.035, h * 0.12, w * 0.275, h * 0.76) : '');
       filas.forEach(([k, v], i) => {
         const cy = h * 0.08 + alto * (i + 0.5);
-        s += linea(k, 'clara', x0 + an * 0.04, cy + alto * 0.08, eti * 0.86, h * 0.075, osc, 'start') + linea(v, letra, x0 + eti + an * 0.03, cy, an - eti - an * 0.08, Math.min(alto * 0.62, h * 0.17), osc, 'start')
+        s += linea(k, letra, x0 + an * 0.04, cy + alto * 0.08, eti * 0.86, h * 0.075, osc, 'start') + linea(v, letra, x0 + eti + an * 0.03, cy, an - eti - an * 0.08, Math.min(alto * 0.62, h * 0.17), osc, 'start')
           + `<path d="M${x0 + eti + an * 0.02} ${(cy + alto * 0.36).toFixed(2)}H${x0 + an * 0.96}" stroke="${raya}" stroke-width="${(h * 0.014).toFixed(2)}" stroke-linecap="round"/>`;
       });
     } else if (estilo === 'titulo') {
       s += `<path d="M${w * 0.03} ${h * 0.3}H${w * 0.97}V${h * 0.95 - r * 0.7}a${r * 0.7} ${r * 0.7} 0 0 1-${r * 0.7} ${r * 0.7}H${w * 0.03 + r * 0.7}a${r * 0.7} ${r * 0.7} 0 0 1-${r * 0.7}-${r * 0.7}Z" fill="#fff"/>` + linea(ramo || curso, letra, w / 2, h * 0.155, w * 0.86, h * 0.17, tinta);
       const x0 = con ? w * 0.36 : w * 0.07, an = w * 0.93 - x0, abajo = ramo ? pie : colegio;
-      s += (con ? figura(dibujo, w * 0.06, h * 0.34, w * 0.27, h * 0.56) : '') + linea(nombre, letra, x0 + an / 2, abajo ? h * 0.54 : h * 0.62, an, h * 0.25, osc) + linea(abajo, 'clara', x0 + an / 2, h * 0.79, an, h * 0.1, osc);
+      s += (con ? figura(dibujo, w * 0.06, h * 0.34, w * 0.27, h * 0.56) : '') + linea(nombre, letra, x0 + an / 2, abajo ? h * 0.54 : h * 0.62, an, h * 0.25, osc) + linea(abajo, letra, x0 + an / 2, h * 0.79, an, h * 0.1, osc);
     } else {
       const x0 = con ? w * 0.36 : w * 0.06, an = w * 0.94 - x0, cx = x0 + an / 2, hay = [ramo, pie].filter(Boolean).length;
       s += (con ? figura(dibujo, w * 0.045, h * 0.13, w * 0.29, h * 0.74) : '') + linea(nombre, letra, cx, h * [0.5, 0.36, 0.27][hay], an, h * [0.36, 0.3, 0.27][hay], tinta);
       if (ramo) s += `<rect x="${x0}" y="${h * (pie ? 0.45 : 0.57)}" width="${an}" height="${h * 0.25}" rx="${h * 0.125}" fill="#fff"/>` + enDos(ramo, letra, cx, h * (pie ? 0.575 : 0.695), an * 0.88, h * 0.15, osc);
-      s += linea(pie, 'clara', cx, h * (ramo ? 0.835 : 0.7), an, h * 0.12, tinta);
+      s += linea(pie, letra, cx, h * (ramo ? 0.835 : 0.7), an, h * 0.12, tinta);
     }
     return `<g transform="translate(${x} ${y})" data-pieza>${s}</g>`;
   }
