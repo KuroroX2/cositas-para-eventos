@@ -71,7 +71,7 @@ const Escenas = (() => {
   function foto(op) {
     const p = Etiquetas.PALETAS[op.paleta], n = p.colores.length;
     const pieza = (mm, i) => pega(Etiquetas.sello({ ...op, mm, color: p.colores[i % n], tinta: p.tinta }));
-    return marco(250, 290, `${Etiquetas.fotoDefs(op.foto, op.zoom)}${fondo(250, 290, 150)}${sombra(130, 186, 110, 8)}
+    return marco(250, 290, `${fondo(250, 290, 150)}${sombra(130, 186, 110, 8)}
       <rect x="26" y="34" width="198" height="138" rx="10" fill="url(#e-metal)"/><rect x="27" y="35" width="196" height="136" rx="9" fill="none" stroke="#fff" stroke-opacity=".7"/><path d="M14 172h222l-5 10c-1 2-3 3-5 3H24c-2 0-4-1-5-3Z" fill="#b8b4c5"/><path d="M14 172h222" stroke="#fff" stroke-width="1.500"/>
       <g transform="translate(44 50) rotate(-7 32 32)">${pieza(66, 0)}</g><g transform="translate(134 82) rotate(6 32 32)">${pieza(72, 1)}</g>
       ${sombra(74, 272, 42)}<path d="M100 212c30-4 30 42 0 38" fill="none" stroke="#efe9f8" stroke-width="8"/><path d="M42 200h62v58c0 8-6 13-13 13H55c-7 0-13-5-13-13Z" fill="#fff"/><g transform="translate(50 212)">${pieza(46, 2)}</g><path d="M42 200h62v58c0 8-6 13-13 13H55c-7 0-13-5-13-13Z" fill="url(#e-cil)" opacity=".75"/><ellipse cx="73" cy="200" rx="31" ry="5" fill="#e2dbef"/>

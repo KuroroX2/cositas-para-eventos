@@ -80,7 +80,7 @@ const Etiquetas = (() => {
     if (document.getElementById('dibujos-etiquetas')) return;
     const s = Object.entries(DIBUJOS).flatMap(([k, d]) => [[k, d], ...(d.bajo ? [[`${k}-bajo`, d.bajo]] : [])])
       .filter(([, d]) => d.r).map(([k, d]) => `<symbol id="d-${k}" viewBox="0 0 ${d.r * 100} 100">${d.svg}</symbol>`).join('');
-    document.body.insertAdjacentHTML('afterbegin', `<svg id="dibujos-etiquetas" width="0" height="0" style="position:absolute" aria-hidden="true">${cortes()}${s}</svg>`);
+    document.body.insertAdjacentHTML('afterbegin', `<svg id="dibujos-etiquetas" width="0" height="0" style="position:absolute" aria-hidden="true">${cortes()}<defs><g id="foto-propia"></g></defs>${s}</svg>`);
   }
 
   const limpiar = (n, max = 22) => String(n || '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -120,14 +120,23 @@ const Etiquetas = (() => {
     const L = LETRAS[letra] || LETRAS.pop, s = Math.min(max, w / Math.max(ancho(t, L), 0.01));
     return `<text x="${x.toFixed(2)}" y="${(y + s * 0.35).toFixed(2)}" font-size="${s.toFixed(2)}" text-anchor="${ancla}" fill="${color}" font-family="'${L.familia}', sans-serif" font-weight="${L.peso}">${escapar(t)}</text>`;
   }
-  function figura(k, x, y, w, h) {
+  function figuraDibujo(k, x, y, w, h) {
     const d = DIBUJOS[k]; if (!d || !d.r) return '';
     const alto = Math.min(h, w / d.r), an = alto * d.r;
     return `<use href="#d-${k}" x="${(x + (w - an) / 2).toFixed(2)}" y="${(y + (h - alto) / 2).toFixed(2)}" width="${an.toFixed(2)}" height="${alto.toFixed(2)}"/>`;
   }
 
-  function cuaderno({ x = 0, y = 0, w, h, color, tinta, nombre, curso, colegio, ramo, dibujo, letra, estilo }) {
-    const con = DIBUJOS[dibujo] && DIBUJOS[dibujo].r, r = Math.min(h * 0.11, 5), pie = [curso, colegio].filter(Boolean).join(' · ');
+  // Foto con borde blanco, recortada con la forma elegida.
+  function retrato(foto, forma, x, y, w, h) {
+    const f = tiene(forma) ? forma : 'circulo', t = Math.min(w, h);
+    return `<g transform="translate(${(x + (w - t) / 2).toFixed(2)} ${(y + (h - t) / 2).toFixed(2)}) scale(${(t / 100).toFixed(4)})"><path d="${FORMAS[f].d}" fill="#fff"/>${foto
+      ? `<g transform="translate(4.500 4.500) scale(.91)"><g clip-path="url(#corte-${f})"><use href="#foto-propia"/></g></g>`
+      : linea('Tu foto', 'pop', 50, 50, 62, 20, TINTA)}</g>`;
+  }
+  const tiene = f => Object.hasOwn(FORMAS, f);
+
+  function cuaderno({ x = 0, y = 0, w, h, color, tinta, nombre, curso, colegio, ramo, dibujo, letra, estilo, conFoto, foto, forma }) {
+    const con = conFoto || (DIBUJOS[dibujo] && DIBUJOS[dibujo].r), figura = conFoto ? (_, ...caja) => retrato(foto, forma, ...caja) : figuraDibujo, r = Math.min(h * 0.11, 5), pie = [curso, colegio].filter(Boolean).join(' · ');
     const osc = tinta === '#ffffff' ? TINTA : tinta;
     let s = `<rect width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
     if (estilo === 'renglones') {
@@ -175,14 +184,14 @@ const Etiquetas = (() => {
     let s = `<path d="${f.d}" fill="${color}"/>`;
     if (foto) {
       s += `<g clip-path="url(#corte-${forma})"><use href="#foto-propia"/>${n ? `<rect y="${n === 2 ? 62 : 70}" width="100" height="40" fill="${color}"/>` : ''}</g>`;
-    } else if (con) s += n ? figura(dibujo, 28, corazon ? 17 : 13, 44, n === 2 ? 40 : 46) : figura(dibujo, 19, corazon ? 18 : 19, 62, corazon ? 52 : 62);
+    } else if (con) s += n ? figuraDibujo(dibujo, 28, corazon ? 17 : 13, 44, n === 2 ? 40 : 46) : figuraDibujo(dibujo, 19, corazon ? 18 : 19, 62, corazon ? 52 : 62);
     const angosto = corazon ? 0.72 : 1;
     if (n === 1) s += linea(uno || dos, letra, 50, con ? (corazon ? 70 : 77) : 50, con ? an * angosto * 0.94 : an, con ? 13 : 24, tinta);
     if (n === 2) s += linea(uno, letra, 50, con ? (corazon ? 64 : 69) : 41, con ? an * angosto : an, con ? 12 : 19, tinta) + linea(dos, letra, 50, con ? (corazon ? 76 : 82) : 62, (con ? an * angosto : an) * (con ? 0.74 : 0.94), con ? 11 : 17, tinta);
     return `<g transform="translate(${x} ${y}) scale(${mm / 100})" data-pieza>${s}</g>`;
   }
 
-  const marco = (dentro, texto, defs = '') => `<svg viewBox="0 0 210 297" role="img" aria-label="${escapar(texto)}">${defs}<rect width="210" height="297" fill="#fff"/>${dentro}</svg>`;
+  const marco = (dentro, texto) => `<svg viewBox="0 0 210 297" role="img" aria-label="${escapar(texto)}"><rect width="210" height="297" fill="#fff"/>${dentro}</svg>`;
   function rejilla({ w, h, col, fil, sep, sepY = sep }, fn) {
     const x0 = (210 - col * w - (col - 1) * sep) / 2, y0 = (297 - fil * h - (fil - 1) * sepY) / 2;
     let s = '';
@@ -198,13 +207,17 @@ const Etiquetas = (() => {
       return cuaderno({ ...op, x, y, w: F.w, h: F.h, color, tinta: p.tinta, ramo, dibujo: op.porRamo && ramo ? RAMOS[ramo] || 'lapiz' : op.dibujo });
     }), `Plancha A4 con ${n} etiquetas para cuadernos`);
   }
-  const fotoDefs = (foto, zoom = 1) => foto ? `<defs><g id="foto-propia"><image href="${foto}" x="${50 - 50 * zoom}" y="${50 - 50 * zoom}" width="${100 * zoom}" height="${100 * zoom}" preserveAspectRatio="xMidYMid slice"/></g></defs>` : '';
+  // La foto se guarda una sola vez en la página y todas las piezas la reutilizan.
+  function ponerFoto(foto, zoom = 1) {
+    const lado = 100 * zoom, x = 50 - lado / 2;
+    document.getElementById('foto-propia').innerHTML = foto ? `<image href="${foto}" x="${x}" y="${x}" width="${lado}" height="${lado}" preserveAspectRatio="xMidYMid slice"/>` : '';
+  }
   function planchaSellos(op) {
     const M = MEDIDAS[op.medida], p = PALETAS[op.paleta];
-    return marco(rejilla({ w: M.mm, h: M.mm, ...M }, (i, x, y, f, c) => sello({ ...op, x, y, mm: M.mm, color: p.colores[(c + f * (M.col === 4 ? 1 : 2)) % p.colores.length], tinta: p.tinta })), `Plancha A4 con ${M.col * M.fil} sellos`, fotoDefs(op.foto, op.zoom));
+    return marco(rejilla({ w: M.mm, h: M.mm, ...M }, (i, x, y, f, c) => sello({ ...op, x, y, mm: M.mm, color: p.colores[(c + f * (M.col === 4 ? 1 : 2)) % p.colores.length], tinta: p.tinta })), `Plancha A4 con ${M.col * M.fil} sellos`);
   }
   const cortes = () => Object.entries(FORMAS).map(([k, f]) => `<clipPath id="corte-${k}"><path d="${f.d}"/></clipPath>`).join('');
 
   const listas = () => Promise.all(Object.values(LETRAS).map(l => document.fonts.load(`${l.peso} 40px "${l.familia}"`, 'Añí'))).catch(() => {});
-  return { etiqueta, RAMOS, FORMATOS, ESTILOS, FORMAS, MEDIDAS, cuaderno, sello, planchaCuadernos, planchaSellos, fotoDefs, ancho, escapar, PALETAS, LETRAS, DIBUJOS, LAMINADOS, TAMANOS, TOTAL, simbolos, suelta, plancha, limpiar, listas };
+  return { etiqueta, RAMOS, FORMATOS, ESTILOS, FORMAS, MEDIDAS, cuaderno, sello, planchaCuadernos, planchaSellos, ponerFoto, ancho, escapar, PALETAS, LETRAS, DIBUJOS, LAMINADOS, TAMANOS, TOTAL, simbolos, suelta, plancha, limpiar, listas };
 })();

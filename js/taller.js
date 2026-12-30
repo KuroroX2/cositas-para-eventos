@@ -9,15 +9,17 @@
     Media: ['Lenguaje', 'Matemática', 'Biología', 'Física', 'Química', 'Historia', 'Inglés', 'Filosofía', 'Artes', 'Ed. Física']
   };
   const FRASES = [['Hecho con', 'cariño'], ['Gracias por', 'tu compra'], ['Un regalo', 'para ti'], ['Gracias', 'por venir'], ['Ábreme', 'con cuidado'], ['Feliz', 'cumpleaños']];
-  const inicial = { k: 'cosas', nombre: '', segunda: '', curso: '', colegio: '', ramos: [...LISTAS.Básica], porRamo: true, formato: 'mediano', estilo: 'nombre', uno: 'Hecho con', dos: 'cariño', forma: 'circulo', medida: 'mediano', d: 'dino', p: 'dulce', t: 'pop', l: 'estrellitas', c: 1 };
+  const inicial = { k: 'cosas', nombre: '', segunda: '', curso: '', colegio: '', ramos: [...LISTAS.Básica], imagen: 'ramo', formato: 'mediano', estilo: 'nombre', uno: 'Hecho con', dos: 'cariño', forma: 'circulo', medida: 'mediano', d: 'dino', p: 'dulce', t: 'pop', l: 'estrellitas', c: 1 };
   const e = { ...inicial };
   let categoria = 'animales', colorElegido = false, pagina = 0, foto = '', zoom = 1, propios = [], vista = 'puesto', hojas = 1;
 
   /* El diseño viaja después del #, que no se envía al servidor: el link de
      WhatsApp abre la misma plancha, lista para imprimir. */
-  const CLAVES = { cosas: 'n:nombre a:segunda', cuadernos: 'n:nombre cu:curso co:colegio r:ramos pr:porRamo f:formato e:estilo', sellos: 'x:uno y:dos fo:forma m:medida', foto: 'x:uno y:dos fo:forma m:medida' };
+  const CLAVES = { cosas: 'n:nombre a:segunda', cuadernos: 'n:nombre cu:curso co:colegio r:ramos pr:imagen fo:forma f:formato e:estilo', sellos: 'x:uno y:dos fo:forma m:medida', foto: 'x:uno y:dos fo:forma m:medida' };
   const pares = k => `${CLAVES[k]} d:d p:p t:t l:l c:c`.split(' ').map(x => x.split(':'));
-  const OPCIONES = { d: E.DIBUJOS, p: E.PALETAS, t: E.LETRAS, l: E.LAMINADOS, formato: E.FORMATOS, estilo: E.ESTILOS, forma: E.FORMAS, medida: E.MEDIDAS };
+  const IMAGENES = { ramo: 'Un dibujo por ramo', dibujo: 'El mismo dibujo', foto: 'Tu foto en todos' }, CORTAS = { ramo: '1', dibujo: '0', foto: 'f' };
+  const usaFoto = () => e.k === 'foto' || (e.k === 'cuadernos' && e.imagen === 'foto');
+  const OPCIONES = { imagen: IMAGENES, d: E.DIBUJOS, p: E.PALETAS, t: E.LETRAS, l: E.LAMINADOS, formato: E.FORMATOS, estilo: E.ESTILOS, forma: E.FORMAS, medida: E.MEDIDAS };
   function leer() {
     const h = location.hash.slice(1), atajos = { cuadernos: 'cuadernos', sellos: 'sellos', 'a-tu-gusto': 'foto' };
     if (tiene(atajos, h)) { e.k = atajos[h]; if (e.k === 'foto') e.uno = e.dos = ''; return; }
@@ -29,7 +31,7 @@
       if (larga === 'nombre') e.nombre = E.limpiar(v);
       else if (tiene(TEXTOS, larga)) e[larga] = E.limpiar(v, TEXTOS[larga]);
       else if (larga === 'ramos') e.ramos = [...new Set(v.split('|').map(r => E.limpiar(r, 18)).filter(Boolean))].slice(0, 24);
-      else if (larga === 'porRamo') e.porRamo = v === '1';
+      else if (larga === 'imagen') e.imagen = Object.keys(CORTAS).find(k => CORTAS[k] === v) || 'ramo';
       else if (larga === 'c') { const c = parseInt(v, 10); if (c >= 1 && c <= 50) e.c = c; }
       else if (tiene(OPCIONES[larga], v)) e[larga] = v;
     }
@@ -38,7 +40,7 @@
   }
   function enlace() {
     const q = new URLSearchParams({ k: e.k });
-    for (const [corta, larga] of pares(e.k)) { const v = larga === 'ramos' ? e.ramos.join('|') : larga === 'porRamo' ? (e.porRamo ? '1' : '0') : e[larga]; if (v !== '') q.set(corta, v); }
+    for (const [corta, larga] of pares(e.k)) { const v = larga === 'ramos' ? e.ramos.join('|') : larga === 'imagen' ? CORTAS[e.imagen] : e[larga]; if (v !== '') q.set(corta, v); }
     return `${location.origin}/stickers/#${q}`;
   }
   let espera;
@@ -47,12 +49,12 @@
   /* ---------- Plancha ---------- */
   const porHoja = () => e.k === 'cosas' ? E.TOTAL : e.k === 'cuadernos' ? E.FORMATOS[e.formato].col * E.FORMATOS[e.formato].fil : E.MEDIDAS[e.medida].col * E.MEDIDAS[e.medida].fil;
   const minimo = () => e.k === 'cuadernos' ? Math.max(1, Math.ceil(e.ramos.length / porHoja())) : 1;
-  const base = () => ({ paleta: e.p, letra: e.t, dibujo: e.d, nombre: e.nombre || (e.k === 'cuadernos' ? 'Tu nombre' : 'Su nombre'), segunda: e.segunda, curso: e.curso, colegio: e.colegio, ramos: e.ramos, porRamo: e.porRamo, formato: e.formato, estilo: e.estilo, uno: e.uno, dos: e.dos, forma: e.forma, medida: e.medida, ...(e.k === 'foto' ? { dibujo: 'ninguno', foto, zoom } : {}) });
+  const base = () => ({ paleta: e.p, letra: e.t, dibujo: e.d, nombre: e.nombre || (e.k === 'cuadernos' ? 'Tu nombre' : 'Su nombre'), segunda: e.segunda, curso: e.curso, colegio: e.colegio, ramos: e.ramos, porRamo: e.imagen === 'ramo', formato: e.formato, estilo: e.estilo, uno: e.uno, dos: e.dos, forma: e.forma, medida: e.medida, ...(e.k === 'foto' ? { dibujo: 'ninguno', foto } : e.k === 'cuadernos' && usaFoto() ? { conFoto: true, foto } : {}) });
   const hojaSVG = i => e.k === 'cosas' ? E.plancha(base()) : e.k === 'cuadernos' ? E.planchaCuadernos(base(), i) : E.planchaSellos(base());
   function muestra() {
     const op = base(), p = E.PALETAS[e.p], color = p.colores[0], tinta = p.tinta;
     if (e.k === 'cosas') return E.suelta({ ...op, w: 45, h: 17 });
-    if (e.k === 'cuadernos') { const ramo = e.ramos[0] || ''; return `<svg viewBox="0 0 90 42" aria-hidden="true">${E.cuaderno({ ...op, w: 90, h: 42, color, tinta, ramo, dibujo: e.porRamo && ramo ? E.RAMOS[ramo] || 'lapiz' : e.d })}</svg>`; }
+    if (e.k === 'cuadernos') { const ramo = e.ramos[0] || ''; return `<svg viewBox="0 0 90 42" aria-hidden="true">${E.cuaderno({ ...op, w: 90, h: 42, color, tinta, ramo, dibujo: e.imagen === 'ramo' && ramo ? E.RAMOS[ramo] || 'lapiz' : e.d })}</svg>`; }
     return `<svg viewBox="0 0 100 100" aria-hidden="true" class="cuadrada">${E.sello({ ...op, mm: 100, color, tinta })}</svg>`;
   }
   function pintar() {
@@ -87,15 +89,19 @@
   }
   function estilos() {
     const p = E.PALETAS[e.p];
-    $('estilos').innerHTML = Object.entries(E.ESTILOS).map(([k, t], i) => radio('estilo', k, e.estilo, `<svg viewBox="0 0 90 42" aria-hidden="true">${E.cuaderno({ ...base(), w: 90, h: 42, estilo: k, color: p.colores[i % p.colores.length], tinta: p.tinta, ramo: 'Ciencias', curso: e.curso || '2° B', dibujo: e.porRamo ? 'matraz' : e.d })}</svg><span>${t}</span>`, t)).join('');
+    $('estilos').innerHTML = Object.entries(E.ESTILOS).map(([k, t], i) => radio('estilo', k, e.estilo, `<svg viewBox="0 0 90 42" aria-hidden="true">${E.cuaderno({ ...base(), w: 90, h: 42, estilo: k, color: p.colores[i % p.colores.length], tinta: p.tinta, ramo: 'Ciencias', curso: e.curso || '2° B', dibujo: e.imagen === 'ramo' ? 'matraz' : e.d })}</svg><span>${t}</span>`, t)).join('');
   }
   function controles() {
     document.querySelectorAll('[data-para]').forEach(x => { x.hidden = !x.dataset.para.split(' ').includes(e.k); });
-    // En cuadernos el dibujo único solo se elige si no va uno por ramo.
-    $('grupoDisenos').hidden = e.k === 'foto' || (e.k === 'cuadernos' && e.porRamo);
+    $('grupoDisenos').hidden = e.k === 'foto' || (e.k === 'cuadernos' && e.imagen !== 'dibujo');
+    $('grupoFoto').hidden = !usaFoto();
+    $('grupoFormas').hidden = !(e.k === 'sellos' || usaFoto());
+    // La foto se pide junto a la opción que la necesita.
+    const ancla = $(e.k === 'cuadernos' ? 'grupoImagen' : 'grupoNombre');
+    if (ancla.nextElementSibling !== $('grupoFoto')) ancla.after($('grupoFoto'));
+    $('imagenes').innerHTML = Object.entries(IMAGENES).map(([k, t]) => radio('imagen', k, e.imagen, `<b>${t}</b>`, t)).join('');
     $('secciones').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === e.k));
     for (const id of ['nombre', ...Object.keys(TEXTOS)]) if ($(id).value !== e[id]) $(id).value = e[id];
-    $('porRamo').checked = e.porRamo;
     disenos(); ramos(); estilos();
     $('paletas').innerHTML = Object.entries(E.PALETAS).map(([k, p]) => radio('p', k, e.p, `<i style="background:${mezcla(p.colores)}"></i>`, p.uno ? p.nombre : `Mezcla ${p.nombre}`)).join('');
     $('letras').innerHTML = Object.entries(E.LETRAS).map(([k, t]) => radio('t', k, e.t, `<span style="font:${t.peso} 22px/1.3 '${t.familia}'">${t.nombre}</span>`, t.nombre)).join('');
@@ -125,14 +131,13 @@
       if (e.k === 'cuadernos') estilos();
       pintar(); guardar();
     }
-    if (id === 'zoom') { zoom = +value; pintar(); }
+    if (id === 'zoom') { zoom = +value; E.ponerFoto(foto, zoom); }
   });
   $('taller').addEventListener('change', ev => {
-    const { name, value, id, checked } = ev.target;
+    const { name, value, id } = ev.target;
     if (name === 'ramo') {
       e.ramos = [...$('ramos').querySelectorAll(':checked')].map(x => x.value); e.c = minimo(); pagina = 0; pintar(); guardar(); return;
     }
-    if (id === 'porRamo') { e.porRamo = checked; todo(); guardar(); return; }
     if (id === 'archivo') { cargar(ev.target.files[0]); return; }
     if (!tiene(OPCIONES, name)) return;
     e[name] = value;
@@ -170,7 +175,7 @@
       l.width = Math.round(im.naturalWidth * k); l.height = Math.round(im.naturalHeight * k);
       const x = l.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, l.width, l.height); x.drawImage(im, 0, 0, l.width, l.height);
       foto = l.toDataURL('image/jpeg', 0.88); zoom = 1; $('zoom').value = 1; $('ajuste').hidden = false; $('nombreFoto').textContent = 'Cambiar foto';
-      pintar();
+      E.ponerFoto(foto, zoom); estilos(); pintar();
     } catch { $('errorFoto').hidden = false; } finally { URL.revokeObjectURL(url); }
   }
 
@@ -190,13 +195,13 @@
   $('taller').addEventListener('submit', ev => {
     ev.preventDefault();
     if ((e.k === 'cosas' || e.k === 'cuadernos') && !e.nombre) { $('error').hidden = false; $('nombre').focus(); return; }
-    if (e.k === 'foto' && !foto) { $('errorFoto').textContent = 'Elige una foto para ver tu plancha.'; $('errorFoto').hidden = false; $('archivo').focus(); return; }
+    if (usaFoto() && !foto) { $('errorFoto').textContent = 'Elige una foto para ver tu plancha.'; $('errorFoto').hidden = false; $('archivo').focus(); return; }
     const D = E.DIBUJOS[e.d].nombre, t = [`¡Hola! Quiero esta plancha de stickers: ${PRODUCTOS[e.k]}`];
     if (e.k === 'cosas') t.push(`Nombre: ${e.nombre}`, e.segunda && `Segunda línea: ${e.segunda}`, `Diseño: ${D}`);
-    if (e.k === 'cuadernos') t.push(`Nombre: ${e.nombre}`, e.curso && `Curso: ${e.curso}`, e.colegio && `Colegio: ${e.colegio}`, `Ramos: ${e.ramos.join(', ') || 'sin ramo'}`, `Diseño: ${e.porRamo ? 'un dibujo por ramo' : D}`, `Estilo: ${E.ESTILOS[e.estilo]}`, `Tamaño: ${E.FORMATOS[e.formato].cm}`);
+    if (e.k === 'cuadernos') t.push(`Nombre: ${e.nombre}`, e.curso && `Curso: ${e.curso}`, e.colegio && `Colegio: ${e.colegio}`, `Ramos: ${e.ramos.join(', ') || 'sin ramo'}`, `Diseño: ${e.imagen === 'dibujo' ? D : IMAGENES[e.imagen]}`, e.imagen === 'foto' && `Forma de la foto: ${E.FORMAS[e.forma].nombre}`, `Estilo: ${E.ESTILOS[e.estilo]}`, `Tamaño: ${E.FORMATOS[e.formato].cm}`);
     if (e.k === 'sellos' || e.k === 'foto') t.push(`Texto: ${[e.uno, e.dos].filter(Boolean).join(' ') || 'sin texto'}`, e.k === 'sellos' && `Diseño: ${D}`, `Forma: ${E.FORMAS[e.forma].nombre}`, `Tamaño: ${E.MEDIDAS[e.medida].nombre}`);
     t.push(`Colores: ${E.PALETAS[e.p].nombre}`, `Letra: ${E.LETRAS[e.t].nombre}`, `Laminado: ${E.LAMINADOS[e.l].nombre}`, `Cantidad: ${e.c} ${e.c === 1 ? 'hoja' : 'hojas'} (${porHoja() * e.c} stickers)`);
-    if (e.k === 'foto') t.push('Adjunto mi foto en este chat.');
+    if (usaFoto()) t.push('Adjunto mi foto en este chat.');
     t.push(`Ver el diseño: ${enlace()}`);
     window.open('https://wa.me/56997874977?text=' + encodeURIComponent(t.filter(Boolean).join('\n')), '_blank', 'noopener');
   });

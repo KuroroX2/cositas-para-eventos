@@ -42,19 +42,23 @@ Los animalitos llevan además la pose `-asomado`: agregar `lying on its tummy, f
 - Un dibujo por archivo, en `Stikers/dibujos/`: `palta.png`, `conejo.png`, `conejo-asomado.png`.
 - No tocar otros archivos del proyecto. Avisar qué quedó listo y qué quedó dudoso.
 
-## 6. Objetos en foto, para mostrar los stickers puestos
-La web ya pega el diseño del cliente en objetos dibujados. Con estas fotos se verá real. **Sin ningún sticker, texto ni marca:** el diseño lo pone la web.
+## 6. Objetos realistas, para mostrar los stickers puestos
+La web pega el diseño de cada cliente en vivo sobre estas fotos. Por eso los objetos van **en blanco: sin stickers, texto, logos ni personajes.** Aquí el estilo es el contrario al de los dibujos: foto realista, no kawaii.
 
-> Product photo of [OBJECT], completely blank, no label, no text, no logo, straight front view at eye level, soft daylight from the left, pastel light blue wall and white table, soft shadow, realistic, clean and minimal, 4:5 vertical.
+**Instrucción base:**
+> Ultra realistic product photography of [SCENE]. Every object is completely blank: no label, no sticker, no text, no logo, no pattern. Soft daylight coming from the upper left, soft natural shadows, pastel light blue background, white table, matte materials, sharp focus on all objects, straight camera with no wide-angle distortion, 6:7 vertical composition, clean and minimal.
 
-| Archivo | Objeto |
+| Archivo | Escena (reemplaza [SCENE]) |
 |---|---|
-| `foto-lapices.png` | three pastel wooden pencils lying parallel, seen from above, long smooth unprinted barrels |
-| `foto-botella.png` | one plain lilac kids water bottle, matte |
-| `foto-lonchera.png` | one plain pink kids lunch box |
-| `foto-cuaderno.png` | one plain purple spiral notebook, seen straight from above |
-| `foto-caja.png` | one closed kraft cardboard shipping box, front face flat to the camera |
-| `foto-sobre.png` | one closed white envelope, back side, seen from above |
-| `foto-notebook.png` | one closed silver laptop lid, seen from above |
+| `escena-cosas.png` | a plain lilac kids water bottle standing on the left and a plain pink kids lunch box standing on the right, both facing the camera, and in front of them three plain pastel wooden pencils (yellow, green, blue) lying horizontally and parallel, well separated |
+| `escena-cuadernos.png` | two closed plain spiral notebooks seen straight from above, a purple one in front and a light blue one partly behind it, slightly rotated, large empty covers |
+| `escena-sellos.png` | a closed kraft cardboard shipping box with its front face flat to the camera, a small plain white paper gift bag at its left, and a closed white envelope lying in front showing its back flap |
+| `escena-foto.png` | a closed silver laptop lid facing the camera, a plain white mug and a small plain pink notebook in front of it |
 
-Guardar en `Stikers/objetos/`. Todas con la misma luz.
+**Revisar antes de entregar**
+- La zona donde va el sticker queda despejada, de frente y sin brillos fuertes: centro de la botella, frente de la lonchera, cuerpo de cada lápiz, mitad de arriba del cuaderno, frente de la caja.
+- Ningún objeto sale cortado y no aparecen letras ni marcas inventadas.
+- Las cuatro parecen de la misma sesión de fotos.
+- 1800 px o más de alto. Guardar en `Stikers/objetos/`. Si sale una buena variante, guardarla como `escena-cosas-2.png`.
+
+**Orden sugerido:** empezar por `escena-cuadernos.png`. Con esa se prueba el montaje en la web antes de hacer las otras tres.

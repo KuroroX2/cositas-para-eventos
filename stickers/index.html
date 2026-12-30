@@ -37,13 +37,13 @@
     </section>
     <section class="taller">
       <form class="mandos menta" id="taller" autocomplete="off">
-        <div class="grupo" data-para="cosas cuadernos"><label for="nombre">¿Qué nombre ponemos?</label>
+        <div class="grupo" id="grupoNombre" data-para="cosas cuadernos"><label for="nombre">¿Qué nombre ponemos?</label>
           <input class="campo" id="nombre" maxlength="22" placeholder="Ej.: Martina" aria-describedby="error">
           <p class="error" id="error" role="alert" hidden>Escribe un nombre para poder pedir tu plancha.</p>
           <input class="campo" id="segunda" data-para="cosas" maxlength="18" placeholder="Apellido o curso (opcional)" aria-label="Segunda línea: apellido o curso, opcional">
           <div class="dospor" data-para="cuadernos"><input class="campo" id="curso" maxlength="14" placeholder="Curso (opcional)" aria-label="Curso, opcional"><input class="campo" id="colegio" maxlength="26" placeholder="Colegio (opcional)" aria-label="Colegio, opcional"></div>
         </div>
-        <div class="grupo" data-para="foto"><h2>Tu foto</h2>
+        <div class="grupo" id="grupoFoto"><h2>Tu foto</h2>
           <label class="subir"><input type="file" id="archivo" accept="image/*"><span id="nombreFoto">Elegir una foto</span></label>
           <p class="error" id="errorFoto" role="alert" hidden>No pudimos abrir esa imagen. Prueba con una JPG o PNG.</p>
           <p>Sirve una cara, tu mascota o tu logo. La foto no sale de tu equipo: después nos la mandas por WhatsApp.</p>
@@ -58,10 +58,10 @@
           <div class="marcas" id="ramos" role="group" aria-label="Ramos"></div>
           <div class="fila"><input class="campo" id="otroRamo" maxlength="18" placeholder="Otro ramo o taller" aria-label="Agregar otro ramo"><button type="button" class="btn claro" id="sumarRamo">Agregar</button></div>
         </div>
-        <div class="grupo" data-para="cuadernos"><h2>Elige el estilo</h2><div class="estilos" id="estilos" role="radiogroup" aria-label="Estilo"></div>
-          <label class="interruptor"><input type="checkbox" id="porRamo"><span>Un dibujo distinto para cada ramo</span></label></div>
+        <div class="grupo" data-para="cuadernos"><h2>Elige el estilo</h2><div class="estilos" id="estilos" role="radiogroup" aria-label="Estilo"></div></div>
+        <div class="grupo" id="grupoImagen" data-para="cuadernos"><h2>¿Qué imagen lleva?</h2><div class="ops tres" id="imagenes" role="radiogroup" aria-label="Imagen de las etiquetas"></div></div>
         <div class="grupo" id="grupoDisenos"><h2>Elige un diseño</h2><div class="filtros chicos" id="categorias" role="group" aria-label="Categorías"></div><div class="disenos" id="disenos" role="radiogroup" aria-label="Diseños"></div></div>
-        <div class="grupo" data-para="sellos foto"><h2>Forma</h2><div class="disenos formas" id="formas" role="radiogroup" aria-label="Forma"></div></div>
+        <div class="grupo" id="grupoFormas"><h2>Forma</h2><div class="disenos formas" id="formas" role="radiogroup" aria-label="Forma"></div></div>
         <div class="grupo"><h2>Color de fondo: <span id="color"></span></h2><div class="fondos" id="paletas" role="radiogroup" aria-label="Color de fondo"></div></div>
         <button type="button" class="btn claro" id="sorpresa">Sorpréndeme con otra combinación</button>
         <details class="mas"><summary>Tamaño, letra y brillo</summary><div>
