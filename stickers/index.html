@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arma tu plancha de stickers | Cositas para Eventos</title>
-  <meta name="description" content="Elige un set de stickers, escribe el nombre y mira tu plancha A4 con 74 etiquetas antes de pedirla. Envíos a todo Chile.">
+  <title>Arma tus stickers | Cositas para Eventos</title>
+  <meta name="description" content="Stickers para marcar cosas, cuadernos, sellos y con tu foto. Personalízalos y mira tu plancha A4 antes de pedirla. Envíos a todo Chile.">
   <meta name="theme-color" content="#fff0a8">
-  <meta property="og:title" content="Arma tu plancha de stickers | Cositas para Eventos">
-  <meta property="og:description" content="Elige un set de stickers, escribe el nombre y mira tu plancha A4 con 74 etiquetas antes de pedirla. Envíos a todo Chile.">
+  <meta property="og:title" content="Arma tus stickers | Cositas para Eventos">
+  <meta property="og:description" content="Stickers para marcar cosas, cuadernos, sellos y con tu foto. Personalízalos y mira tu plancha A4 antes de pedirla. Envíos a todo Chile.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.cositasparaeventos.cl/assets/compartir.png">
   <link rel="icon" href="/assets/dibujos/icono.svg" type="image/svg+xml">
@@ -19,52 +19,86 @@
   <header class="cabeza">
     <a class="marca limon papel" href="/">Cositas para Eventos</a>
     <nav class="menu" aria-label="Principal">
-      <a class="rosa" href="/stickers/" aria-current="page">Stickers</a>
       <a class="menta" href="/tienda/">Eventos</a>
+      <a class="rosa" href="/stickers/" aria-current="page">Stickers</a>
       <a class="lila" href="/invitaciones/">Invitaciones</a>
     </nav>
   </header>
   <main id="contenido">
-
-    <section class="titular rosa papel"><h1>Arma tu plancha de stickers</h1><p>Elige un set, escribe el nombre y listo. Si quieres, cambias el resto.</p></section>
-    <section class="taller">
-      <form class="mandos menta" id="taller">
-        <div class="grupo"><label for="nombre">¿Qué nombre ponemos?</label><input class="campo" id="nombre" maxlength="22" autocomplete="off" placeholder="Ej.: Martina" aria-describedby="error"><p class="error" id="error" role="alert" hidden>Escribe un nombre para poder pedir tu plancha.</p></div>
-        <div class="grupo"><h2 id="t-sets">Elige un set</h2><div class="sets" id="sets" role="group" aria-labelledby="t-sets"></div></div>
-        <details class="mas" id="mas"><summary>Cambiar dibujo, colores y letra</summary><div>
-          <fieldset class="grupo"><legend>Dibujo</legend><div class="caras" id="caras"></div></fieldset>
-          <fieldset class="grupo"><legend>Colores</legend><div class="ops" id="paletas"></div></fieldset>
-          <fieldset class="grupo"><legend>Letra</legend><div class="ops" id="letras"></div></fieldset>
-        </div></details>
-        <fieldset class="grupo"><legend>Brillo del laminado</legend><div class="ops" id="laminados"></div></fieldset>
-        <div class="grupo"><h2 id="t-cant">¿Cuántas planchas iguales?</h2><div class="cantidad" role="group" aria-labelledby="t-cant"><button type="button" id="menos" aria-label="Quitar una plancha">−</button><output id="cantidad">1</output><button type="button" id="mas1" aria-label="Agregar una plancha">+</button></div></div>
-      </form>
-      <div class="vista cielo">
-        <div class="hoja" id="hoja"></div>
-        <button class="btn" type="submit" form="taller">Pedir por WhatsApp</button>
-        <p>Trae 74 stickers en 4 tamaños. Llega la hoja A4 completa, para recortar con tijeras. Te confirmamos el valor y el envío por WhatsApp.</p>
+    <section class="titular rosa papel">
+      <h1>Arma tus stickers</h1>
+      <p>Escribe un nombre, toca un diseño y listo. Todo lo demás es opcional.</p>
+      <div class="secciones" id="secciones" role="group" aria-label="Tipo de sticker">
+        <button type="button" data-k="cosas"><svg data-m="marcar" viewBox="0 0 45 17"></svg>Marcar cosas</button>
+        <button type="button" data-k="cuadernos"><svg data-m="cuaderno" viewBox="0 0 80 50"></svg>Cuadernos</button>
+        <button type="button" data-k="sellos"><svg data-m="sello" viewBox="0 0 50 50"></svg>Sellos</button>
+        <button type="button" data-k="foto"><svg data-m="foto" viewBox="0 0 80 50"></svg>Con tu foto</button>
       </div>
     </section>
-    <section class="otros" aria-label="Otros stickers">
-      <div class="banda"><div class="dentro"><h2>Un tamaño para cada cosa</h2><ul class="trae">
-        <li><strong>8</strong><span><b>grandes</b> de 4,5 × 3,2 cm: mochila, lonchera, cajas</span></li>
-        <li><strong>20</strong><span><b>medianas</b> de 4,5 × 1,7 cm: botellas, potes, estuche</span></li>
-        <li><strong>30</strong><span><b>chicas</b> de 3,1 × 1,15 cm: reglas, tijeras, pegamento</span></li>
-        <li><strong>16</strong><span><b>angostas</b> de 4,5 × 0,9 cm: lápices y pinceles</span></li>
-      </ul></div></div>
-      <div class="banda limon" id="cuadernos"><div class="dentro muestra"><svg data-m="cuaderno" viewBox="0 0 80 50" style="width:100%"></svg><div><h2>Para sus cuadernos</h2><p>Con su nombre, su curso y una materia distinta en cada uno. Mándanos la lista y te mostramos el diseño antes de imprimir.</p><p style="margin-top:22px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Quiero%20stickers%20para%20cuadernos.%20Nombre%3A%20%2C%20curso%3A%20%2C%20materias%3A%20">Pedir para cuadernos</a></p></div></div></div>
-      <div class="banda durazno" id="sellos"><div class="dentro muestra"><svg data-m="sello" viewBox="0 0 50 50" style="width:min(72%,340px);margin:auto"></svg><div><h2>Sellos para cajas y sobres</h2><p>Para cerrar regalos, bolsas o los envíos de tu emprendimiento. Con tu texto, tu fecha o tu logo.</p><p style="margin-top:22px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Quiero%20stickers%20para%20cerrar%20cajas%20o%20sobres.%20El%20texto%20o%20logo%20ser%C3%ADa%3A%20">Pedir sellos</a></p></div></div></div>
-      <div class="banda rosa" id="a-tu-gusto"><div class="dentro muestra"><svg data-m="gusto" viewBox="0 0 80 50" style="width:100%"></svg><div><h2>Una plancha a tu gusto</h2><p>Mezcla tamaños, usa tu foto o inventa algo distinto: la cara de tus compañeros de pega, tu mascota o un recuerdo del curso.</p><p style="margin-top:22px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Quiero%20una%20plancha%20de%20stickers%20a%20mi%20gusto.%20Mi%20idea%20es%3A%20">Contar mi idea</a></p></div></div></div>
+    <section class="taller">
+      <form class="mandos menta" id="taller" autocomplete="off">
+        <div class="grupo" data-para="cosas cuadernos"><label for="nombre">¿Qué nombre ponemos?</label>
+          <input class="campo" id="nombre" maxlength="22" placeholder="Ej.: Martina" aria-describedby="error">
+          <p class="error" id="error" role="alert" hidden>Escribe un nombre para poder pedir tu plancha.</p>
+          <input class="campo" id="segunda" data-para="cosas" maxlength="18" placeholder="Apellido o curso (opcional)" aria-label="Segunda línea: apellido o curso, opcional">
+          <div class="dospor" data-para="cuadernos"><input class="campo" id="curso" maxlength="14" placeholder="Curso (opcional)" aria-label="Curso, opcional"><input class="campo" id="colegio" maxlength="26" placeholder="Colegio (opcional)" aria-label="Colegio, opcional"></div>
+        </div>
+        <div class="grupo" data-para="foto"><h2>Tu foto</h2>
+          <label class="subir"><input type="file" id="archivo" accept="image/*"><span id="nombreFoto">Elegir una foto</span></label>
+          <p class="error" id="errorFoto" role="alert" hidden>No pudimos abrir esa imagen. Prueba con una JPG o PNG.</p>
+          <p>Sirve una cara, tu mascota o tu logo. La foto no sale de tu equipo: después nos la mandas por WhatsApp.</p>
+          <label class="ajuste" id="ajuste" hidden><b>Acercar</b><input type="range" id="zoom" min="1" max="2.5" step="0.05" value="1"></label>
+        </div>
+        <div class="grupo" data-para="sellos foto"><h2>¿Qué dice?</h2>
+          <div class="dospor"><input class="campo" id="uno" maxlength="18" placeholder="Primera línea" aria-label="Primera línea del texto"><input class="campo" id="dos" maxlength="18" placeholder="Segunda línea" aria-label="Segunda línea del texto"></div>
+          <div class="filtros chicos" id="frases" role="group" aria-label="Frases listas"></div>
+        </div>
+        <div class="grupo" data-para="cuadernos"><h2>¿Qué ramos tiene?</h2>
+          <div class="filtros chicos" id="listas" role="group" aria-label="Listas de ramos"></div>
+          <div class="marcas" id="ramos" role="group" aria-label="Ramos"></div>
+          <div class="fila"><input class="campo" id="otroRamo" maxlength="18" placeholder="Otro ramo o taller" aria-label="Agregar otro ramo"><button type="button" class="btn claro" id="sumarRamo">Agregar</button></div>
+        </div>
+        <div class="grupo" data-para="cuadernos"><h2>Elige el estilo</h2><div class="estilos" id="estilos" role="radiogroup" aria-label="Estilo"></div>
+          <label class="interruptor"><input type="checkbox" id="porRamo"><span>Un dibujo distinto para cada ramo</span></label></div>
+        <div class="grupo" id="grupoDisenos"><h2>Elige un diseño</h2><div class="filtros chicos" id="categorias" role="group" aria-label="Categorías"></div><div class="disenos" id="disenos" role="radiogroup" aria-label="Diseños"></div></div>
+        <div class="grupo" data-para="sellos foto"><h2>Forma</h2><div class="disenos formas" id="formas" role="radiogroup" aria-label="Forma"></div></div>
+        <div class="grupo"><h2>Color de fondo: <span id="color"></span></h2><div class="fondos" id="paletas" role="radiogroup" aria-label="Color de fondo"></div></div>
+        <button type="button" class="btn claro" id="sorpresa">Sorpréndeme con otra combinación</button>
+        <details class="mas"><summary>Tamaño, letra y brillo</summary><div>
+          <fieldset class="grupo" data-para="cuadernos"><legend>Tamaño</legend><div class="ops" id="formatos"></div></fieldset>
+          <fieldset class="grupo" data-para="sellos foto"><legend>Tamaño</legend><div class="ops" id="medidas"></div></fieldset>
+          <fieldset class="grupo"><legend>Letra</legend><div class="ops" id="letras"></div></fieldset>
+          <fieldset class="grupo"><legend>Brillo del laminado</legend><div class="ops" id="laminados"></div></fieldset>
+        </div></details>
+        <div class="grupo"><h2 id="t-cant">¿Cuántas hojas?</h2><div class="cantidad" role="group" aria-labelledby="t-cant"><button type="button" id="menos" aria-label="Quitar una hoja">−</button><output id="cantidad">1</output><button type="button" id="mas1" aria-label="Agregar una hoja">+</button></div></div>
+      </form>
+      <div class="vista cielo" id="vista">
+        <div class="filtros chicos" id="vistas" role="group" aria-label="Vista previa"><button type="button" data-v="puesto">Así se ve puesto</button><button type="button" data-v="plancha">Ver la plancha</button></div>
+        <div class="escena" id="escena"></div>
+        <div class="hoja" id="hoja" hidden></div>
+        <div class="paginas" id="paginas" hidden><button type="button" id="antes" aria-label="Hoja anterior">‹</button><span id="pagina"></span><button type="button" id="despues" aria-label="Hoja siguiente">›</button></div>
+        <p><b id="resumen"></b> Llega la hoja completa, para recortar con tijeras.</p>
+        <button class="btn" type="submit" form="taller">Pedir por WhatsApp</button>
+        <p>Te confirmamos el valor y el envío por WhatsApp. Las imágenes son de referencia.</p>
+      </div>
     </section>
-
+    <section class="banda otros" data-para="cosas"><div class="dentro"><h2>Un tamaño para cada cosa</h2><ul class="trae">
+      <li><strong>8</strong><span><b>grandes</b> de 4,5 × 3,2 cm: mochila, lonchera, cajas</span></li>
+      <li><strong>20</strong><span><b>medianas</b> de 4,5 × 1,7 cm: botellas, potes, estuche</span></li>
+      <li><strong>30</strong><span><b>chicas</b> de 3,1 × 1,15 cm: reglas, tijeras, pegamento</span></li>
+      <li><strong>16</strong><span><b>angostas</b> de 4,5 × 0,9 cm: lápices y pinceles</span></li>
+    </ul></div></section>
+    <div class="barraprev" id="barra"><div id="mini"></div><button type="button" class="btn" id="verHoja">Ver cómo queda</button></div>
   </main>
-  <footer class="pie lila">
+  <footer class="pie limon">
     <div><p class="nombre">Cositas para Eventos</p><p>Hacemos cada pedido a mano y lo enviamos a todo Chile.</p></div>
     <nav aria-label="Productos"><a href="/stickers/">Stickers</a><a href="/tienda/">Papelería y juegos para eventos</a><a href="/invitaciones/">Invitaciones virtuales</a></nav>
     <nav aria-label="Contacto"><a href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Tengo%20una%20consulta." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></nav>
   </footer>
+  <script src="/js/dibujos.js"></script>
   <script src="/js/etiquetas.js"></script>
   <script src="/js/muestras.js"></script>
+  <script src="/js/escenas.js"></script>
   <script src="/js/taller.js"></script>
 </body>
 </html>

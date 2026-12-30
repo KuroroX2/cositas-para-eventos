@@ -188,7 +188,7 @@ const PRODUCTOS = [
   const $ = id => document.getElementById(id);
   const plata = n => '$' + n.toLocaleString('es-CL');
   const CLAVE = 'cositas_cart_v1';
-  let grupo = 'todo', pedido = [], reloj;
+  let grupo = Object.hasOwn(GRUPOS, location.hash.slice(1)) ? location.hash.slice(1) : 'todo', pedido = [], reloj;
 
   try {
     // Se descartan los productos que ya no se venden.

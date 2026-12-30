@@ -3,12 +3,16 @@
 const Etiquetas = (() => {
   const TINTA = '#3d2a4f';
 
+  const solo = (nombre, c) => ({ nombre, tinta: TINTA, uno: true, colores: [c] });
   const PALETAS = {
     dulce:  { nombre: 'Dulce',  tinta: TINTA, colores: ['#ffc9de', '#d9ccff', '#bfe3ff', '#c4f0dc', '#fff0a8', '#ffd3bd'] },
     mar:    { nombre: 'Mar',    tinta: '#1f3a5f', colores: ['#bfe3ff', '#b8ecec', '#d3dcff', '#c4f0dc', '#e3f4ff', '#cfe0f7'] },
     frutas: { nombre: 'Frutas', tinta: '#5a2436', colores: ['#ffc2c8', '#ffd3bd', '#fff0a8', '#d6efb3', '#ffc9de', '#ffe0b0'] },
     bosque: { nombre: 'Bosque', tinta: '#2c4433', colores: ['#c9e8c0', '#e3e8b0', '#c4f0dc', '#f3dfc0', '#d6e6cf', '#bfe0d4'] },
-    vivos:  { nombre: 'Vivos',  tinta: '#ffffff', colores: ['#d63a4a', '#2458d0', '#8a3fd6', '#18804a', '#c4417f', '#b8560f'] }
+    vivos:  { nombre: 'Vivos',  tinta: '#ffffff', colores: ['#d63a4a', '#2458d0', '#8a3fd6', '#18804a', '#c4417f', '#b8560f'] },
+    algodon: { nombre: 'Algodón', tinta: TINTA, colores: ['#ffc9de', '#bfe3ff', '#e6dcff', '#ffdfec', '#d6edff', '#d9ccff'] },
+    rosa: solo('Rosado', '#ffc9de'), lila: solo('Lila', '#d9ccff'), cielo: solo('Celeste', '#bfe3ff'),
+    menta: solo('Menta', '#c4f0dc'), limon: solo('Amarillo', '#fff0a8'), durazno: solo('Durazno', '#ffd3bd')
   };
 
   const LETRAS = {
@@ -18,40 +22,7 @@ const Etiquetas = (() => {
     clara:   { nombre: 'Clara',     familia: 'M PLUS Rounded 1c', peso: 800 }
   };
 
-  const cara = (x, y, s = 1, boca = '#ff8fa3') => `
-    <g transform="translate(${x} ${y}) scale(${s})">
-      <ellipse cx="-17" cy="0" rx="7.5" ry="9" fill="#111"/><ellipse cx="17" cy="0" rx="7.5" ry="9" fill="#111"/>
-      <circle cx="-14.6" cy="-3.4" r="3" fill="#fff"/><circle cx="19.4" cy="-3.4" r="3" fill="#fff"/>
-      <circle cx="-19" cy="3.6" r="1.4" fill="#fff"/><circle cx="15" cy="3.6" r="1.4" fill="#fff"/>
-      <ellipse cx="-28" cy="11" rx="5.5" ry="3.4" fill="#ff9fb8" opacity=".8"/><ellipse cx="28" cy="11" rx="5.5" ry="3.4" fill="#ff9fb8" opacity=".8"/>
-      <path d="M-6.5 7h13c0 8-3 11-6.5 11S-6.5 15-6.5 7Z" fill="#111" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M-3.6 14.4c1.8-2.6 5.4-2.6 7.2 0C2.4 16.6 1.2 17 0 17s-2.4-.4-3.6-2.6Z" fill="${boca}"/>
-    </g>`;
-  const trazo = 'stroke="#111" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"';
-
-  // Cada dibujo: proporción (ancho / alto) y su contenido en una caja de alto 100.
-  const DIBUJOS = {
-    dino: { nombre: 'Dino', r: 0.873, svg: '<image href="/assets/dibujos/dino-sentado.webp" width="87.3" height="100"/>',
-            bajo: { r: 1.408, svg: '<image href="/assets/dibujos/dino-asomado.webp" width="140.8" height="100"/>' } },
-    conejo: { nombre: 'Conejita', r: 1, svg: `
-      <path d="M33 47C20 26 20 5 30 4s17 20 16 37M67 47C80 26 80 5 70 4S53 24 54 41" fill="#fff" ${trazo}/>
-      <path d="M33 34c-5-11-5-20-2-21s7 10 7 20M67 34c5-11 5-20 2-21s-7 10-7 20" fill="#ffb3cb"/>
-      <path d="M50 36c25 0 40 12 40 31S74 96 50 96 10 86 10 67s15-31 40-31Z" fill="#fff" ${trazo}/>${cara(50, 63, 1)}` },
-    gato: { nombre: 'Gatito', r: 1.06, svg: `
-      <path d="M53 26c7 0 13 1 18 3L87 12c3-2 6 0 6 3l1 32c3 5 4 10 4 15 0 21-18 34-45 34S8 83 8 62c0-5 1-10 4-15l1-32c0-3 3-5 6-3l16 17c5-2 11-3 18-3Z" fill="#ffd09a" ${trazo}/>
-      <path d="M53 27v13M42 29l2 9M64 29l-2 9" fill="none" stroke="#e58a3c" stroke-width="4.6" stroke-linecap="round"/>
-      ${cara(53, 60, 1.05)}` },
-    oso: { nombre: 'Osito', r: 1.08, svg: `
-      <circle cx="21" cy="25" r="16" fill="#d9a877" ${trazo}/><circle cx="87" cy="25" r="16" fill="#d9a877" ${trazo}/>
-      <circle cx="21" cy="25" r="7" fill="#ffc9b5"/><circle cx="87" cy="25" r="7" fill="#ffc9b5"/>
-      <path d="M54 13c29 0 46 17 46 41S82 96 54 96 8 78 8 54s17-41 46-41Z" fill="#d9a877" ${trazo}/>
-      <ellipse cx="54" cy="66" rx="17" ry="14" fill="#ffe9d2"/>${cara(54, 52, 1.12)}` },
-    nube: { nombre: 'Nubecita', r: 1.4, svg: `
-      <path d="M35 90C16 90 5 79 5 65s10-24 23-25C31 20 46 8 66 8c19 0 33 11 37 27 18 0 32 11 32 28 0 16-13 27-31 27Z" fill="#fff" ${trazo}/>${cara(69, 54, 1.15)}` },
-    estrella: { nombre: 'Estrellita', r: 1.04, svg: `
-      <path d="M46 8c2.600-5 9.400-5 12 0l10 20c1 2 3 3.400 5 3.700l22 3.300c6 .8 8 7.600 4 11.600L83 62c-1.600 1.600-2.300 4-2 6l4 22c1 5.600-5 9.800-10 7.200L55 87c-2-1-4.300-1-6 0L29 97.200c-5 2.600-11-1.600-10-7.200l4-22c.3-2-.4-4.400-2-6L5 46.600C1 42.600 3 35.800 9 35l22-3.300c2-.3 4-1.700 5-3.700Z" fill="#ffe066" ${trazo}/>${cara(52, 52, .86)}` },
-    ninguno: { nombre: 'Solo nombre', r: 0, svg: '' }
-  };
+  const DIBUJOS = Dibujos.LISTA;
 
   const LAMINADOS = {
     liso:       { nombre: 'Brillante liso', texto: 'Sin motivos' },
@@ -76,25 +47,25 @@ const Etiquetas = (() => {
     return lienzo.measureText(texto).width / 100;
   }
 
-  function renglones(nombre, letra, w, h, max) {
-    const opciones = [[nombre]];
+  function renglones(nombre, letra, w, h, max, segunda) {
+    const opciones = segunda ? [h > 8 ? [nombre, segunda] : [`${nombre} ${segunda}`]] : [[nombre]];
     const partes = nombre.split(' ');
-    for (let i = 1; i < partes.length && max > 1; i++) opciones.push([partes.slice(0, i).join(' '), partes.slice(i).join(' ')]);
+    for (let i = 1; !segunda && i < partes.length && max > 1; i++) opciones.push([partes.slice(0, i).join(' '), partes.slice(i).join(' ')]);
     return opciones
       .map(l => ({ l, t: Math.min((h * 0.86) / (l.length * 1.08), w / Math.max(...l.map(x => ancho(x, letra)), 0.01)) }))
       .sort((a, b) => b.t - a.t)[0];
   }
 
-  function etiqueta({ x = 0, y = 0, w, h, color, tinta, dibujo, nombre, letra }) {
+  function etiqueta({ x = 0, y = 0, w, h, color, tinta, dibujo, nombre, segunda, letra }) {
     const d = DIBUJOS[dibujo] || DIBUJOS.dino, L = LETRAS[letra] || LETRAS.pop;
     const apaisada = w / h > 2, v = apaisada && d.bajo ? d.bajo : d;
     const id = `d-${dibujo}${apaisada && d.bajo ? '-bajo' : ''}`;
     const m = Math.min(h * 0.12, 2.6), hueco = v.r ? Math.min(h * 0.08, 2) : 0;
     let dh = h - m * 2, dw = dh * v.r;
-    const tope = w * (apaisada ? 0.36 : 0.46);
+    const tope = w * (apaisada ? 0.36 : 0.43);
     if (dw > tope) { dw = tope; dh = dw / v.r; }
     const tw = w - m * 2 - dw - hueco - (apaisada ? 1 : 0.6);
-    const r = renglones(nombre, L, tw, h - m * 2, h >= 15 ? 2 : 1);
+    const r = renglones(nombre, L, tw, h - m * 2, h >= 15 ? 2 : 1, segunda);
     const tam = Math.min(r.t, h * 0.56);
     const libre = Math.max(0, tw - Math.max(...r.l.map(t => ancho(t, L))) * tam);
     const corre = apaisada ? libre / 2.4 : 0;
@@ -109,7 +80,7 @@ const Etiquetas = (() => {
     if (document.getElementById('dibujos-etiquetas')) return;
     const s = Object.entries(DIBUJOS).flatMap(([k, d]) => [[k, d], ...(d.bajo ? [[`${k}-bajo`, d.bajo]] : [])])
       .filter(([, d]) => d.r).map(([k, d]) => `<symbol id="d-${k}" viewBox="0 0 ${d.r * 100} 100">${d.svg}</symbol>`).join('');
-    document.body.insertAdjacentHTML('afterbegin', `<svg id="dibujos-etiquetas" width="0" height="0" style="position:absolute" aria-hidden="true">${s}</svg>`);
+    document.body.insertAdjacentHTML('afterbegin', `<svg id="dibujos-etiquetas" width="0" height="0" style="position:absolute" aria-hidden="true">${cortes()}${s}</svg>`);
   }
 
   const limpiar = (n, max = 22) => String(n || '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -135,6 +106,105 @@ const Etiquetas = (() => {
     return `<svg viewBox="0 0 210 297" role="img" aria-label="Plancha A4 con ${TOTAL} etiquetas a nombre de ${escapar(op.nombre)}"><rect width="210" height="297" fill="#fff"/>${out}</svg>`;
   }
 
+  /* ---------- Cuadernos ---------- */
+  const RAMOS = { Lenguaje: 'libro', Matemática: 'calculadora', Ciencias: 'matraz', Historia: 'mundo', Inglés: 'estrella', Artes: 'paleta', Música: 'nota', 'Ed. Física': 'futbol', Tecnología: 'robot', Religión: 'nube', Orientación: 'sol', Comunicaciones: 'mochila', Biología: 'cactus', Física: 'cohete', Química: 'gota', Filosofía: 'luna' };
+  const FORMATOS = {
+    grande:  { nombre: 'Grande',  cm: '9 × 6 cm',   w: 90, h: 60, col: 2, fil: 4 },
+    mediano: { nombre: 'Mediano', cm: '9 × 4,2 cm', w: 90, h: 42, col: 2, fil: 6 },
+    chico:   { nombre: 'Chico',   cm: '6,2 × 3 cm', w: 62, h: 30, col: 3, fil: 8 }
+  };
+  const ESTILOS = { nombre: 'Nombre grande', renglones: 'Con renglones', titulo: 'Ramo arriba' };
+
+  function linea(t, letra, x, y, w, max, color, ancla = 'middle') {
+    if (!t) return '';
+    const L = LETRAS[letra] || LETRAS.pop, s = Math.min(max, w / Math.max(ancho(t, L), 0.01));
+    return `<text x="${x.toFixed(2)}" y="${(y + s * 0.35).toFixed(2)}" font-size="${s.toFixed(2)}" text-anchor="${ancla}" fill="${color}" font-family="'${L.familia}', sans-serif" font-weight="${L.peso}">${escapar(t)}</text>`;
+  }
+  function figura(k, x, y, w, h) {
+    const d = DIBUJOS[k]; if (!d || !d.r) return '';
+    const alto = Math.min(h, w / d.r), an = alto * d.r;
+    return `<use href="#d-${k}" x="${(x + (w - an) / 2).toFixed(2)}" y="${(y + (h - alto) / 2).toFixed(2)}" width="${an.toFixed(2)}" height="${alto.toFixed(2)}"/>`;
+  }
+
+  function cuaderno({ x = 0, y = 0, w, h, color, tinta, nombre, curso, colegio, ramo, dibujo, letra, estilo }) {
+    const con = DIBUJOS[dibujo] && DIBUJOS[dibujo].r, r = Math.min(h * 0.11, 5), pie = [curso, colegio].filter(Boolean).join(' · ');
+    const osc = tinta === '#ffffff' ? TINTA : tinta;
+    let s = `<rect width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
+    if (estilo === 'renglones') {
+      const x0 = con ? w * 0.34 : w * 0.06, an = w * 0.95 - x0, filas = [['Nombre', nombre], ['Curso', curso], ['Ramo', ramo], ...(colegio ? [['Colegio', colegio]] : [])];
+      const alto = h * 0.84 / filas.length, eti = an * 0.27;
+      s += `<rect x="${x0}" y="${h * 0.07}" width="${an}" height="${h * 0.86}" rx="${r * 0.7}" fill="#fff"/>` + (con ? figura(dibujo, w * 0.035, h * 0.12, w * 0.275, h * 0.76) : '');
+      filas.forEach(([k, v], i) => {
+        const cy = h * 0.08 + alto * (i + 0.5);
+        s += linea(k, 'clara', x0 + an * 0.04, cy + alto * 0.08, eti * 0.86, h * 0.075, osc, 'start') + linea(v, letra, x0 + eti + an * 0.03, cy, an - eti - an * 0.08, Math.min(alto * 0.62, h * 0.17), osc, 'start')
+          + `<path d="M${x0 + eti + an * 0.02} ${(cy + alto * 0.36).toFixed(2)}H${x0 + an * 0.96}" stroke="${color}" stroke-width="${(h * 0.014).toFixed(2)}" stroke-linecap="round"/>`;
+      });
+    } else if (estilo === 'titulo') {
+      s += `<path d="M${w * 0.03} ${h * 0.3}H${w * 0.97}V${h * 0.95 - r * 0.7}a${r * 0.7} ${r * 0.7} 0 0 1-${r * 0.7} ${r * 0.7}H${w * 0.03 + r * 0.7}a${r * 0.7} ${r * 0.7} 0 0 1-${r * 0.7}-${r * 0.7}Z" fill="#fff"/>` + linea(ramo || curso, letra, w / 2, h * 0.155, w * 0.86, h * 0.17, tinta);
+      const x0 = con ? w * 0.36 : w * 0.07, an = w * 0.93 - x0, abajo = ramo ? pie : colegio;
+      s += (con ? figura(dibujo, w * 0.06, h * 0.34, w * 0.27, h * 0.56) : '') + linea(nombre, letra, x0 + an / 2, abajo ? h * 0.54 : h * 0.62, an, h * 0.25, osc) + linea(abajo, 'clara', x0 + an / 2, h * 0.79, an, h * 0.1, osc);
+    } else {
+      const x0 = con ? w * 0.36 : w * 0.06, an = w * 0.94 - x0, cx = x0 + an / 2, hay = [ramo, pie].filter(Boolean).length;
+      s += (con ? figura(dibujo, w * 0.045, h * 0.13, w * 0.29, h * 0.74) : '') + linea(nombre, letra, cx, h * [0.5, 0.36, 0.27][hay], an, h * [0.36, 0.3, 0.27][hay], tinta);
+      if (ramo) s += `<rect x="${x0}" y="${h * (pie ? 0.45 : 0.57)}" width="${an}" height="${h * 0.25}" rx="${h * 0.125}" fill="#fff"/>` + linea(ramo, letra, cx, h * (pie ? 0.575 : 0.695), an * 0.88, h * 0.15, osc);
+      s += linea(pie, 'clara', cx, h * (ramo ? 0.835 : 0.7), an, h * 0.105, tinta);
+    }
+    return `<g transform="translate(${x} ${y})" data-pieza>${s}</g>`;
+  }
+
+  /* ---------- Sellos y fotos ---------- */
+  const ondas = (() => {
+    const n = 14, p = i => [50 + 44 * Math.cos(i * 2 * Math.PI / n), 50 + 44 * Math.sin(i * 2 * Math.PI / n)].map(v => v.toFixed(2)).join(' ');
+    return `M${p(0)}${Array.from({ length: n }, (_, i) => `A10 10 0 0 1 ${p(i + 1)}`).join('')}Z`;
+  })();
+  const FORMAS = {
+    circulo:  { nombre: 'Círculo',  d: 'M50 1A49 49 0 0 1 50 99 49 49 0 0 1 50 1Z', an: 1 },
+    ondas:    { nombre: 'Ondas',    d: ondas, an: 0.94 },
+    cuadrado: { nombre: 'Cuadrado', d: 'M20 1H80A19 19 0 0 1 99 20V80A19 19 0 0 1 80 99H20A19 19 0 0 1 1 80V20A19 19 0 0 1 20 1Z', an: 1.14 },
+    corazon:  { nombre: 'Corazón',  d: 'M50 96C18 74 1 56 1 34 1 16 14 5 28 5c10 0 18 5 22 14C54 10 62 5 72 5c14 0 27 11 27 29 0 22-17 40-49 62Z', an: 0.86 }
+  };
+  const MEDIDAS = {
+    chico:   { nombre: '3 cm', mm: 30, col: 6, fil: 8, sep: 3 },
+    mediano: { nombre: '4 cm', mm: 40, col: 4, fil: 6, sep: 5 },
+    grande:  { nombre: '5 cm', mm: 50, col: 3, fil: 5, sep: 6 }
+  };
+  // Se dibuja en una caja de 100 × 100 y se escala a la medida real.
+  function sello({ x = 0, y = 0, mm, forma, color, tinta, dibujo, uno, dos, letra, foto }) {
+    const f = FORMAS[forma] || FORMAS.circulo, con = foto || (DIBUJOS[dibujo] && DIBUJOS[dibujo].r), corazon = forma === 'corazon';
+    const n = [uno, dos].filter(Boolean).length, an = 74 * f.an, L = LETRAS[letra] || LETRAS.pop;
+    let s = `<path d="${f.d}" fill="${color}"/>`;
+    if (foto) {
+      s += `<g clip-path="url(#corte-${forma})"><use href="#foto-propia"/>${n ? `<rect y="${n === 2 ? 62 : 70}" width="100" height="40" fill="${color}"/>` : ''}</g>`;
+    } else if (con) s += n ? figura(dibujo, 28, corazon ? 17 : 13, 44, n === 2 ? 40 : 46) : figura(dibujo, 19, corazon ? 18 : 19, 62, corazon ? 52 : 62);
+    const angosto = corazon ? 0.72 : 1;
+    if (n === 1) s += linea(uno || dos, letra, 50, con ? (corazon ? 70 : 77) : 50, con ? an * angosto * 0.94 : an, con ? 13 : 24, tinta);
+    if (n === 2) s += linea(uno, letra, 50, con ? (corazon ? 64 : 69) : 41, con ? an * angosto : an, con ? 12 : 19, tinta) + linea(dos, letra, 50, con ? (corazon ? 76 : 82) : 62, (con ? an * angosto : an) * (con ? 0.74 : 0.94), con ? 11 : 17, tinta);
+    return `<g transform="translate(${x} ${y}) scale(${mm / 100})" data-pieza>${s}</g>`;
+  }
+
+  const marco = (dentro, texto, defs = '') => `<svg viewBox="0 0 210 297" role="img" aria-label="${escapar(texto)}">${defs}<rect width="210" height="297" fill="#fff"/>${dentro}</svg>`;
+  function rejilla({ w, h, col, fil, sep, sepY = sep }, fn) {
+    const x0 = (210 - col * w - (col - 1) * sep) / 2, y0 = (297 - fil * h - (fil - 1) * sepY) / 2;
+    let s = '';
+    for (let f = 0; f < fil; f++) for (let c = 0; c < col; c++) s += fn(f * col + c, x0 + c * (w + sep), y0 + f * (h + sepY), f, c);
+    return s;
+  }
+  function planchaCuadernos(op, pagina = 0) {
+    const F = FORMATOS[op.formato], p = PALETAS[op.paleta], n = F.col * F.fil, ramos = op.ramos.length ? op.ramos : [''];
+    return marco(rejilla({ ...F, sep: 4 }, (i, x, y, f, c) => {
+      const k = (pagina * n + i) % ramos.length, ramo = ramos[k];
+      // Cada ramo conserva siempre el mismo color y dibujo.
+      const color = p.colores[(ramos.length > 1 ? k : c + f * (F.col === 2 ? 3 : 1) + (F.col === 3 ? f * 2 : 0)) % p.colores.length];
+      return cuaderno({ ...op, x, y, w: F.w, h: F.h, color, tinta: p.tinta, ramo, dibujo: op.porRamo && ramo ? RAMOS[ramo] || 'lapiz' : op.dibujo });
+    }), `Plancha A4 con ${n} etiquetas para cuadernos`);
+  }
+  const fotoDefs = (foto, zoom = 1) => foto ? `<defs><g id="foto-propia"><image href="${foto}" x="${50 - 50 * zoom}" y="${50 - 50 * zoom}" width="${100 * zoom}" height="${100 * zoom}" preserveAspectRatio="xMidYMid slice"/></g></defs>` : '';
+  function planchaSellos(op) {
+    const M = MEDIDAS[op.medida], p = PALETAS[op.paleta];
+    return marco(rejilla({ w: M.mm, h: M.mm, ...M }, (i, x, y, f, c) => sello({ ...op, x, y, mm: M.mm, color: p.colores[(c + f * (M.col === 4 ? 1 : 2)) % p.colores.length], tinta: p.tinta })), `Plancha A4 con ${M.col * M.fil} sellos`, fotoDefs(op.foto, op.zoom));
+  }
+  const cortes = () => Object.entries(FORMAS).map(([k, f]) => `<clipPath id="corte-${k}"><path d="${f.d}"/></clipPath>`).join('');
+
   const listas = () => Promise.all(Object.values(LETRAS).map(l => document.fonts.load(`${l.peso} 40px "${l.familia}"`, 'Añí'))).catch(() => {});
-  return { ancho, escapar, PALETAS, LETRAS, DIBUJOS, LAMINADOS, TAMANOS, TOTAL, simbolos, suelta, plancha, limpiar, listas };
+  return { etiqueta, RAMOS, FORMATOS, ESTILOS, FORMAS, MEDIDAS, cuaderno, sello, planchaCuadernos, planchaSellos, fotoDefs, ancho, escapar, PALETAS, LETRAS, DIBUJOS, LAMINADOS, TAMANOS, TOTAL, simbolos, suelta, plancha, limpiar, listas };
 })();
