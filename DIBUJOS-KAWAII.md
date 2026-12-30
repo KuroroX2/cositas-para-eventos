@@ -123,7 +123,7 @@ Queremos personajes propios, que la gente reconozca y elija por cariño. Cada un
 **Tienen que ser originales.** No copiar ni acercarse a Sanrio, Pokémon, Disney, Peppa Pig u otros. Si uno se parece a un personaje conocido, cambiarlo.
 
 ### 8.1 Los personajes
-Los nombres son una propuesta; los dueños los pueden cambiar.
+Nombres aprobados por los dueños.
 
 | Archivo | Nombre | [CHARACTER] | Detalle que lo hace único | Carácter |
 |---|---|---|---|---|
