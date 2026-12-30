@@ -1,11 +1,13 @@
 # Links cortos
 /fotos /matrimonio/yimmy-eve/fotos/ 302
-/fotos/* /matrimonio/yimmy-eve/fotos/:splat 302
 
 # Existen como archivo y como carpeta: siempre abrir la carpeta
 /cumpleanos/organizador.html /cumpleanos/organizador/ 308
 /cumpleanos/demo/organizador.html /cumpleanos/demo/organizador/ 308
 /cumpleanos/DominiqueHormazabal/organizador.html /cumpleanos/DominiqueHormazabal/organizador/ 308
+
+# Con comodines (van al final)
+/fotos/* /matrimonio/yimmy-eve/fotos/:splat 302
 
 # Las invitaciones de cumpleaños comparten css, js y assets
 /cumpleanos/DominiqueHormazabal/organizador/css/* /cumpleanos/css/:splat 200
