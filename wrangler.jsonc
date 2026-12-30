@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "cositas-para-eventos",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": ".",
+    // Igual que en Vercel: /tienda.html se abre como /tienda/
+    "html_handling": "force-trailing-slash"
+  }
+}

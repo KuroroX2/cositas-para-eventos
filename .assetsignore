@@ -1,0 +1,21 @@
+# Lista blanca: solo se publica lo que aparece con "!"
+/*
+!/index.html
+!/organizador.html
+!/tienda.html
+!/*.js
+!/*.css
+!/mapa.png
+!/assets
+!/cumpleanos
+!/matrimonio
+!/stickers
+# Archivos internos dentro de las carpetas publicadas
+*.md
+*.ps1
+*.sql
+*.bat
+.gitignore
+.nojekyll
+.claude
+/matrimonio/*/data

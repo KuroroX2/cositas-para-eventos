@@ -1,0 +1,28 @@
+# Links cortos
+/fotos /matrimonio/yimmy-eve/fotos/ 302
+/fotos/* /matrimonio/yimmy-eve/fotos/:splat 302
+
+# Existen como archivo y como carpeta: siempre abrir la carpeta
+/cumpleanos/organizador.html /cumpleanos/organizador/ 308
+/cumpleanos/demo/organizador.html /cumpleanos/demo/organizador/ 308
+/cumpleanos/DominiqueHormazabal/organizador.html /cumpleanos/DominiqueHormazabal/organizador/ 308
+
+# Las invitaciones de cumpleaños comparten css, js y assets
+/cumpleanos/DominiqueHormazabal/organizador/css/* /cumpleanos/css/:splat 200
+/cumpleanos/DominiqueHormazabal/organizador/js/* /cumpleanos/js/:splat 200
+/cumpleanos/DominiqueHormazabal/organizador/assets/* /cumpleanos/assets/:splat 200
+/cumpleanos/DominiqueHormazabal/css/* /cumpleanos/css/:splat 200
+/cumpleanos/DominiqueHormazabal/js/* /cumpleanos/js/:splat 200
+/cumpleanos/DominiqueHormazabal/assets/* /cumpleanos/assets/:splat 200
+/cumpleanos/demo/organizador/css/* /cumpleanos/css/:splat 200
+/cumpleanos/demo/organizador/js/* /cumpleanos/js/:splat 200
+/cumpleanos/demo/organizador/assets/* /cumpleanos/assets/:splat 200
+/cumpleanos/demo/css/* /cumpleanos/css/:splat 200
+/cumpleanos/demo/js/* /cumpleanos/js/:splat 200
+/cumpleanos/demo/assets/* /cumpleanos/assets/:splat 200
+/cumpleanos/organizador/css/* /cumpleanos/css/:splat 200
+/cumpleanos/organizador/js/* /cumpleanos/js/:splat 200
+/cumpleanos/organizador/assets/* /cumpleanos/assets/:splat 200
+/organizador/css/* /cumpleanos/css/:splat 200
+/organizador/js/* /cumpleanos/js/:splat 200
+/organizador/assets/* /cumpleanos/assets/:splat 200
