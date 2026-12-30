@@ -61,4 +61,68 @@ La web pega el diseño de cada cliente en vivo sobre estas fotos. Por eso los ob
 - Las cuatro parecen de la misma sesión de fotos.
 - 1800 px o más de alto. Guardar en `Stikers/objetos/`. Si sale una buena variante, guardarla como `escena-cosas-2.png`.
 
+| Archivo | Escena de los productos nuevos (sección 7) |
+|---|---|
+| `escena-refrigerador.png` | the front door of a pastel mint retro refrigerator seen perfectly straight on, filling the whole frame, with one completely blank white A4 portrait sheet held by one pink and one blue round magnet, the sheet flat, not rotated and covering about 75% of the frame |
+| `escena-negocio.png` | a closed kraft cardboard shipping box with its front face flat to the camera, a small plain white paper gift bag at its left, and in front of them a closed plain white envelope lying flat and a small plain glass jar with a pink lid |
+
 **Orden sugerido:** empezar por `escena-cuadernos.png`. Con esa se prueba el montaje en la web antes de hacer las otras tres.
+
+## 7. «Ya lo hice»: hoja semanal y stickers para pegar
+Producto: una hoja A4 por semana con las tareas del niño o la niña (dientes, cama, mochila…) y los 7 días. Cada vez que cumple, pega un sticker. La web ya lo arma con dibujos provisorios; estos los reemplazan.
+
+**La web pone todo el texto** (nombre, días, tareas, "¡Lo hice!", premio), porque cambia en cada pedido. Las imágenes van **sin letras, números, tablas ni círculos**.
+
+### 7.1 Un dibujo por tarea
+Misma instrucción base de la sección 2, con el dino adjunto. Se imprimen a 1,5 cm: formas simples y pocos detalles. Guardar en `Stikers/dibujos/rutinas/`.
+
+| Archivo | [SUBJECT] |
+|---|---|
+| `diente.png` | a clean white tooth |
+| `cama.png` | a neatly made little bed seen from the front, white pillow and light blue blanket |
+| `cajon.png` | a light blue toy box with a ball and a star peeking out |
+| `polera.png` | a lilac t-shirt |
+| `jabon.png` | a pink soap bar with a few bubbles |
+| `plato.png` | a round white plate seen from the front |
+| `pata.png` | a chubby pet paw |
+| `maceta.png` | a small plant with two leaves in an orange pot |
+| `corazon.png` | a pink heart |
+| `tele.png` | a small lilac TV turned off, sleeping with closed eyes |
+| `zapatilla.png` | a light blue sneaker |
+| `basura.png` | a mint green trash can with its lid |
+| `vaso.png` | a glass of water |
+
+Las demás tareas usan dibujos del catálogo: `mochila`, `lapiz`, `libro`, `luna`, `sol`, `gota`, `frutilla`, `palta`, `futbol`, `nota`, `calculadora` y `estrella`.
+
+### 7.2 Los stickers para pegar: el personaje celebrando
+Son lo más importante: que dé gusto pegarlos. Partir **solo con el dino** en 6 poses. Aprobadas esas, repetirlas con conejo, gato, oso, panda, zorro y unicornio. Guardar en `Stikers/dibujos/logros/`.
+
+Agregar al final de la instrucción base la pose que corresponda:
+
+| Archivo | Pose |
+|---|---|
+| `dino-bravo.png` | jumping with both arms up, very happy |
+| `dino-pulgar.png` | giving a thumbs up and winking one eye |
+| `dino-aplauso.png` | clapping its hands |
+| `dino-estrella.png` | hugging a big yellow star |
+| `dino-baile.png` | dancing on one foot |
+| `dino-corona.png` | wearing a small golden crown and holding a trophy, proud |
+
+`dino-corona` es para el sticker grande de "semana completa". Los otros cinco miden 1,8 cm impresos: silueta clara y cara grande. En estos dibujos se permite cambiar los ojos o la boca solo si la pose lo pide.
+
+### 7.3 Adornos de la hoja semanal
+Decoración opcional. El centro lo ocupan las tareas, así que solo van dibujos sueltos. Guardar en `Stikers/dibujos/hoja/`.
+
+| Archivo | Qué es |
+|---|---|
+| `esquina-nubes.png` | a small corner decoration of pastel clouds and stars |
+| `esquina-flores.png` | a small corner decoration of pastel flowers and leaves |
+| `esquina-espacio.png` | a small corner decoration of a tiny planet, stars and a moon |
+| `premio.png` | a cute gift box with a big bow, with the family face |
+
+Las esquinas van sin carita, para que no compitan con el personaje. Fondo transparente o blanco parejo.
+
+### 7.4 Kit para emprendedores
+Con la instrucción base, en `Stikers/dibujos/rutinas/`: `copo.png` (a light blue snowflake) y `flechas.png` (two yellow arrows pointing up, without a face). Los demás se reutilizan: `vaso` para "frágil" y `corazon` para "gracias" y "hecho a mano".
+
+**Orden sugerido:** 1) las 6 poses del dino, 2) los 13 dibujos de tareas, 3) `escena-refrigerador.png`, 4) lo demás. Mostrar las 6 poses antes de seguir.

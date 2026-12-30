@@ -71,5 +71,24 @@ const Dibujos = (() => {
     barco: { nombre: 'Barquito', c: 'transportes', p: 'durazno', r: 1.1, svg: L('M54 6v50') + F('M59 8c18 9 30 22 34 38H59Z', '#fff') + F('M48 16C36 23 26 34 22 46h26Z', '#ffc4dc') + F('M7 54h96c3 0 4 2 3 5-5 23-16 37-31 37H35C20 96 9 82 4 59c-1-3 0-5 3-5Z', '#9fcdf7') + cara(55, 72, .86) },
     ninguno: { nombre: 'Solo nombre', p: 'dulce', r: 0, svg: '' }
   };
-  return { CATEGORIAS, LISTA };
+  // Dibujos de rutinas y avisos: se usan en «Ya lo hice» y el kit, no en la galería.
+  const RUTINAS = {
+    diente: { r: .9, svg: F('M45 15c8-8 37-9 37 20 0 18-7 24-9 40-2 12-4 20-10 20-8 0-6-27-18-27s-10 27-18 27c-6 0-8-8-10-20C15 59 8 53 8 35 8 6 37 7 45 15Z', '#fff') + cara(45, 41, .9) },
+    cama: { r: 1.2, svg: F('M14 92V26c0-9 6-14 14-14h64c8 0 14 5 14 14v66Z', '#ffcf9a') + F('M35 32h50c7 0 10 4 10 10v20H25V42c0-6 3-10 10-10Z', '#fff') + F('M11 54h98c4 0 7 3 7 7v32H4V61c0-4 3-7 7-7Z', '#bfe3ff') + cara(60, 72, .82) },
+    jabon: { r: 1.15, svg: C(28, 18, 11, '#e4f6ff') + C(56, 13, 8, '#fff') + C(86, 21, 13, '#e4f6ff') + F('M26 38h63c14 0 20 12 20 28s-6 28-20 28H26C12 94 6 82 6 66s6-28 20-28Z', '#ffc9de') + cara(57.5, 62) },
+    cajon: { r: 1.2, svg: C(36, 30, 20, '#ff9fb8') + `<g transform="translate(58 4) scale(.46)">${F(estrella, '#ffe066')}</g>` + F('M8 46h104v44c0 4-3 6-6 6H14c-3 0-6-2-6-6Z', '#8fcdf5') + cara(60, 68, .95) },
+    polera: { r: 1.15, svg: F('M41 9c6 11 27 11 33 0l33 15-10 27-14-5v48H32V46l-14 5L8 24Z', '#c9b8ff') + cara(57.5, 58, .84) },
+    plato: { r: 1, svg: C(50, 50, 45, '#fff') + '<circle cx="50" cy="50" r="33" fill="#ffe9c4"/>' + cara(50, 47, .98) },
+    pata: { r: 1.04, svg: C(15, 45, 11, '#e8b98a') + C(37, 19, 13, '#e8b98a') + C(67, 19, 13, '#e8b98a') + C(89, 45, 11, '#e8b98a') + F('M52 40c18 0 33 18 33 35 0 13-10 20-19 20-5 0-9-2-14-2s-9 2-14 2c-9 0-19-7-19-20 0-17 15-35 33-35Z', '#ffd9b0') + cara(52, 68, .82) },
+    maceta: { r: .9, svg: F('M45 52C42 30 28 20 8 22c0 20 14 32 37 30ZM45 44C46 18 60 6 82 6c1 24-14 38-37 38Z', '#8fd49a') + F('M12 50h66v14h-5l-6 27c-1 3-3 4-6 4H29c-3 0-5-1-6-4l-6-27h-5Z', '#ffae7a') + cara(45, 74, .7) },
+    corazon: { r: 1.02, svg: F('M51 93C18 71 5 55 5 35 5 18 16 8 29 8c10 0 18 5 22 14C55 13 63 8 73 8c13 0 24 10 24 27 0 20-13 36-46 58Z', '#ff9fb8') + cara(51, 43, .98) },
+    tele: { r: 1.2, svg: L('M42 6l18 17L78 6') + F('M16 23h88c6 0 10 4 10 10v46c0 6-4 10-10 10H16C10 89 6 85 6 79V33c0-6 4-10 10-10Z', '#b9a6f5') + '<rect x="17" y="34" width="86" height="44" rx="7" fill="#efeaff"/>' + L('M34 55q6 6 12 0M74 55q6 6 12 0M55 66q5 4 10 0', '#111', 4) + L('M36 90l-4 6M84 90l4 6') },
+    zapatilla: { r: 1.25, svg: F('M8 26c10 7 24 6 33-4l30 27c10 8 46 4 46 28v7H8Z', '#8fcdf5') + F('M6 80h113v8c0 4-3 6-6 6H12c-4 0-6-2-6-6Z', '#fff') + L('M50 42l8-8M60 51l8-8', '#fff', 5) + cara(40, 59, .74) },
+    basura: { r: .86, svg: F('M12 30h62l-5 59c0 4-3 6-7 6H24c-4 0-7-2-7-6Z', '#a4e8c6') + F('M6 20h74v12H6ZM32 20V9h22v11', '#6fc7a0') + cara(43, 60, .86) },
+    vaso: { r: .76, svg: F('M8 8h60l-7 80c0 4-3 7-7 7H22c-4 0-7-3-7-7Z', '#e4f6ff') + '<path d="M13 34h50l-4.500 51c0 3-2 6-6 6H23c-3 0-5-3-6-6Z" fill="#9ed8ff"/>' + cara(38, 56, .78) },
+    copo: { r: 1, svg: [0, 60, 120].map(a => `<g transform="rotate(${a} 50 50)">${L('M50 6v88M36 14l14 13 14-13M36 86l14-13 14 13', '#111', 13)}</g>`).join('') + [0, 60, 120].map(a => `<g transform="rotate(${a} 50 50)">${L('M50 6v88M36 14l14 13 14-13M36 86l14-13 14 13', '#9ed8ff', 6)}</g>`).join('') + C(50, 50, 22, '#e4f6ff') + cara(50, 48, .58) },
+    flechas: { r: 1.1, svg: F('M29 6l23 30H40v46H18V36H6ZM81 6l23 30H92v46H70V36H58Z', '#ffd447') + L('M8 94h94') }
+  };
+
+  return { CATEGORIAS, LISTA, RUTINAS };
 })();

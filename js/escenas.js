@@ -96,5 +96,22 @@ const Escenas = (() => {
       ${sombra(74, 272, 42)}<path d="M100 212c30-4 30 42 0 38" fill="none" stroke="#efe9f8" stroke-width="8"/><path d="M42 200h62v58c0 8-6 13-13 13H55c-7 0-13-5-13-13Z" fill="#fff"/><g transform="translate(50 212)">${pieza(46, 2)}</g><path d="M42 200h62v58c0 8-6 13-13 13H55c-7 0-13-5-13-13Z" fill="url(#e-cil)" opacity=".75"/><ellipse cx="73" cy="200" rx="31" ry="5" fill="#e2dbef"/>
       <g transform="translate(154 208) rotate(7)"><rect x="2" y="4" width="70" height="70" rx="6" fill="#3d2a4f" opacity=".3" filter="url(#e-difuso)"/><rect width="70" height="70" rx="6" fill="#ffc9de"/><rect width="70" height="70" rx="6" fill="url(#e-luz)"/><g transform="translate(10 10)">${pieza(50, 3)}</g></g>`, 'Tu foto en stickers puestos en un computador, un tazón y una libreta');
   }
-  return { lapices, pack, cosas, cuadernos, sellos, foto };
+  function logros(op) {
+    const pieza = (mm, i) => pega(Planes.completa(op, i, 0, 0, mm)), iman = (x, y, c) => `<ellipse cx="${x + 1}" cy="${y + 2.5}" rx="6" ry="5.500" fill="#3d2a4f" opacity=".3"/><circle cx="${x}" cy="${y}" r="5.500" fill="${c}"/><circle cx="${x - 1.6}" cy="${y - 1.8}" r="1.600" fill="#fff" opacity=".7"/>`;
+    return marco(250, 290, `<rect width="250" height="290" fill="#dff3f0"/><rect width="250" height="290" fill="url(#e-luz)"/><path d="M0 283h250" stroke="#9cc9c3" stroke-width="2"/><rect x="236" y="70" width="8" height="120" rx="4" fill="url(#e-metal)"/>
+      <g transform="translate(14 10) rotate(-1.200) scale(.87)"><rect x="3" y="5" width="210" height="297" fill="#3d2a4f" opacity=".32" filter="url(#e-difuso)"/>${Planes.semana(op, 0, Math.max(1, op.tareas.length || 6) * 3 + 2)}</g>
+      ${iman(108, 13, '#ff8fb0')}${iman(24, 262, '#7fb2f5')}
+      <g transform="translate(176 206) rotate(8)">${pieza(54, 1)}</g>`, `Hoja semanal de ${Etiquetas.escapar(op.nombre)} puesta en el refrigerador, con stickers pegados`);
+  }
+  function negocio(op) {
+    const z = Planes.piezas(op), en = (s, x, y, k, giro = 0) => `<g transform="translate(${x} ${y}) rotate(${giro}) scale(${k})">${pega(s)}</g>`;
+    return marco(250, 290, `${fondo(250, 290, 120)}${sombra(160, 184, 86, 9)}${sombra(46, 184, 40, 7)}
+      <path d="m90 60 14-22h114l16 22Z" fill="url(#e-kraft2)"/><rect x="90" y="60" width="144" height="122" rx="2" fill="url(#e-kraft)"/><path d="M151 38h22l2 22v122h-26V60Z" fill="#fff" opacity=".34"/><path d="M90 61h144" stroke="#8f6438" stroke-width="1.200" opacity=".6"/>
+      ${en(z.marca(0, 0, 0, 45), 133, 68, 1.3)}${en(z.aviso(1, 0, 0), 108, 139, 1.12)}
+      <path d="M12 72h64l3 110H9Z" fill="#fff"/><path d="M12 72h64l.6 20H11.400Z" fill="#efe9f8"/><path d="M12 72h64l3 110H9Z" fill="url(#e-luz)"/><path d="M27 72c0-28 34-28 34 0" fill="none" stroke="#b92763" stroke-width="2.600"/>
+      ${en(z.gracias(2, 0, 0, 45), 20, 106, 1.06)}
+      <g transform="translate(14 204) rotate(-4)"><rect x="2" y="4" width="134" height="72" rx="4" fill="#3d2a4f" opacity=".32" filter="url(#e-difuso)"/><rect width="134" height="72" rx="4" fill="#fdf6ff"/><rect width="134" height="72" rx="4" fill="url(#e-luz)" opacity=".5"/>${en(z.envio(0, 0, 0), 9, 12, 1.2)}</g>
+      <g transform="translate(166 200) rotate(6)"><rect x="2" y="4" width="70" height="78" rx="9" fill="#3d2a4f" opacity=".3" filter="url(#e-difuso)"/><path d="M8 18h54c6 5 8 12 8 22v30c0 6-4 9-9 9H9c-5 0-9-3-9-9V40c0-10 2-17 8-22Z" fill="#ffe9c4"/><rect x="5" width="60" height="19" rx="5" fill="#f59fbd"/>${en(z.precio(0, 0, 0), 8, 36, 1.8)}</g>`, `Stickers de ${Etiquetas.escapar(op.nombre)} puestos en una caja, una bolsa, un sobre y un frasco`);
+  }
+  return { logros, negocio, lapices, pack, cosas, cuadernos, sellos, foto };
 })();

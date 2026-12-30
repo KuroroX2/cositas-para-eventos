@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arma tus stickers | Cositas para Eventos</title>
-  <meta name="description" content="Stickers para marcar cosas, cuadernos, sellos y con tu foto. Personalízalos y mira tu plancha A4 antes de pedirla. Envíos a todo Chile.">
+  <meta name="description" content="Stickers para marcar cosas, cuadernos, rutinas, negocios y con tu foto. Personalízalos y mira tu plancha A4 antes de pedirla. Envíos a todo Chile.">
   <meta name="theme-color" content="#fff0a8">
   <meta property="og:title" content="Arma tus stickers | Cositas para Eventos">
-  <meta property="og:description" content="Stickers para marcar cosas, cuadernos, sellos y con tu foto. Personalízalos y mira tu plancha A4 antes de pedirla. Envíos a todo Chile.">
+  <meta property="og:description" content="Stickers para marcar cosas, cuadernos, rutinas, negocios y con tu foto. Personalízalos y mira tu plancha A4 antes de pedirla. Envíos a todo Chile.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.cositasparaeventos.cl/assets/compartir.png">
   <link rel="icon" href="/assets/dibujos/icono.svg" type="image/svg+xml">
@@ -35,17 +35,20 @@
         <button type="button" data-k="cuadernos"><svg data-m="cuaderno" viewBox="0 0 80 50"></svg>Cuadernos</button>
         <button type="button" data-k="sellos"><svg data-m="sello" viewBox="0 0 50 50"></svg>Sellos</button>
         <button type="button" data-k="foto"><svg data-m="foto" viewBox="0 0 80 50"></svg>Con tu foto</button>
+        <button type="button" data-k="logros"><svg data-m="logros" viewBox="0 0 80 50"></svg>Ya lo hice</button>
+        <button type="button" data-k="negocio"><svg data-m="negocio" viewBox="0 0 80 50"></svg>Emprendedores</button>
       </div>
       <button type="button" class="btn" id="verPedido" hidden></button>
     </section>
     <section class="taller">
       <form class="mandos menta" id="taller" autocomplete="off">
-        <div class="grupo" id="grupoNombre" data-para="pack cosas lapices cuadernos"><label for="nombre">¿Qué nombre ponemos?</label>
+        <div class="grupo" id="grupoNombre" data-para="pack cosas lapices cuadernos logros negocio"><label for="nombre" id="etiquetaNombre">¿Qué nombre ponemos?</label>
           <input class="campo" id="nombre" placeholder="Ej.: Martina Rojas" aria-describedby="error">
           <p class="error" id="avisoTexto" role="status" hidden></p>
           <p class="error" id="error" role="alert" hidden>Escribe un nombre para poder pedir tu plancha.</p>
           <input class="campo" id="segunda" data-para="cosas lapices" placeholder="Apellido o curso (opcional)" aria-label="Segunda línea: apellido o curso, opcional">
           <div class="dospor" data-para="pack cuadernos"><input class="campo" id="curso" placeholder="Curso (opcional)" aria-label="Curso, opcional"><input class="campo" id="colegio" placeholder="Colegio (opcional)" aria-label="Colegio, opcional"></div>
+          <input class="campo" id="red" data-para="negocio" placeholder="Instagram o web (opcional)" aria-label="Instagram o página web, opcional">
         </div>
         <div class="grupo" id="grupoFoto"><h2 id="tituloFoto">Tu foto</h2>
           <label class="subir"><input type="file" id="archivo" accept="image/*"><span id="nombreFoto">Elegir una foto</span></label>
@@ -53,11 +56,20 @@
           <p id="ayudaFoto"></p>
           <label class="ajuste" id="ajuste" hidden><b>Acercar</b><input type="range" id="zoom" min="1" max="2.5" step="0.05" value="1"></label>
         </div>
-        <div class="grupo" id="grupoFigura" data-para="sellos"><h2>¿Qué lleva el sello?</h2><div class="ops tres" id="figuras" role="radiogroup" aria-label="Qué lleva el sello"></div></div>
-        <div class="grupo" data-para="sellos foto"><h2>¿Qué dice?</h2>
+        <div class="grupo" id="grupoFigura" data-para="sellos negocio"><h2 id="tituloFigura">¿Qué lleva el sello?</h2><div class="ops tres" id="figuras" role="radiogroup" aria-label="Qué lleva el sello"></div></div>
+        <div class="grupo" data-para="sellos foto negocio"><h2 id="tituloFrase">¿Qué dice?</h2>
           <div class="dospor"><input class="campo" id="uno" placeholder="Primera línea" aria-label="Primera línea del texto"><input class="campo" id="dos" placeholder="Segunda línea" aria-label="Segunda línea del texto"></div>
           <div class="filtros chicos" id="frases" role="group" aria-label="Frases listas"></div>
         </div>
+        <div class="grupo" data-para="negocio"><h2>¿Qué aviso necesitas?</h2><div class="ops" id="avisosKit" role="radiogroup" aria-label="Aviso para tus paquetes"></div></div>
+        <div class="grupo" data-para="logros"><h2>¿Qué tiene que hacer?</h2>
+          <p>Elige la edad y te marcamos las tareas. Cambia las que quieras.</p>
+          <div class="filtros chicos" id="edades" role="group" aria-label="Edad"></div>
+          <div class="marcas" id="tareas" role="group" aria-label="Tareas"></div>
+          <p id="cuentaTareas" role="status"></p>
+          <div class="fila"><input class="campo" id="otraTarea" maxlength="28" placeholder="¿Falta una? Escríbela" aria-label="Agregar otra tarea"><button type="button" class="btn claro" id="sumarTarea">Agregar</button></div>
+        </div>
+        <div class="grupo" data-para="logros"><h2>¿Cuál es el premio?</h2><input class="campo" id="premio" placeholder="Ej.: ir a la plaza (opcional)" aria-label="Premio de la semana, opcional"><p>Si lo dejas vacío, va una línea para escribirlo cada semana.</p></div>
         <div class="grupo" data-para="pack cuadernos"><h2>¿Qué ramos tiene?</h2>
           <p>Elige el curso y te marcamos los ramos. Quita o agrega los que quieras.</p>
           <div class="filtros chicos" id="niveles" role="group" aria-label="Curso"></div>
@@ -72,7 +84,7 @@
         <div class="grupo" data-para="pack cuadernos"><h2>Elige el estilo</h2><div class="estilos" id="estilos" role="radiogroup" aria-label="Estilo"></div></div>
         <div class="grupo" id="grupoImagen" data-para="pack cuadernos"><h2>¿Qué imagen llevan los cuadernos?</h2><div class="ops tres" id="imagenes" role="radiogroup" aria-label="Imagen de las etiquetas"></div></div>
         <div class="grupo" id="grupoDisenos"><h2 id="tituloDiseno">Elige un diseño</h2><div class="filtros chicos" id="categorias" role="group" aria-label="Categorías"></div><div class="disenos" id="disenos" role="radiogroup" aria-label="Diseños"></div></div>
-        <div class="grupo" id="grupoFormas"><h2>Forma</h2><div class="disenos formas" id="formas" role="radiogroup" aria-label="Forma"></div></div>
+        <div class="grupo" id="grupoFormas"><h2 id="tituloForma">Forma</h2><div class="disenos formas" id="formas" role="radiogroup" aria-label="Forma"></div></div>
         <div class="grupo"><h2>Color de fondo: <span id="color"></span></h2><div class="fondos" id="paletas" role="radiogroup" aria-label="Color de fondo"></div></div>
         <button type="button" class="btn claro" id="sorpresa">Sorpréndeme con otra combinación</button>
         <details class="mas"><summary id="tituloMas">Letra y brillo</summary><div>
@@ -88,7 +100,7 @@
         <div class="escena" id="escena"></div>
         <div class="hoja" id="hoja" hidden></div>
         <div class="paginas" id="paginas" hidden><button type="button" id="antes" aria-label="Hoja anterior">‹</button><span id="pagina"></span><button type="button" id="despues" aria-label="Hoja siguiente">›</button></div>
-        <p><b id="resumen"></b> Llega la hoja completa, para recortar con tijeras.</p>
+        <p><b id="resumen"></b> <span id="llega"></span></p>
         <button class="btn" type="submit" form="taller" id="pedir">Pedir por WhatsApp</button>
         <button class="btn claro" type="button" id="sumar">Agregar y armar otra plancha</button>
         <p>Te confirmamos el valor y el envío por WhatsApp. Las imágenes son de referencia.</p>
@@ -104,6 +116,19 @@
       <li><strong>74</strong><span><b>para útiles</b>, en 4 tamaños: mochila, lonchera, botella, reglas</span></li>
       <li><strong>100</strong><span><b>para lápices</b>, de 4,5 × 0,9 cm</span></li>
       <li><strong>12</strong><span><b>para cuadernos</b>, de 9 × 4,2 cm, con sus ramos. Si tiene más de 12 ramos, se suma otra hoja</span></li>
+    </ul></div></section>
+    <section class="banda otros" data-para="logros"><div class="dentro"><h2>Qué trae el pack de un mes</h2><ul class="trae">
+      <li><strong>4</strong><span><b>hojas semanales</b> con sus tareas, los 7 días y un espacio para el premio</span></li>
+      <li><strong>99</strong><span><b>stickers de logro</b> en cada plancha, de 1,8 cm, para pegar uno por tarea</span></li>
+      <li><strong>4</strong><span><b>stickers grandes</b> en cada plancha, para celebrar la semana completa</span></li>
+    </ul><p>Mandamos las planchas que hagan falta para completar todas las tareas del mes.</p></div></section>
+    <section class="banda otros" data-para="negocio"><div class="dentro"><h2>Qué trae el kit</h2><ul class="trae">
+      <li><strong>4</strong><span><b>sellos con tu marca</b>, de 4,5 cm</span></li>
+      <li><strong>4</strong><span><b>sellos para agradecer</b>, de 4,5 cm</span></li>
+      <li><strong>2</strong><span><b>avisos</b>: frágil, mantener en frío o el que elijas</span></li>
+      <li><strong>2</strong><span><b>para tus redes</b>, con tu Instagram o web</span></li>
+      <li><strong>2</strong><span><b>de envío</b>, para escribir el nombre y la dirección</span></li>
+      <li><strong>18</strong><span><b>de precio</b>, de 3 × 1,8 cm</span></li>
     </ul></div></section>
     <div class="barraprev" id="barra"><div id="mini"></div><button type="button" class="btn" id="verHoja">Ver cómo queda</button></div>
   </main>
@@ -127,6 +152,7 @@
   <script src="/js/dibujos.js"></script>
   <script src="/js/ramos.js"></script>
   <script src="/js/etiquetas.js"></script>
+  <script src="/js/planes.js"></script>
   <script src="/js/muestras.js"></script>
   <script src="/js/escenas.js"></script>
   <script src="/js/taller.js"></script>
