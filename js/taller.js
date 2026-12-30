@@ -4,13 +4,10 @@
   const PRODUCTOS = { pack: 'Pack escolar', cosas: 'Marcar cosas', lapices: 'Lápices', cuadernos: 'Cuadernos', sellos: 'Sellos', foto: 'Con tu foto' };
   const TEXTOS = { segunda: 26, curso: 16, colegio: 40, uno: 26, dos: 26 }, maximo = id => TEXTOS[id] || 30;
   const conRamos = () => e.k === 'cuadernos' || e.k === 'pack', conNombre = () => e.k !== 'sellos' && e.k !== 'foto';
-  const LISTAS = {
-    Jardín: ['Comunicaciones'],
-    Básica: ['Lenguaje', 'Matemática', 'Ciencias', 'Historia', 'Inglés', 'Artes', 'Música', 'Ed. Física'],
-    Media: ['Lenguaje', 'Matemática', 'Biología', 'Física', 'Química', 'Historia', 'Inglés', 'Filosofía', 'Artes', 'Ed. Física']
-  };
+  const N = Ramos.NIVELES, plantilla = () => N[nivel][idioma] || N[nivel].bi;
+  let nivel = 'basica', idioma = 'es', tocados = false;
   const FRASES = [['Hecho con', 'cariño'], ['Gracias por', 'tu compra'], ['Un regalo', 'para ti'], ['Gracias', 'por venir'], ['Ábreme', 'con cuidado'], ['Feliz', 'cumpleaños']];
-  const inicial = { k: 'cosas', nombre: '', segunda: '', curso: '', colegio: '', ramos: [...LISTAS.Básica], veces: null, imagen: 'ramo', figura: 'dibujo', formato: 'mediano', estilo: 'nombre', uno: 'Hecho con', dos: 'cariño', forma: 'circulo', medida: 'mediano', d: 'dino', p: 'dulce', t: 'pop', l: 'estrellitas', h: '', c: 1 };
+  const inicial = { k: 'cosas', nombre: '', segunda: '', curso: '', colegio: '', ramos: [...N.basica.es.base], veces: null, imagen: 'ramo', figura: 'dibujo', formato: 'mediano', estilo: 'nombre', uno: 'Hecho con', dos: 'cariño', forma: 'circulo', medida: 'mediano', d: 'dino', p: 'dulce', t: 'pop', l: 'estrellitas', h: '', c: 1 };
   const e = { ...inicial };
   let categoria = 'animales', colorElegido = false, pagina = 0, foto = '', zoom = 1, propios = [], vista = 'puesto', hojas = 1;
 
@@ -57,14 +54,20 @@
       else if (larga === 'h') { if (/^[0-9a-f]{6}$/i.test(v)) { e.h = `#${v}`; E.colorPropio(e.h); } }
       else if (larga === 'veces') e.veces = v.split('.').map(x => Math.min(99, Math.max(0, parseInt(x, 10) || 0)));
       else if (tiene(TEXTOS, larga)) e[larga] = E.limpiar(v, TEXTOS[larga]);
-      else if (larga === 'ramos') e.ramos = [...new Set(v.split('|').map(r => E.limpiar(r, 24)).filter(Boolean))].slice(0, 24);
+      else if (larga === 'ramos') e.ramos = [...new Set(v.split('|').map(r => E.limpiar(r, 40)).filter(Boolean))].slice(0, 24);
       else if (larga === 'imagen') e.imagen = Object.keys(CORTAS).find(k => CORTAS[k] === v) || 'ramo';
       else if (larga === 'c') { const c = parseInt(v, 10); if (c >= 1 && c <= 50) e.c = c; }
       else if (tiene(OPCIONES[larga], v)) e[larga] = v;
     }
     if (e.veces && e.veces.length !== e.ramos.length) e.veces = null;
     if (q.has('p')) colorElegido = true;
+    if (q.has('r')) { tocados = true; ubicar(); }
     propios = e.ramos.filter(r => !tiene(E.RAMOS, r));
+  }
+  // Un link guardado abre en el nivel e idioma que más se le parecen.
+  function ubicar() {
+    let mejor = 0;
+    for (const n in N) for (const i in Ramos.IDIOMAS) if (N[n][i]) { const b = N[n][i].base, x = b.filter(y => e.ramos.includes(y)).length, c = x / (b.length + e.ramos.length - x); if (c > mejor) { mejor = c; nivel = n; idioma = i; } }
   }
   function enlace() {
     const q = new URLSearchParams({ k: e.k });
@@ -155,8 +158,26 @@
     $('categorias').innerHTML = Object.entries(Dibujos.CATEGORIAS).map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${k === categoria}">${t}</button>`).join('');
     $('disenos').innerHTML = Object.entries(E.DIBUJOS).filter(([, d]) => d.c === categoria || (!d.c && e.k !== 'sellos')).map(([k, d]) => radio('d', k, e.d, `${d.r ? Muestras.dibujo(k) : '<b class="sin">Abc</b>'}<span>${d.r ? d.nombre : 'Sin dibujo'}</span>`, d.r ? d.nombre : 'Sin dibujo', `style="--f:${E.PALETAS[d.p].colores[0]}"`)).join('');
   }
+  const casilla = r => `<label><input type="checkbox" name="ramo" value="${E.escapar(r)}"${e.ramos.includes(r) ? ' checked' : ''}><span>${E.escapar(r)}</span></label>`;
   function ramos() {
-    $('ramos').innerHTML = [...Object.keys(E.RAMOS), ...propios].map(r => `<label><input type="checkbox" name="ramo" value="${E.escapar(r)}"${e.ramos.includes(r) ? ' checked' : ''}><span>${E.escapar(r)}</span></label>`).join('');
+    const p = plantilla(), aparte = [...new Set([...propios, ...e.ramos])].filter(r => !p.base.includes(r) && !p.mas.includes(r));
+    $('niveles').innerHTML = Object.entries(N).map(([k, n]) => `<button type="button" data-nivel="${k}" aria-pressed="${k === nivel}">${n.nombre}</button>`).join('');
+    $('idiomas').innerHTML = Object.entries(Ramos.IDIOMAS).filter(([k]) => N[nivel][k]).map(([k, t]) => `<button type="button" data-idioma="${k}" aria-pressed="${k === idioma}">${t}</button>`).join('');
+    $('ramos').innerHTML = [...p.base, ...p.mas.filter(r => e.ramos.includes(r)), ...aparte].map(casilla).join('');
+    const resto = p.mas.filter(r => !e.ramos.includes(r));
+    $('masRamos').innerHTML = resto.map(casilla).join(''); $('grupoMas').hidden = !resto.length;
+  }
+  // Cambiar de plantilla conserva los ramos que la persona escribió a mano.
+  function usar(n, i) {
+    nivel = n; idioma = N[n][i] ? i : i === 'pyp' ? 'bi' : 'es';
+    e.ramos = [...plantilla().base, ...propios.filter(r => e.ramos.includes(r))].slice(0, 24); e.veces = null; e.c = minimo(); pagina = 0;
+  }
+  // «7° A», «2° medio» o «Kínder» bastan para adivinar la plantilla.
+  function adivinar() {
+    if (tocados) return;
+    const t = e.curso.toLowerCase(), d = parseInt((t.match(/\d/) || [])[0], 10), medio = /medio|media/.test(t);
+    const n = /k[ií]nder|^pk|^k\b/.test(t) ? 'kinder' : medio && d >= 3 && d <= 4 ? 'superior' : medio && d ? 'media' : d === 7 || d === 8 ? 'septimo' : d >= 1 && d <= 6 ? 'basica' : '';
+    if (n && n !== nivel) { usar(n, idioma); ramos(); }
   }
   function estilos() {
     const p = E.PALETAS[e.p];
@@ -191,7 +212,6 @@
   function todo() { controles(); pintar(); }
   const enfocar = sel => { const x = document.querySelector(sel); if (x) x.focus({ preventScroll: true }); };
 
-  $('listas').innerHTML = Object.keys(LISTAS).map(k => `<button type="button" data-lista="${k}">${k}</button>`).join('') + '<button type="button" data-lista="">Quitar todos</button>';
   $('frases').innerHTML = FRASES.map((f, i) => `<button type="button" data-frase="${i}">${f.join(' ')}</button>`).join('');
 
   $('secciones').addEventListener('click', ev => {
@@ -204,6 +224,7 @@
     if (id === 'nombre' || tiene(TEXTOS, id)) {
       e[id] = E.limpiar(value, maximo(id));
       if (e.nombre) $('error').hidden = true;
+      if (id === 'curso') adivinar();
       if (conRamos()) estilos();
       pintar(); guardar();
     }
@@ -213,7 +234,11 @@
   $('taller').addEventListener('change', ev => {
     const { name, value, id } = ev.target;
     if (name === 'ramo') {
-      e.ramos = [...$('ramos').querySelectorAll(':checked')].map(x => x.value); e.veces = null; e.c = minimo(); pagina = 0; pintar(); guardar(); return;
+      if (ev.target.checked && e.ramos.length >= 24) { ev.target.checked = false; return; }
+      e.ramos = ev.target.checked ? [...e.ramos, value] : e.ramos.filter(x => x !== value);
+      tocados = true; e.veces = null; e.c = minimo(); pagina = 0; ramos(); pintar(); guardar();
+      const x = [...document.querySelectorAll('input[name=ramo]')].find(y => y.value === value); if (x && visible(x)) x.focus({ preventScroll: true });
+      return;
     }
     if (id === 'colorPropio') { controles(); return; }
     if (id === 'archivo') { cargar(ev.target.files[0]); return; }
@@ -227,22 +252,23 @@
   });
   $('taller').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
-    const { c, lista, frase, ramo, suma: mas } = b.dataset;
+    const { c, lista, nivel: n, idioma: i, frase, ramo, suma: mas } = b.dataset;
     if (ramo) {
       const antes = e.veces || reparto(), nuevo = antes.map((x, i) => i === +ramo ? Math.max(0, Math.min(99, x + +mas)) : x);
       if (Math.ceil(nuevo.reduce((a, b) => a + b, 0) / porCuad()) > 50) return;
       e.veces = nuevo; pintar(); guardar(); enfocar(`[data-ramo="${ramo}"][data-suma="${mas}"]`);
     }
     if (c) { categoria = c; disenos(); enfocar(`[data-c="${c}"]`); }
-    if (lista !== undefined) { e.ramos = lista ? [...LISTAS[lista]] : []; e.veces = null; e.c = minimo(); pagina = 0; ramos(); pintar(); guardar(); }
+    if (n || i) { tocados = true; usar(n || nivel, i || idioma); ramos(); pintar(); guardar(); enfocar(n ? `[data-nivel="${n}"]` : `[data-idioma="${i}"]`); }
+    if (lista !== undefined) { tocados = true; e.ramos = []; e.veces = null; e.c = minimo(); pagina = 0; ramos(); pintar(); guardar(); }
     if (frase) { [e.uno, e.dos] = FRASES[frase]; $('uno').value = e.uno; $('dos').value = e.dos; pintar(); guardar(); }
   });
   function agregarRamo() {
-    const r = E.limpiar($('otroRamo').value, 24); if (!r) return;
+    const r = E.limpiar($('otroRamo').value, 40); if (!r) return;
     const igual = [...Object.keys(E.RAMOS), ...propios].find(x => x.toLowerCase() === r.toLowerCase()) || r;
     if (!tiene(E.RAMOS, igual) && !propios.includes(igual)) propios.push(igual);
     if (!e.ramos.includes(igual) && e.ramos.length < 24) { e.ramos.push(igual); if (e.veces) e.veces.push(1); }
-    $('otroRamo').value = ''; ramos(); pintar(); guardar();
+    tocados = true; $('otroRamo').value = ''; ramos(); pintar(); guardar();
   }
   $('automatico').addEventListener('click', () => { e.veces = null; pintar(); guardar(); });
   $('sumarRamo').addEventListener('click', agregarRamo);

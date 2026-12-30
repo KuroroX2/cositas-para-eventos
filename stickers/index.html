@@ -59,9 +59,14 @@
           <div class="filtros chicos" id="frases" role="group" aria-label="Frases listas"></div>
         </div>
         <div class="grupo" data-para="pack cuadernos"><h2>¿Qué ramos tiene?</h2>
-          <div class="filtros chicos" id="listas" role="group" aria-label="Listas de ramos"></div>
-          <div class="marcas" id="ramos" role="group" aria-label="Ramos"></div>
-          <div class="fila"><input class="campo" id="otroRamo" maxlength="24" placeholder="Otro ramo o taller" aria-label="Agregar otro ramo"><button type="button" class="btn claro" id="sumarRamo">Agregar</button></div>
+          <p>Elige el curso y te marcamos los ramos. Quita o agrega los que quieras.</p>
+          <div class="filtros chicos" id="niveles" role="group" aria-label="Curso"></div>
+          <h3 class="sub">¿Cómo los escribe su colegio?</h3>
+          <div class="filtros chicos" id="idiomas" role="group" aria-label="Idioma de los ramos"></div>
+          <div class="marcas" id="ramos" role="group" aria-label="Ramos marcados"></div>
+          <details class="mas" id="grupoMas"><summary>Más ramos para elegir</summary><div><div class="marcas" id="masRamos" role="group" aria-label="Más ramos"></div></div></details>
+          <button type="button" class="enlace" data-lista="">Quitar todos</button>
+          <div class="fila"><input class="campo" id="otroRamo" maxlength="40" placeholder="¿Falta uno? Escríbelo" aria-label="Agregar otro ramo"><button type="button" class="btn claro" id="sumarRamo">Agregar</button></div>
           <details class="mas" id="grupoVeces"><summary>Elegir cuántas de cada ramo</summary><div><p id="cuentaVeces" role="status"></p><ul class="veces" id="veces"></ul><button type="button" class="btn claro" id="automatico">Repartir parejo</button></div></details>
         </div>
         <div class="grupo" data-para="pack cuadernos"><h2>Elige el estilo</h2><div class="estilos" id="estilos" role="radiogroup" aria-label="Estilo"></div></div>
@@ -120,6 +125,7 @@
     <nav aria-label="Contacto"><a href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Tengo%20una%20consulta." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></nav>
   </footer>
   <script src="/js/dibujos.js"></script>
+  <script src="/js/ramos.js"></script>
   <script src="/js/etiquetas.js"></script>
   <script src="/js/muestras.js"></script>
   <script src="/js/escenas.js"></script>

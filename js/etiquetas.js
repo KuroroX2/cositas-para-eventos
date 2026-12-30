@@ -129,7 +129,7 @@ const Etiquetas = (() => {
   }
 
   /* ---------- Cuadernos ---------- */
-  const RAMOS = { Lenguaje: 'libro', Matemática: 'calculadora', Ciencias: 'matraz', Historia: 'mundo', Inglés: 'estrella', Artes: 'paleta', Música: 'nota', 'Ed. Física': 'futbol', Tecnología: 'robot', Religión: 'nube', Orientación: 'sol', Comunicaciones: 'mochila', Biología: 'cactus', Física: 'cohete', Química: 'gota', Filosofía: 'luna' };
+  const RAMOS = Ramos.DIBUJO;
   const FORMATOS = {
     grande:  { nombre: 'Grande',  cm: '9 × 6 cm',   w: 90, h: 60, col: 2, fil: 4 },
     mediano: { nombre: 'Mediano', cm: '9 × 4,2 cm', w: 90, h: 42, col: 2, fil: 6 },
@@ -141,6 +141,14 @@ const Etiquetas = (() => {
     if (!t) return '';
     const L = LETRAS[letra] || LETRAS.pop, s = Math.min(max, w / Math.max(ancho(t, L), 0.01));
     return `<text x="${x.toFixed(2)}" y="${(y + s * 0.35).toFixed(2)}" font-size="${s.toFixed(2)}" text-anchor="${ancla}" fill="${color}" font-family="'${L.familia}', sans-serif" font-weight="${L.peso}">${escapar(t)}</text>`;
+  }
+  // Un ramo largo se lee mejor en dos renglones que en uno diminuto.
+  function enDos(t, letra, x, y, w, max, color) {
+    const L = LETRAS[letra] || LETRAS.pop, p = t.split(' '), uno = Math.min(max, w / Math.max(ancho(t, L), 0.01));
+    const mejor = p.slice(1).map((_, i) => [p.slice(0, i + 1).join(' '), p.slice(i + 1).join(' ')]).map(l => [l, Math.min(max * 0.68, w / Math.max(...l.map(q => ancho(q, L))))]).sort((a, b) => b[1] - a[1])[0];
+    if (!mejor || mejor[1] <= uno) return linea(t, letra, x, y, w, max, color);
+    const [l, s] = mejor;
+    return l.map((q, i) => linea(q, letra, x, y + (i - 0.5) * s * 1.08, w, s, color)).join('');
   }
   function figuraDibujo(k, x, y, w, h) {
     const d = DIBUJOS[k]; if (!d || !d.r) return '';
@@ -179,7 +187,7 @@ const Etiquetas = (() => {
     } else {
       const x0 = con ? w * 0.36 : w * 0.06, an = w * 0.94 - x0, cx = x0 + an / 2, hay = [ramo, pie].filter(Boolean).length;
       s += (con ? figura(dibujo, w * 0.045, h * 0.13, w * 0.29, h * 0.74) : '') + linea(nombre, letra, cx, h * [0.5, 0.36, 0.27][hay], an, h * [0.36, 0.3, 0.27][hay], tinta);
-      if (ramo) s += `<rect x="${x0}" y="${h * (pie ? 0.45 : 0.57)}" width="${an}" height="${h * 0.25}" rx="${h * 0.125}" fill="#fff"/>` + linea(ramo, letra, cx, h * (pie ? 0.575 : 0.695), an * 0.88, h * 0.15, osc);
+      if (ramo) s += `<rect x="${x0}" y="${h * (pie ? 0.45 : 0.57)}" width="${an}" height="${h * 0.25}" rx="${h * 0.125}" fill="#fff"/>` + enDos(ramo, letra, cx, h * (pie ? 0.575 : 0.695), an * 0.88, h * 0.15, osc);
       s += linea(pie, 'clara', cx, h * (ramo ? 0.835 : 0.7), an, h * 0.12, tinta);
     }
     return `<g transform="translate(${x} ${y})" data-pieza>${s}</g>`;
