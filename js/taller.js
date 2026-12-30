@@ -1,65 +1,108 @@
 // Personalizador de stickers: marcar cosas, cuadernos, sellos y fotos.
 {
   const E = Etiquetas, $ = id => document.getElementById(id), tiene = (o, k) => Object.hasOwn(o, k);
-  const PRODUCTOS = { cosas: 'Marcar cosas', cuadernos: 'Cuadernos', sellos: 'Sellos', foto: 'Con tu foto' };
-  const TEXTOS = { segunda: 18, curso: 14, colegio: 26, uno: 18, dos: 18 };
+  const PRODUCTOS = { pack: 'Pack escolar', cosas: 'Marcar cosas', lapices: 'Lápices', cuadernos: 'Cuadernos', sellos: 'Sellos', foto: 'Con tu foto' };
+  const TEXTOS = { segunda: 26, curso: 16, colegio: 40, uno: 26, dos: 26 }, maximo = id => TEXTOS[id] || 30;
+  const conRamos = () => e.k === 'cuadernos' || e.k === 'pack', conNombre = () => e.k !== 'sellos' && e.k !== 'foto';
   const LISTAS = {
     Jardín: ['Comunicaciones'],
     Básica: ['Lenguaje', 'Matemática', 'Ciencias', 'Historia', 'Inglés', 'Artes', 'Música', 'Ed. Física'],
     Media: ['Lenguaje', 'Matemática', 'Biología', 'Física', 'Química', 'Historia', 'Inglés', 'Filosofía', 'Artes', 'Ed. Física']
   };
   const FRASES = [['Hecho con', 'cariño'], ['Gracias por', 'tu compra'], ['Un regalo', 'para ti'], ['Gracias', 'por venir'], ['Ábreme', 'con cuidado'], ['Feliz', 'cumpleaños']];
-  const inicial = { k: 'cosas', nombre: '', segunda: '', curso: '', colegio: '', ramos: [...LISTAS.Básica], imagen: 'ramo', formato: 'mediano', estilo: 'nombre', uno: 'Hecho con', dos: 'cariño', forma: 'circulo', medida: 'mediano', d: 'dino', p: 'dulce', t: 'pop', l: 'estrellitas', c: 1 };
+  const inicial = { k: 'cosas', nombre: '', segunda: '', curso: '', colegio: '', ramos: [...LISTAS.Básica], veces: null, imagen: 'ramo', figura: 'dibujo', formato: 'mediano', estilo: 'nombre', uno: 'Hecho con', dos: 'cariño', forma: 'circulo', medida: 'mediano', d: 'dino', p: 'dulce', t: 'pop', l: 'estrellitas', h: '', c: 1 };
   const e = { ...inicial };
   let categoria = 'animales', colorElegido = false, pagina = 0, foto = '', zoom = 1, propios = [], vista = 'puesto', hojas = 1;
 
+  /* Lo escolar comparte diseño; los sellos y las fotos guardan cada uno el suyo,
+     así la marca de un negocio no aparece con el dibujo de los cuadernos. */
+  const grupo = k => k === 'sellos' || k === 'foto' ? k : 'escolar', DISENO = ['d', 'p', 't', 'l', 'h', 'forma', 'medida', 'uno', 'dos'];
+  const guardados = { sellos: { d: 'flor' }, foto: { uno: '', dos: '' } }, cantidades = {};
+  function cambiar(k) {
+    const antes = e.k, a = grupo(antes), b = grupo(k);
+    cantidades[antes] = e.c;
+    if (a !== b) {
+      guardados[a] = { colorElegido, ...Object.fromEntries(DISENO.map(x => [x, e[x]])) };
+      for (const x of DISENO) e[x] = guardados[b] && x in guardados[b] ? guardados[b][x] : inicial[x];
+      colorElegido = !!(guardados[b] && guardados[b].colorElegido);
+      E.colorPropio(e.h); categoria = E.DIBUJOS[e.d].c || categoria;
+    }
+    // El curso escrito en una sección se aprovecha en la otra.
+    e.k = k; e.c = cantidades[k] || 1; pagina = 0;
+    if (conRamos() && !e.curso && /\d|k[ií]nder|medio|básico/i.test(e.segunda)) e.curso = E.limpiar(e.segunda, 16);
+    if (!conRamos() && conNombre() && !e.segunda && e.curso) e.segunda = e.curso;
+  }
+
   /* El diseño viaja después del #, que no se envía al servidor: el link de
      WhatsApp abre la misma plancha, lista para imprimir. */
-  const CLAVES = { cosas: 'n:nombre a:segunda', cuadernos: 'n:nombre cu:curso co:colegio r:ramos pr:imagen fo:forma f:formato e:estilo', sellos: 'x:uno y:dos fo:forma m:medida', foto: 'x:uno y:dos fo:forma m:medida' };
-  const pares = k => `${CLAVES[k]} d:d p:p t:t l:l c:c`.split(' ').map(x => x.split(':'));
+  const CLAVES = { pack: 'n:nombre cu:curso co:colegio r:ramos v:veces pr:imagen e:estilo', lapices: 'n:nombre a:segunda', cosas: 'n:nombre a:segunda', cuadernos: 'n:nombre cu:curso co:colegio r:ramos v:veces pr:imagen fo:forma f:formato e:estilo', sellos: 'i:figura x:uno y:dos fo:forma m:medida', foto: 'x:uno y:dos fo:forma m:medida' };
+  const pares = k => `${CLAVES[k]} d:d p:p h:h t:t l:l c:c`.split(' ').map(x => x.split(':'));
   const IMAGENES = { ramo: 'Un dibujo por ramo', dibujo: 'El mismo dibujo', foto: 'Tu foto en todos' }, CORTAS = { ramo: '1', dibujo: '0', foto: 'f' };
-  const usaFoto = () => e.k === 'foto' || (e.k === 'cuadernos' && e.imagen === 'foto');
-  const OPCIONES = { imagen: IMAGENES, d: E.DIBUJOS, p: E.PALETAS, t: E.LETRAS, l: E.LAMINADOS, formato: E.FORMATOS, estilo: E.ESTILOS, forma: E.FORMAS, medida: E.MEDIDAS };
+  const FIGURAS = { dibujo: 'Un dibujo', logo: 'Tu logo', texto: 'Solo texto' };
+  const usaLogo = () => e.k === 'sellos' && e.figura === 'logo', usaFoto = () => e.k === 'foto' || usaLogo() || (conRamos() && e.imagen === 'foto');
+  const OPCIONES = { imagen: IMAGENES, figura: FIGURAS, d: E.DIBUJOS, p: E.PALETAS, t: E.LETRAS, l: E.LAMINADOS, formato: E.FORMATOS, estilo: E.ESTILOS, forma: E.FORMAS, medida: E.MEDIDAS };
   function leer() {
-    const h = location.hash.slice(1), atajos = { cuadernos: 'cuadernos', sellos: 'sellos', 'a-tu-gusto': 'foto' };
-    if (tiene(atajos, h)) { e.k = atajos[h]; if (e.k === 'foto') e.uno = e.dos = ''; return; }
+    const h = location.hash.slice(1), atajos = { 'pack-escolar': 'pack', 'marcar-cosas': 'cosas', lapices: 'lapices', cuadernos: 'cuadernos', sellos: 'sellos', 'a-tu-gusto': 'foto' };
+    if (tiene(atajos, h)) { if (atajos[h] !== e.k) cambiar(atajos[h]); return; }
     const q = new URLSearchParams(h);
-    if (tiene(PRODUCTOS, q.get('k'))) e.k = q.get('k');
+    if (tiene(PRODUCTOS, q.get('k'))) {
+      if (q.get('k') !== e.k) cambiar(q.get('k'));
+      // Lo que el link no trae estaba vacío o en su valor inicial.
+      for (const [, larga] of pares(e.k)) e[larga] = larga === 'nombre' || tiene(TEXTOS, larga) ? '' : larga === 'ramos' ? [] : inicial[larga];
+    }
     for (const [corta, larga] of pares(e.k)) {
       if (!q.has(corta)) continue;
       const v = q.get(corta);
       if (larga === 'nombre') e.nombre = E.limpiar(v);
+      else if (larga === 'h') { if (/^[0-9a-f]{6}$/i.test(v)) { e.h = `#${v}`; E.colorPropio(e.h); } }
+      else if (larga === 'veces') e.veces = v.split('.').map(x => Math.min(99, Math.max(0, parseInt(x, 10) || 0)));
       else if (tiene(TEXTOS, larga)) e[larga] = E.limpiar(v, TEXTOS[larga]);
-      else if (larga === 'ramos') e.ramos = [...new Set(v.split('|').map(r => E.limpiar(r, 18)).filter(Boolean))].slice(0, 24);
+      else if (larga === 'ramos') e.ramos = [...new Set(v.split('|').map(r => E.limpiar(r, 24)).filter(Boolean))].slice(0, 24);
       else if (larga === 'imagen') e.imagen = Object.keys(CORTAS).find(k => CORTAS[k] === v) || 'ramo';
       else if (larga === 'c') { const c = parseInt(v, 10); if (c >= 1 && c <= 50) e.c = c; }
       else if (tiene(OPCIONES[larga], v)) e[larga] = v;
     }
+    if (e.veces && e.veces.length !== e.ramos.length) e.veces = null;
     if (q.has('p')) colorElegido = true;
     propios = e.ramos.filter(r => !tiene(E.RAMOS, r));
   }
   function enlace() {
     const q = new URLSearchParams({ k: e.k });
-    for (const [corta, larga] of pares(e.k)) { const v = larga === 'ramos' ? e.ramos.join('|') : larga === 'imagen' ? CORTAS[e.imagen] : e[larga]; if (v !== '') q.set(corta, v); }
+    for (const [corta, larga] of pares(e.k)) { const v = larga === 'ramos' ? e.ramos.join('|') : larga === 'imagen' ? CORTAS[e.imagen] : larga === 'veces' ? (e.veces || []).join('.') : larga === 'h' ? (e.p === 'propio' ? e.h.slice(1) : '') : e[larga]; if (v !== '') q.set(corta, v); }
     return `${location.origin}/stickers/#${q}`;
   }
   let espera;
   const guardar = () => { clearTimeout(espera); espera = setTimeout(() => history.replaceState(null, '', enlace()), 300); };
 
   /* ---------- Plancha ---------- */
-  const porHoja = () => e.k === 'cosas' ? E.TOTAL : e.k === 'cuadernos' ? E.FORMATOS[e.formato].col * E.FORMATOS[e.formato].fil : E.MEDIDAS[e.medida].col * E.MEDIDAS[e.medida].fil;
-  const minimo = () => e.k === 'cuadernos' ? Math.max(1, Math.ceil(e.ramos.length / porHoja())) : 1;
-  const base = () => ({ paleta: e.p, letra: e.t, dibujo: e.d, nombre: e.nombre || (e.k === 'cuadernos' ? 'Tu nombre' : 'Su nombre'), segunda: e.segunda, curso: e.curso, colegio: e.colegio, ramos: e.ramos, porRamo: e.imagen === 'ramo', formato: e.formato, estilo: e.estilo, uno: e.uno, dos: e.dos, forma: e.forma, medida: e.medida, ...(e.k === 'foto' ? { dibujo: 'ninguno', foto } : e.k === 'cuadernos' && usaFoto() ? { conFoto: true, foto } : {}) });
-  const hojaSVG = i => e.k === 'cosas' ? E.plancha(base()) : e.k === 'cuadernos' ? E.planchaCuadernos(base(), i) : E.planchaSellos(base());
+  const LAPICES = E.LAPICES.col * E.LAPICES.fil;
+  const porCuad = () => { const f = E.FORMATOS[e.k === 'pack' ? 'mediano' : e.formato]; return f.col * f.fil; };
+  const suma = () => e.veces.reduce((a, b) => a + b, 0);
+  const hojasRamos = () => Math.max(1, Math.ceil((e.veces ? suma() : e.ramos.length) / porCuad()));
+  // Cuántas etiquetas trae cada unidad pedida: una hoja, o un pack completo.
+  const porHoja = () => e.k === 'pack' ? E.TOTAL + LAPICES + porCuad() * hojasRamos() : e.k === 'cosas' ? E.TOTAL : e.k === 'lapices' ? LAPICES : e.k === 'cuadernos' ? porCuad() : E.MEDIDAS[e.medida].col * E.MEDIDAS[e.medida].fil;
+  const minimo = () => e.k === 'cuadernos' ? hojasRamos() : 1;
+  // Reparto automático: los ramos se turnan hasta llenar las hojas.
+  const reparto = () => { const n = porCuad() * (e.k === 'pack' ? hojasRamos() : Math.max(e.c, hojasRamos())), r = e.ramos.length; return e.ramos.map((_, i) => Math.floor(n / r) + (i < n % r ? 1 : 0)); };
+  function base() {
+    const op = { paleta: e.p, letra: e.t, dibujo: e.d, nombre: e.nombre || (conRamos() ? 'Tu nombre' : 'Su nombre'), segunda: e.k === 'pack' ? e.curso : e.segunda, curso: e.curso, colegio: e.colegio, ramos: e.ramos, porRamo: e.imagen === 'ramo', formato: e.k === 'pack' ? 'mediano' : e.formato, estilo: e.estilo, uno: e.uno, dos: e.dos, forma: e.forma, medida: e.medida };
+    if (conRamos() && e.veces) op.orden = e.ramos.flatMap((r, i) => Array(e.veces[i]).fill(r));
+    if (e.k === 'foto') Object.assign(op, { dibujo: 'ninguno', foto });
+    else if (e.k === 'sellos' && e.figura !== 'dibujo') Object.assign(op, { dibujo: 'ninguno', logo: e.figura === 'logo' && (foto || 'falta') });
+    else if (conRamos() && usaFoto()) Object.assign(op, { conFoto: true, foto });
+    return op;
+  }
+  const hojaSVG = i => e.k === 'cosas' || (e.k === 'pack' && i === 0) ? E.plancha(base()) : e.k === 'lapices' || (e.k === 'pack' && i === 1) ? E.planchaLapices(base()) : conRamos() ? E.planchaCuadernos(base(), e.k === 'pack' ? i - 2 : i) : E.planchaSellos(base());
   function muestra() {
     const op = base(), p = E.PALETAS[e.p], color = p.colores[0], tinta = p.tinta;
-    if (e.k === 'cosas') return E.suelta({ ...op, w: 45, h: 17 });
+    if (e.k === 'cosas' || e.k === 'pack') return E.suelta({ ...op, w: 45, h: 17 });
+    if (e.k === 'lapices') return E.suelta({ ...op, w: 45, h: 9 });
     if (e.k === 'cuadernos') { const ramo = e.ramos[0] || ''; return `<svg viewBox="0 0 90 42" aria-hidden="true">${E.cuaderno({ ...op, w: 90, h: 42, color, tinta, ramo, dibujo: e.imagen === 'ramo' && ramo ? E.RAMOS[ramo] || 'lapiz' : e.d })}</svg>`; }
     return `<svg viewBox="0 0 100 100" aria-hidden="true" class="cuadrada">${E.sello({ ...op, mm: 100, color, tinta })}</svg>`;
   }
   function pintar() {
     e.c = Math.max(e.c, minimo());
-    const paginas = e.k === 'cuadernos' && e.ramos.length && (porHoja() % e.ramos.length || e.ramos.length > porHoja()) ? e.c : 1;
+    const paginas = e.k === 'pack' ? 2 + hojasRamos() : e.k === 'cuadernos' && e.veces ? e.c : e.k === 'cuadernos' && e.ramos.length && (porHoja() % e.ramos.length || e.ramos.length > porHoja()) ? e.c : 1;
     pagina = Math.min(pagina, paginas - 1);
     $('hoja').innerHTML = hojaSVG(pagina) + `<div class="lamina" data-l="${e.l}"></div>`;
     $('escena').innerHTML = vista === 'puesto' ? Escenas[e.k](base()) : '';
@@ -67,14 +110,42 @@
     $('vistas').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vista));
     $('mini').innerHTML = muestra();
     hojas = paginas; $('paginas').hidden = paginas < 2 || vista === 'puesto';
-    $('pagina').textContent = `Hoja ${pagina + 1} de ${paginas}`;
+    $('pagina').textContent = `Hoja ${pagina + 1} de ${paginas}${e.k === 'pack' ? `: ${['útiles', 'lápices'][pagina] || 'cuadernos'}` : ''}`;
     $('cantidad').textContent = e.c;
-    $('menos').disabled = e.c <= minimo();
+    $('menos').disabled = e.c <= minimo(); $('mas1').disabled = e.c >= 50; $('tope').hidden = e.c < 50;
     const n = porHoja(), total = n * e.c, r = e.ramos.length;
-    let resumen = `${total} stickers en ${e.c === 1 ? 'una hoja A4' : `${e.c} hojas A4`}`;
-    if (e.k === 'cuadernos' && r > 1) resumen += total % r ? `, ${Math.floor(total / r)} o ${Math.ceil(total / r)} de cada ramo` : `, ${total / r} de cada ramo`;
+    let resumen = e.k === 'pack' ? `${e.c === 1 ? 'Un pack' : `${e.c} packs`} de ${paginas} hojas A4: ${E.TOTAL} etiquetas para útiles, ${LAPICES} para lápices y ${porCuad() * hojasRamos()} para cuadernos` : `${total} stickers en ${e.c === 1 ? 'una hoja A4' : `${e.c} hojas A4`}`;
+    if (e.k === 'cuadernos' && r > 1 && !e.veces) resumen += total % r ? `, ${Math.floor(total / r)} o ${Math.ceil(total / r)} de cada ramo` : `, ${total / r} de cada ramo`;
     $('resumen').textContent = `${resumen}.`;
     $('color').textContent = `${E.PALETAS[e.p].uno ? '' : 'Mezcla '}${E.PALETAS[e.p].nombre}`;
+    if (conRamos()) cuantas();
+    avisos(); botones();
+  }
+
+  /* ---------- Cuántas de cada ramo ---------- */
+  function cuantas() {
+    $('grupoVeces').hidden = !e.ramos.length;
+    const v = e.veces || reparto(), n = porCuad() * (e.k === 'pack' ? hojasRamos() : e.c), usadas = v.reduce((a, b) => a + b, 0);
+    $('veces').innerHTML = e.ramos.map((r, i) => `<li><span>${E.escapar(r)}</span><span class="cantidad"><button type="button" data-ramo="${i}" data-suma="-1" aria-label="Quitar una de ${E.escapar(r)}"${v[i] ? '' : ' disabled'}>−</button><output>${v[i]}</output><button type="button" data-ramo="${i}" data-suma="1" aria-label="Agregar una de ${E.escapar(r)}">+</button></span></li>`).join('');
+    $('cuentaVeces').textContent = !e.veces ? 'Las repartimos parejo. Cambia las que quieras.' : usadas < n ? `Usas ${usadas} de ${n}. ${n - usadas === 1 ? 'La que sobra va' : `Las ${n - usadas} que sobran van`} solo con el nombre.` : `Usas las ${n}. Si agregas más, se suma otra hoja.`;
+    $('automatico').hidden = !e.veces;
+  }
+
+  /* ---------- Avisos de texto ---------- */
+  const visible = x => !x.closest('[hidden]');
+  const largos = () => ['nombre', ...Object.keys(TEXTOS)].map($).filter(x => visible(x) && x.value.replace(/\s+/g, ' ').trim().length > maximo(x.id));
+  function avisos() {
+    const l = largos(), a = $('avisoTexto');
+    document.querySelectorAll('.campo[id]').forEach(x => x.toggleAttribute('aria-invalid', l.includes(x)));
+    let t = '', x = l[0];
+    if (x) t = `No cabe completo: entran ${maximo(x.id)} letras y quedaría “${e[x.id]}”. Acórtalo para poder pedir.`;
+    else if (conNombre() && e.k !== 'cuadernos' && e.nombre) {
+      const op = base(), mm = Math.min(E.letraMenor({ ...op, w: 45, h: 9 }), e.k !== 'lapices' ? E.letraMenor({ ...op, w: 31, h: 11.5 }) : 9);
+      if (mm < 2) t = 'Con tanto texto, en las etiquetas más chicas la letra queda muy pequeña. Un nombre más corto se lee mejor.';
+      x = $('nombre');
+    }
+    a.hidden = !t; a.classList.toggle('leve', !l.length); if (a.textContent !== t) a.textContent = t;
+    if (x) { const g = x.closest('.grupo'); if (a.parentElement !== g) g.append(a); }
   }
 
   /* ---------- Controles ---------- */
@@ -82,7 +153,7 @@
   const mezcla = c => c.length === 1 ? c[0] : `conic-gradient(${c.map((x, i) => `${x} ${i * 60}deg ${i * 60 + 60}deg`).join(',')})`;
   function disenos() {
     $('categorias').innerHTML = Object.entries(Dibujos.CATEGORIAS).map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${k === categoria}">${t}</button>`).join('');
-    $('disenos').innerHTML = Object.entries(E.DIBUJOS).filter(([, d]) => d.c === categoria || !d.c).map(([k, d]) => radio('d', k, e.d, `${d.r ? Muestras.dibujo(k) : '<b class="sin">Abc</b>'}<span>${d.r ? d.nombre : 'Sin dibujo'}</span>`, d.r ? d.nombre : 'Sin dibujo', `style="--f:${E.PALETAS[d.p].colores[0]}"`)).join('');
+    $('disenos').innerHTML = Object.entries(E.DIBUJOS).filter(([, d]) => d.c === categoria || (!d.c && e.k !== 'sellos')).map(([k, d]) => radio('d', k, e.d, `${d.r ? Muestras.dibujo(k) : '<b class="sin">Abc</b>'}<span>${d.r ? d.nombre : 'Sin dibujo'}</span>`, d.r ? d.nombre : 'Sin dibujo', `style="--f:${E.PALETAS[d.p].colores[0]}"`)).join('');
   }
   function ramos() {
     $('ramos').innerHTML = [...Object.keys(E.RAMOS), ...propios].map(r => `<label><input type="checkbox" name="ramo" value="${E.escapar(r)}"${e.ramos.includes(r) ? ' checked' : ''}><span>${E.escapar(r)}</span></label>`).join('');
@@ -93,18 +164,25 @@
   }
   function controles() {
     document.querySelectorAll('[data-para]').forEach(x => { x.hidden = !x.dataset.para.split(' ').includes(e.k); });
-    $('grupoDisenos').hidden = e.k === 'foto' || (e.k === 'cuadernos' && e.imagen !== 'dibujo');
+    $('grupoDisenos').hidden = e.k === 'foto' || (e.k === 'cuadernos' && e.imagen !== 'dibujo') || (e.k === 'sellos' && e.figura !== 'dibujo');
     $('grupoFoto').hidden = !usaFoto();
-    $('grupoFormas').hidden = !(e.k === 'sellos' || usaFoto());
+    $('grupoFormas').hidden = !(e.k === 'sellos' || usaFoto()) || (e.k === 'pack' && !usaFoto());
+    $('tituloFoto').textContent = usaLogo() ? 'Tu logo' : 'Tu foto'; $('nombreFoto').textContent = `${foto ? 'Cambiar' : 'Elegir'} ${usaLogo() ? 'logo' : 'foto'}`;
+    $('ayudaFoto').textContent = usaLogo() ? 'Mejor si es un PNG sin fondo. El archivo no sale de tu equipo: después nos lo mandas por WhatsApp.' : 'Sirve una cara o tu mascota. La foto no sale de tu equipo: después nos la mandas por WhatsApp.';
+    $('ajuste').hidden = !foto || usaLogo();
+    $('tituloMas').textContent = e.k === 'cuadernos' || e.k === 'sellos' || e.k === 'foto' ? 'Tamaño, letra y brillo' : 'Letra y brillo';
+    $('t-cant').textContent = e.k === 'pack' ? '¿Cuántos packs?' : '¿Cuántas hojas?';
+    $('tituloDiseno').textContent = e.k === 'pack' && e.imagen !== 'dibujo' ? 'Elige un diseño para los útiles' : 'Elige un diseño';
+    $('figuras').innerHTML = Object.entries(FIGURAS).map(([k, t]) => radio('figura', k, e.figura, `<b>${t}</b>`, t)).join('');
     // La foto se pide junto a la opción que la necesita.
-    const ancla = $(e.k === 'cuadernos' ? 'grupoImagen' : 'grupoNombre');
+    const ancla = $(conRamos() ? 'grupoImagen' : e.k === 'sellos' ? 'grupoFigura' : 'grupoNombre');
     if (ancla.nextElementSibling !== $('grupoFoto')) ancla.after($('grupoFoto'));
     $('imagenes').innerHTML = Object.entries(IMAGENES).map(([k, t]) => radio('imagen', k, e.imagen, `<b>${t}</b>`, t)).join('');
     $('secciones').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === e.k));
-    for (const id of ['nombre', ...Object.keys(TEXTOS)]) if ($(id).value !== e[id]) $(id).value = e[id];
+    for (const id of ['nombre', ...Object.keys(TEXTOS)]) if (E.limpiar($(id).value, maximo(id)) !== e[id]) $(id).value = e[id];
     disenos(); ramos(); estilos();
-    $('paletas').innerHTML = Object.entries(E.PALETAS).map(([k, p]) => radio('p', k, e.p, `<i style="background:${mezcla(p.colores)}"></i>`, p.uno ? p.nombre : `Mezcla ${p.nombre}`)).join('');
-    $('letras').innerHTML = Object.entries(E.LETRAS).map(([k, t]) => radio('t', k, e.t, `<span style="font:${t.peso} 22px/1.3 '${t.familia}'">${t.nombre}</span>`, t.nombre)).join('');
+    $('paletas').innerHTML = Object.entries(E.PALETAS).filter(([k]) => k !== 'propio' || e.p === k).map(([k, p]) => radio('p', k, e.p, `<i style="background:${mezcla(p.colores)}"></i>`, p.uno ? p.nombre : `Mezcla ${p.nombre}`)).join('') + `<label class="propio" title="Elige tu color"><input type="color" id="colorPropio" value="${E.PALETAS.propio.colores[0]}" aria-label="Elige tu color exacto"><span>Elegir color</span></label>`;
+    $('letras').innerHTML = Object.entries(E.LETRAS).map(([k, t]) => radio('t', k, e.t, `<span style="font:${t.peso} 19px/1.4 '${t.familia}'">${t.nombre}</span>`, t.nombre)).join('');
     $('laminados').innerHTML = Object.entries(E.LAMINADOS).map(([k, l]) => radio('l', k, e.l, `<b>${l.nombre}</b><small>${l.texto}</small>`, l.nombre)).join('');
     $('formatos').innerHTML = Object.entries(E.FORMATOS).map(([k, f]) => radio('formato', k, e.formato, `<b>${f.nombre}</b><small>${f.cm}, ${f.col * f.fil} por hoja</small>`, f.nombre)).join('');
     $('medidas').innerHTML = Object.entries(E.MEDIDAS).map(([k, m]) => radio('medida', k, e.medida, `<b>${m.nombre}</b><small>${m.col * m.fil} por hoja</small>`, m.nombre)).join('');
@@ -118,26 +196,26 @@
 
   $('secciones').addEventListener('click', ev => {
     const b = ev.target.closest('[data-k]'); if (!b || b.dataset.k === e.k) return;
-    const antes = e.k; e.k = b.dataset.k; e.c = 1; pagina = 0; $('error').hidden = true;
-    if (e.k === 'foto' && e.uno === inicial.uno && e.dos === inicial.dos) e.uno = e.dos = '';
-    if (e.k === 'sellos' && antes === 'foto' && !e.uno && !e.dos) { e.uno = inicial.uno; e.dos = inicial.dos; }
+    cambiar(b.dataset.k); $('error').hidden = true;
     todo(); guardar();
   });
   $('taller').addEventListener('input', ev => {
     const { id, value } = ev.target;
     if (id === 'nombre' || tiene(TEXTOS, id)) {
-      e[id] = E.limpiar(value, TEXTOS[id] || 22);
+      e[id] = E.limpiar(value, maximo(id));
       if (e.nombre) $('error').hidden = true;
-      if (e.k === 'cuadernos') estilos();
+      if (conRamos()) estilos();
       pintar(); guardar();
     }
+    if (id === 'colorPropio') { e.h = value; e.p = 'propio'; colorElegido = true; E.colorPropio(value); pintar(); guardar(); }
     if (id === 'zoom') { zoom = +value; E.ponerFoto(foto, zoom); }
   });
   $('taller').addEventListener('change', ev => {
     const { name, value, id } = ev.target;
     if (name === 'ramo') {
-      e.ramos = [...$('ramos').querySelectorAll(':checked')].map(x => x.value); e.c = minimo(); pagina = 0; pintar(); guardar(); return;
+      e.ramos = [...$('ramos').querySelectorAll(':checked')].map(x => x.value); e.veces = null; e.c = minimo(); pagina = 0; pintar(); guardar(); return;
     }
+    if (id === 'colorPropio') { controles(); return; }
     if (id === 'archivo') { cargar(ev.target.files[0]); return; }
     if (!tiene(OPCIONES, name)) return;
     e[name] = value;
@@ -149,18 +227,24 @@
   });
   $('taller').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
-    const { c, lista, frase } = b.dataset;
+    const { c, lista, frase, ramo, suma: mas } = b.dataset;
+    if (ramo) {
+      const antes = e.veces || reparto(), nuevo = antes.map((x, i) => i === +ramo ? Math.max(0, Math.min(99, x + +mas)) : x);
+      if (Math.ceil(nuevo.reduce((a, b) => a + b, 0) / porCuad()) > 50) return;
+      e.veces = nuevo; pintar(); guardar(); enfocar(`[data-ramo="${ramo}"][data-suma="${mas}"]`);
+    }
     if (c) { categoria = c; disenos(); enfocar(`[data-c="${c}"]`); }
-    if (lista !== undefined) { e.ramos = lista ? [...LISTAS[lista]] : []; e.c = minimo(); pagina = 0; ramos(); pintar(); guardar(); }
+    if (lista !== undefined) { e.ramos = lista ? [...LISTAS[lista]] : []; e.veces = null; e.c = minimo(); pagina = 0; ramos(); pintar(); guardar(); }
     if (frase) { [e.uno, e.dos] = FRASES[frase]; $('uno').value = e.uno; $('dos').value = e.dos; pintar(); guardar(); }
   });
   function agregarRamo() {
-    const r = E.limpiar($('otroRamo').value, 18); if (!r) return;
+    const r = E.limpiar($('otroRamo').value, 24); if (!r) return;
     const igual = [...Object.keys(E.RAMOS), ...propios].find(x => x.toLowerCase() === r.toLowerCase()) || r;
     if (!tiene(E.RAMOS, igual) && !propios.includes(igual)) propios.push(igual);
-    if (!e.ramos.includes(igual) && e.ramos.length < 24) e.ramos.push(igual);
+    if (!e.ramos.includes(igual) && e.ramos.length < 24) { e.ramos.push(igual); if (e.veces) e.veces.push(1); }
     $('otroRamo').value = ''; ramos(); pintar(); guardar();
   }
+  $('automatico').addEventListener('click', () => { e.veces = null; pintar(); guardar(); });
   $('sumarRamo').addEventListener('click', agregarRamo);
   $('otroRamo').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); agregarRamo(); } });
 
@@ -173,16 +257,18 @@
       const im = new Image(); im.src = url; await im.decode();
       const k = Math.min(1, 900 / Math.max(im.naturalWidth, im.naturalHeight)), l = document.createElement('canvas');
       l.width = Math.round(im.naturalWidth * k); l.height = Math.round(im.naturalHeight * k);
-      const x = l.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, l.width, l.height); x.drawImage(im, 0, 0, l.width, l.height);
-      foto = l.toDataURL('image/jpeg', 0.88); zoom = 1; $('zoom').value = 1; $('ajuste').hidden = false; $('nombreFoto').textContent = 'Cambiar foto';
-      E.ponerFoto(foto, zoom); estilos(); pintar();
-    } catch { $('errorFoto').hidden = false; } finally { URL.revokeObjectURL(url); }
+      if (!l.width || !l.height) throw new Error('sin medidas');
+      // Un PNG puede venir sin fondo, y así se conserva.
+      const clara = /png|webp|svg/.test(archivo.type), x = l.getContext('2d'); if (!clara) { x.fillStyle = '#fff'; x.fillRect(0, 0, l.width, l.height); } x.drawImage(im, 0, 0, l.width, l.height);
+      foto = l.toDataURL(clara ? 'image/png' : 'image/jpeg', 0.88); zoom = 1; $('zoom').value = 1;
+      E.ponerFoto(foto, zoom); todo();
+    } catch { $('errorFoto').textContent = 'No pudimos abrir esa imagen. Prueba con una JPG o PNG.'; $('errorFoto').hidden = false; } finally { URL.revokeObjectURL(url); }
   }
 
   $('sorpresa').addEventListener('click', () => {
-    const azar = o => { const k = Object.keys(o).filter(x => x !== 'ninguno'); return k[Math.floor(Math.random() * k.length)]; };
+    const azar = o => { const k = Object.keys(o).filter(x => x !== 'ninguno' && !o[x].sobrio); return k[Math.floor(Math.random() * k.length)]; };
     e.d = azar(E.DIBUJOS); e.p = azar(E.PALETAS); e.t = azar(E.LETRAS); colorElegido = false; categoria = E.DIBUJOS[e.d].c;
-    if (e.k === 'cuadernos') e.estilo = azar(E.ESTILOS);
+    if (conRamos()) e.estilo = azar(E.ESTILOS);
     if (e.k === 'sellos' || e.k === 'foto') e.forma = azar(E.FORMAS);
     todo(); guardar();
   });
@@ -192,24 +278,100 @@
   $('antes').addEventListener('click', () => { pagina = (pagina + hojas - 1) % hojas; pintar(); });
   $('despues').addEventListener('click', () => { pagina = (pagina + 1) % hojas; pintar(); });
 
+  /* ---------- Pedido ---------- */
+  function valido() {
+    if (conNombre() && !e.nombre) { $('error').hidden = false; $('nombre').focus(); return false; }
+    const l = largos(); if (l.length) { l[0].focus(); return false; }
+    if (usaFoto() && !foto) { $('errorFoto').textContent = usaLogo() ? 'Elige tu logo para ver tu plancha.' : 'Elige una foto para ver tu plancha.'; $('errorFoto').hidden = false; $('archivo').focus(); return false; }
+    return true;
+  }
+  function actual() {
+    const D = E.DIBUJOS[e.d].nombre, t = [];
+    if (conNombre()) t.push(`Nombre: ${e.nombre}`);
+    if (e.k === 'cosas' || e.k === 'lapices') t.push(e.segunda && `Segunda línea: ${e.segunda}`, `Diseño: ${D}`);
+    if (conRamos()) {
+      const v = e.veces || (e.k === 'pack' ? reparto() : null);
+      t.push(e.curso && `Curso: ${e.curso}`, e.colegio && `Colegio: ${e.colegio}`, `Ramos: ${e.ramos.map((r, i) => !v ? r : v[i] ? `${r} (${v[i]})` : '').filter(Boolean).join(', ') || 'sin ramo'}`, e.k === 'pack' && `Diseño de los útiles: ${D}`, `Diseño${e.k === 'pack' ? ' de los cuadernos' : ''}: ${e.imagen === 'dibujo' ? D : IMAGENES[e.imagen]}`, e.imagen === 'foto' && `Forma de la foto: ${E.FORMAS[e.forma].nombre}`, `Estilo: ${E.ESTILOS[e.estilo]}`, e.k === 'cuadernos' && `Tamaño: ${E.FORMATOS[e.formato].cm}`);
+    }
+    if (!conNombre()) t.push(`Texto: ${[e.uno, e.dos].filter(Boolean).join(' ') || 'sin texto'}`, e.k === 'sellos' && `Diseño: ${e.figura === 'dibujo' ? D : FIGURAS[e.figura]}`, `Forma: ${E.FORMAS[e.forma].nombre}`, `Tamaño: ${E.MEDIDAS[e.medida].nombre}`);
+    t.push(`Colores: ${E.PALETAS[e.p].nombre}${e.p === 'propio' ? ` ${E.PALETAS.propio.colores[0]}` : ''}`, `Letra: ${E.LETRAS[e.t].nombre}`, `Laminado: ${E.LAMINADOS[e.l].nombre}`);
+    return { titulo: PRODUCTOS[e.k], detalle: conNombre() ? e.nombre : [e.uno, e.dos].filter(Boolean).join(' ') || (usaLogo() ? 'Tu logo' : usaFoto() ? 'Tu foto' : 'Sin texto'), lineas: t.filter(Boolean), c: e.c, min: minimo(), por: porHoja(), unidad: e.k === 'pack' ? 'pack' : 'hoja', imagen: usaFoto() ? (usaLogo() ? 'logo' : 'foto') : '', url: enlace(), svg: usaFoto() ? '' : muestra() };
+  }
+  const CLAVE = 'cositas-stickers', TOPE = 12;
+  let pedido = [];
+  try {
+    const v = JSON.parse(localStorage.getItem(CLAVE) || '[]');
+    if (Array.isArray(v)) pedido = v.filter(i => i && Array.isArray(i.lineas) && typeof i.url === 'string' && i.url.startsWith(`${location.origin}/stickers/#`) && i.c >= 1).slice(0, TOPE);
+  } catch { /* pedido ilegible: se parte de cero */ }
+  const cuantos = i => `${i.c} ${i.unidad === 'pack' ? (i.c === 1 ? 'pack' : 'packs') : i.c === 1 ? 'hoja' : 'hojas'}`;
+  function anotar() { try { localStorage.setItem(CLAVE, JSON.stringify(pedido)); } catch { /* sin almacenamiento */ } lista(); botones(); }
+  function lista() {
+    $('items').innerHTML = pedido.map((i, n) => `<div class="item"><span class="mini">${i.svg || `<b>${i.imagen === 'logo' ? 'Tu logo' : 'Tu foto'}</b>`}</span><div><b>${E.escapar(i.titulo)}</b><p>${E.escapar(i.detalle)}</p>
+      <div class="cantidad"><button type="button" data-i="${n}" data-c="-1" aria-label="${i.c <= i.min ? 'Quitar del pedido' : 'Una menos'}: ${E.escapar(i.titulo)}">−</button><output>${i.c}</output><button type="button" data-i="${n}" data-c="1" aria-label="Una más: ${E.escapar(i.titulo)}"${i.c >= 50 ? ' disabled' : ''}>+</button><small>${cuantos(i).split(' ')[1]}</small></div>
+      <div class="acciones"><button type="button" data-ver="${n}">Ver diseño</button><button type="button" data-sacar="${n}">Quitar</button></div></div></div>`).join('') || '<p>Tu pedido está vacío. Arma una plancha y agrégala.</p>';
+    $('enviar').disabled = !pedido.length;
+    $('notaFotos').hidden = !pedido.some(i => i.imagen);
+  }
+  function botones() {
+    const n = pedido.length;
+    $('pedir').textContent = n ? 'Agregar al pedido' : 'Pedir por WhatsApp';
+    $('sumar').textContent = n ? `Ver mi pedido (${n})` : 'Agregar y armar otra plancha';
+    $('verPedido').hidden = !n; $('verPedido').textContent = `Mi pedido (${n})`;
+  }
+  function mandar(items) {
+    const varios = items.length > 1, t = [varios ? `¡Hola! Quiero ${items.length} planchas de stickers:` : `¡Hola! Quiero estos stickers: ${items[0].titulo}`];
+    items.forEach((i, n) => {
+      if (varios) t.push('', `*${n + 1}. ${i.titulo}*`);
+      t.push(...i.lineas, `Cantidad: ${cuantos(i)} (${i.por * i.c} stickers)`);
+      if (i.imagen) t.push(i.imagen === 'logo' ? 'Adjunto mi logo en este chat.' : 'Adjunto mi foto en este chat.');
+      t.push(`Ver el diseño: ${i.url}`);
+    });
+    const comuna = E.limpiar($('comuna').value, 40), fecha = E.limpiar($('fecha').value, 40);
+    if (comuna || fecha) t.push('');
+    if (comuna) t.push(`Comuna: ${comuna}`);
+    if (fecha) t.push(`Lo necesito para: ${fecha}`);
+    window.open('https://wa.me/56997874977?text=' + encodeURIComponent(t.join('\n')), '_blank', 'noopener');
+  }
+  function agregar() {
+    if (!valido()) return false;
+    if (pedido.length >= TOPE) { avisar(`Caben ${TOPE} planchas por pedido. Envía estas y arma otro.`); return false; }
+    pedido.push(actual()); anotar(); return true;
+  }
+  let reloj;
+  function avisar(t) { $('avisoPedido').textContent = t; $('avisoPedido').classList.add('si'); clearTimeout(reloj); reloj = setTimeout(() => $('avisoPedido').classList.remove('si'), 3500); }
+  const abrir = () => { lista(); $('pedido').showModal(); };
+  // Con el pedido vacío se pide directo; si ya hay algo, esta plancha se suma.
   $('taller').addEventListener('submit', ev => {
     ev.preventDefault();
-    if ((e.k === 'cosas' || e.k === 'cuadernos') && !e.nombre) { $('error').hidden = false; $('nombre').focus(); return; }
-    if (usaFoto() && !foto) { $('errorFoto').textContent = 'Elige una foto para ver tu plancha.'; $('errorFoto').hidden = false; $('archivo').focus(); return; }
-    const D = E.DIBUJOS[e.d].nombre, t = [`¡Hola! Quiero esta plancha de stickers: ${PRODUCTOS[e.k]}`];
-    if (e.k === 'cosas') t.push(`Nombre: ${e.nombre}`, e.segunda && `Segunda línea: ${e.segunda}`, `Diseño: ${D}`);
-    if (e.k === 'cuadernos') t.push(`Nombre: ${e.nombre}`, e.curso && `Curso: ${e.curso}`, e.colegio && `Colegio: ${e.colegio}`, `Ramos: ${e.ramos.join(', ') || 'sin ramo'}`, `Diseño: ${e.imagen === 'dibujo' ? D : IMAGENES[e.imagen]}`, e.imagen === 'foto' && `Forma de la foto: ${E.FORMAS[e.forma].nombre}`, `Estilo: ${E.ESTILOS[e.estilo]}`, `Tamaño: ${E.FORMATOS[e.formato].cm}`);
-    if (e.k === 'sellos' || e.k === 'foto') t.push(`Texto: ${[e.uno, e.dos].filter(Boolean).join(' ') || 'sin texto'}`, e.k === 'sellos' && `Diseño: ${D}`, `Forma: ${E.FORMAS[e.forma].nombre}`, `Tamaño: ${E.MEDIDAS[e.medida].nombre}`);
-    t.push(`Colores: ${E.PALETAS[e.p].nombre}`, `Letra: ${E.LETRAS[e.t].nombre}`, `Laminado: ${E.LAMINADOS[e.l].nombre}`, `Cantidad: ${e.c} ${e.c === 1 ? 'hoja' : 'hojas'} (${porHoja() * e.c} stickers)`);
-    if (usaFoto()) t.push('Adjunto mi foto en este chat.');
-    t.push(`Ver el diseño: ${enlace()}`);
-    window.open('https://wa.me/56997874977?text=' + encodeURIComponent(t.filter(Boolean).join('\n')), '_blank', 'noopener');
+    if (!pedido.length) { if (valido()) mandar([actual()]); } else if (agregar()) abrir();
+  });
+  $('sumar').addEventListener('click', () => {
+    if (pedido.length) { abrir(); return; }
+    if (agregar()) { avisar('Agregada a tu pedido. Elige qué más quieres.'); $('secciones').scrollIntoView({ block: 'center' }); }
+  });
+  $('verPedido').addEventListener('click', abrir);
+  $('cerrarPedido').addEventListener('click', () => $('pedido').close());
+  $('seguir').addEventListener('click', () => { $('pedido').close(); $('secciones').scrollIntoView({ block: 'center' }); });
+  $('enviar').addEventListener('click', () => { if (pedido.length) mandar(pedido); });
+  $('vaciar').addEventListener('click', () => { pedido = []; anotar(); });
+  $('pedido').addEventListener('click', ev => {
+    if (ev.target === $('pedido')) { $('pedido').close(); return; }
+    const b = ev.target.closest('button'); if (!b) return;
+    const { i, c, ver, sacar } = b.dataset;
+    if (sacar) { pedido.splice(+sacar, 1); anotar(); }
+    if (ver) { $('pedido').close(); vista = 'plancha'; location.hash = pedido[ver].url.split('#')[1]; }
+    if (i) {
+      const x = pedido[i], n = x.c + +c;
+      if (n < x.min) pedido.splice(+i, 1);
+      else if (n <= 50) { x.c = n; x.url = x.url.replace(/([#&]c=)\d+/, `$1${n}`); }
+      anotar(); const f = $('items').querySelector(`[data-i="${i}"][data-c="${c}"]`); if (f) f.focus();
+    }
   });
 
   // Al imprimir salen todas las hojas del pedido, a tamaño real y sin brillo.
   window.addEventListener('beforeprint', () => { $('hoja').hidden = false; $('hoja').innerHTML = Array.from({ length: hojas }, (_, i) => hojaSVG(i)).join(''); });
   window.addEventListener('afterprint', pintar);
-  window.addEventListener('hashchange', () => { leer(); categoria = E.DIBUJOS[e.d].c || categoria; todo(); });
+  window.addEventListener('hashchange', () => { leer(); pagina = 0; categoria = E.DIBUJOS[e.d].c || categoria; todo(); });
 
   // En el celular, una etiqueta de muestra acompaña mientras se elige.
   $('verHoja').addEventListener('click', () => $('vista').scrollIntoView());
@@ -222,7 +384,7 @@
 
   // Un link compartido abre directo en la plancha.
   if (location.hash.includes('k=')) vista = 'plancha';
-  E.simbolos(); leer(); categoria = E.DIBUJOS[e.d].c || categoria;
+  E.simbolos(); lista(); leer(); categoria = E.DIBUJOS[e.d].c || categoria;
   Muestras.pintar('Martina'); Muestras.brillo($('hoja')); todo();
   E.listas().then(() => { Muestras.pintar('Martina'); todo(); });
 }

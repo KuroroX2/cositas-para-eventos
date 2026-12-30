@@ -9,10 +9,13 @@ const Muestras = (() => {
   const sello = () => `${ondas}<circle cx="25" cy="25" r="20" fill="#fff"/><circle cx="25" cy="25" r="18.500" fill="#c4f0dc"/>
     <use href="#d-flor" x="15.500" y="9.500" width="19" height="17"/><text x="25" y="33.500" font-size="4.900" ${F}>Hecho con</text><text x="25" y="39" font-size="4.900" ${F}>cariño</text>`;
   const foto = () => `<g transform="rotate(-6 24 25)"><rect x="5" y="4" width="37" height="42" rx="4" fill="#fff"/><rect x="8" y="7" width="31" height="29" rx="2" fill="#bfe3ff"/><use href="#d-oso" x="12" y="10" width="23" height="24"/></g><circle cx="59" cy="26" r="17.500" fill="#fff"/><circle cx="59" cy="26" r="15.500" fill="#fff0a8"/><use href="#d-zorro" x="48" y="15" width="22" height="22"/>`;
+  const palo = (y, x, c, e, d, nombre) => `<g transform="translate(${x} ${y})"><rect width="6" height="10" rx="2" fill="#ff9fb8"/><rect x="5" width="54" height="10" fill="${c}"/><path d="m59 0 13 5-13 5Z" fill="#f3d3a6"/><path d="m67 3.100 5 1.900-5 1.900Z" fill="${T}"/><svg x="13" y=".6" width="42" height="8.800" viewBox="0 0 45 9">${Etiquetas.etiqueta({ w: 45, h: 9, color: e, tinta: T, dibujo: d, nombre, letra: 'pop' })}</svg></g>`;
+  const lapices = n => palo(3, 2, '#ffd447', '#fff', 'oso', n) + palo(20, 7, '#6fc7a0', '#ffc9de', 'gato', n) + palo(37, 1, '#7fb2f5', '#fff0a8', 'zorro', n);
+  const pack = n => `<g transform="translate(2 0) scale(.82)">${cuaderno(n)}</g><g transform="rotate(-4 40 44)">${palo(38, 6, '#ffd447', '#ffc9de', 'oso', n)}</g>`;
   function pintar(nombre) {
     document.querySelectorAll('[data-m]').forEach(s => {
       const m = s.dataset.m;
-      s.innerHTML = m === 'cuaderno' ? cuaderno(nombre) : m === 'sello' ? sello() : m === 'foto' ? foto()
+      s.innerHTML = m === 'cuaderno' ? cuaderno(nombre) : m === 'sello' ? sello() : m === 'foto' ? foto() : m === 'lapices' ? lapices(nombre) : m === 'pack' ? pack(nombre)
         : Etiquetas.suelta({ w: 45, h: 17, paleta: 'dulce', color: '#d9ccff', dibujo: 'oso', nombre, letra: 'pop' });
       s.setAttribute('aria-hidden', 'true');
     });

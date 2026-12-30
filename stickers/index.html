@@ -29,48 +29,54 @@
       <h1>Arma tus stickers</h1>
       <p>Escribe un nombre, toca un diseño y listo. Todo lo demás es opcional.</p>
       <div class="secciones" id="secciones" role="group" aria-label="Tipo de sticker">
+        <button type="button" data-k="pack"><svg data-m="pack" viewBox="0 0 80 50"></svg>Pack escolar</button>
         <button type="button" data-k="cosas"><svg data-m="marcar" viewBox="0 0 45 17"></svg>Marcar cosas</button>
+        <button type="button" data-k="lapices"><svg data-m="lapices" viewBox="0 0 80 50"></svg>Lápices</button>
         <button type="button" data-k="cuadernos"><svg data-m="cuaderno" viewBox="0 0 80 50"></svg>Cuadernos</button>
         <button type="button" data-k="sellos"><svg data-m="sello" viewBox="0 0 50 50"></svg>Sellos</button>
         <button type="button" data-k="foto"><svg data-m="foto" viewBox="0 0 80 50"></svg>Con tu foto</button>
       </div>
+      <button type="button" class="btn" id="verPedido" hidden></button>
     </section>
     <section class="taller">
       <form class="mandos menta" id="taller" autocomplete="off">
-        <div class="grupo" id="grupoNombre" data-para="cosas cuadernos"><label for="nombre">¿Qué nombre ponemos?</label>
-          <input class="campo" id="nombre" maxlength="22" placeholder="Ej.: Martina" aria-describedby="error">
+        <div class="grupo" id="grupoNombre" data-para="pack cosas lapices cuadernos"><label for="nombre">¿Qué nombre ponemos?</label>
+          <input class="campo" id="nombre" placeholder="Ej.: Martina Rojas" aria-describedby="error">
+          <p class="error" id="avisoTexto" role="status" hidden></p>
           <p class="error" id="error" role="alert" hidden>Escribe un nombre para poder pedir tu plancha.</p>
-          <input class="campo" id="segunda" data-para="cosas" maxlength="18" placeholder="Apellido o curso (opcional)" aria-label="Segunda línea: apellido o curso, opcional">
-          <div class="dospor" data-para="cuadernos"><input class="campo" id="curso" maxlength="14" placeholder="Curso (opcional)" aria-label="Curso, opcional"><input class="campo" id="colegio" maxlength="26" placeholder="Colegio (opcional)" aria-label="Colegio, opcional"></div>
+          <input class="campo" id="segunda" data-para="cosas lapices" placeholder="Apellido o curso (opcional)" aria-label="Segunda línea: apellido o curso, opcional">
+          <div class="dospor" data-para="pack cuadernos"><input class="campo" id="curso" placeholder="Curso (opcional)" aria-label="Curso, opcional"><input class="campo" id="colegio" placeholder="Colegio (opcional)" aria-label="Colegio, opcional"></div>
         </div>
-        <div class="grupo" id="grupoFoto"><h2>Tu foto</h2>
+        <div class="grupo" id="grupoFoto"><h2 id="tituloFoto">Tu foto</h2>
           <label class="subir"><input type="file" id="archivo" accept="image/*"><span id="nombreFoto">Elegir una foto</span></label>
           <p class="error" id="errorFoto" role="alert" hidden>No pudimos abrir esa imagen. Prueba con una JPG o PNG.</p>
-          <p>Sirve una cara, tu mascota o tu logo. La foto no sale de tu equipo: después nos la mandas por WhatsApp.</p>
+          <p id="ayudaFoto"></p>
           <label class="ajuste" id="ajuste" hidden><b>Acercar</b><input type="range" id="zoom" min="1" max="2.5" step="0.05" value="1"></label>
         </div>
+        <div class="grupo" id="grupoFigura" data-para="sellos"><h2>¿Qué lleva el sello?</h2><div class="ops tres" id="figuras" role="radiogroup" aria-label="Qué lleva el sello"></div></div>
         <div class="grupo" data-para="sellos foto"><h2>¿Qué dice?</h2>
-          <div class="dospor"><input class="campo" id="uno" maxlength="18" placeholder="Primera línea" aria-label="Primera línea del texto"><input class="campo" id="dos" maxlength="18" placeholder="Segunda línea" aria-label="Segunda línea del texto"></div>
+          <div class="dospor"><input class="campo" id="uno" placeholder="Primera línea" aria-label="Primera línea del texto"><input class="campo" id="dos" placeholder="Segunda línea" aria-label="Segunda línea del texto"></div>
           <div class="filtros chicos" id="frases" role="group" aria-label="Frases listas"></div>
         </div>
-        <div class="grupo" data-para="cuadernos"><h2>¿Qué ramos tiene?</h2>
+        <div class="grupo" data-para="pack cuadernos"><h2>¿Qué ramos tiene?</h2>
           <div class="filtros chicos" id="listas" role="group" aria-label="Listas de ramos"></div>
           <div class="marcas" id="ramos" role="group" aria-label="Ramos"></div>
-          <div class="fila"><input class="campo" id="otroRamo" maxlength="18" placeholder="Otro ramo o taller" aria-label="Agregar otro ramo"><button type="button" class="btn claro" id="sumarRamo">Agregar</button></div>
+          <div class="fila"><input class="campo" id="otroRamo" maxlength="24" placeholder="Otro ramo o taller" aria-label="Agregar otro ramo"><button type="button" class="btn claro" id="sumarRamo">Agregar</button></div>
+          <details class="mas" id="grupoVeces"><summary>Elegir cuántas de cada ramo</summary><div><p id="cuentaVeces" role="status"></p><ul class="veces" id="veces"></ul><button type="button" class="btn claro" id="automatico">Repartir parejo</button></div></details>
         </div>
-        <div class="grupo" data-para="cuadernos"><h2>Elige el estilo</h2><div class="estilos" id="estilos" role="radiogroup" aria-label="Estilo"></div></div>
-        <div class="grupo" id="grupoImagen" data-para="cuadernos"><h2>¿Qué imagen lleva?</h2><div class="ops tres" id="imagenes" role="radiogroup" aria-label="Imagen de las etiquetas"></div></div>
-        <div class="grupo" id="grupoDisenos"><h2>Elige un diseño</h2><div class="filtros chicos" id="categorias" role="group" aria-label="Categorías"></div><div class="disenos" id="disenos" role="radiogroup" aria-label="Diseños"></div></div>
+        <div class="grupo" data-para="pack cuadernos"><h2>Elige el estilo</h2><div class="estilos" id="estilos" role="radiogroup" aria-label="Estilo"></div></div>
+        <div class="grupo" id="grupoImagen" data-para="pack cuadernos"><h2>¿Qué imagen llevan los cuadernos?</h2><div class="ops tres" id="imagenes" role="radiogroup" aria-label="Imagen de las etiquetas"></div></div>
+        <div class="grupo" id="grupoDisenos"><h2 id="tituloDiseno">Elige un diseño</h2><div class="filtros chicos" id="categorias" role="group" aria-label="Categorías"></div><div class="disenos" id="disenos" role="radiogroup" aria-label="Diseños"></div></div>
         <div class="grupo" id="grupoFormas"><h2>Forma</h2><div class="disenos formas" id="formas" role="radiogroup" aria-label="Forma"></div></div>
         <div class="grupo"><h2>Color de fondo: <span id="color"></span></h2><div class="fondos" id="paletas" role="radiogroup" aria-label="Color de fondo"></div></div>
         <button type="button" class="btn claro" id="sorpresa">Sorpréndeme con otra combinación</button>
-        <details class="mas"><summary>Tamaño, letra y brillo</summary><div>
+        <details class="mas"><summary id="tituloMas">Letra y brillo</summary><div>
           <fieldset class="grupo" data-para="cuadernos"><legend>Tamaño</legend><div class="ops" id="formatos"></div></fieldset>
           <fieldset class="grupo" data-para="sellos foto"><legend>Tamaño</legend><div class="ops" id="medidas"></div></fieldset>
           <fieldset class="grupo"><legend>Letra</legend><div class="ops" id="letras"></div></fieldset>
           <fieldset class="grupo"><legend>Brillo del laminado</legend><div class="ops" id="laminados"></div></fieldset>
         </div></details>
-        <div class="grupo"><h2 id="t-cant">¿Cuántas hojas?</h2><div class="cantidad" role="group" aria-labelledby="t-cant"><button type="button" id="menos" aria-label="Quitar una hoja">−</button><output id="cantidad">1</output><button type="button" id="mas1" aria-label="Agregar una hoja">+</button></div></div>
+        <div class="grupo"><h2 id="t-cant">¿Cuántas hojas?</h2><div class="cantidad" role="group" aria-labelledby="t-cant"><button type="button" id="menos" aria-label="Quitar una">−</button><output id="cantidad">1</output><button type="button" id="mas1" aria-label="Agregar una">+</button></div><p id="tope" hidden>¿Necesitas más de 50? <a href="https://wa.me/56997874977?text=%C2%A1Hola%21%20Necesito%20m%C3%A1s%20de%2050%20hojas%20de%20stickers." target="_blank" rel="noopener">Escríbenos y lo vemos</a>.</p></div>
       </form>
       <div class="vista cielo" id="vista">
         <div class="filtros chicos" id="vistas" role="group" aria-label="Vista previa"><button type="button" data-v="puesto">Así se ve puesto</button><button type="button" data-v="plancha">Ver la plancha</button></div>
@@ -78,7 +84,8 @@
         <div class="hoja" id="hoja" hidden></div>
         <div class="paginas" id="paginas" hidden><button type="button" id="antes" aria-label="Hoja anterior">‹</button><span id="pagina"></span><button type="button" id="despues" aria-label="Hoja siguiente">›</button></div>
         <p><b id="resumen"></b> Llega la hoja completa, para recortar con tijeras.</p>
-        <button class="btn" type="submit" form="taller">Pedir por WhatsApp</button>
+        <button class="btn" type="submit" form="taller" id="pedir">Pedir por WhatsApp</button>
+        <button class="btn claro" type="button" id="sumar">Agregar y armar otra plancha</button>
         <p>Te confirmamos el valor y el envío por WhatsApp. Las imágenes son de referencia.</p>
       </div>
     </section>
@@ -88,8 +95,25 @@
       <li><strong>30</strong><span><b>chicas</b> de 3,1 × 1,15 cm: reglas, tijeras, pegamento</span></li>
       <li><strong>16</strong><span><b>angostas</b> de 4,5 × 0,9 cm: lápices y pinceles</span></li>
     </ul></div></section>
+    <section class="banda otros" data-para="pack"><div class="dentro"><h2>Qué trae el pack</h2><ul class="trae">
+      <li><strong>74</strong><span><b>para útiles</b>, en 4 tamaños: mochila, lonchera, botella, reglas</span></li>
+      <li><strong>100</strong><span><b>para lápices</b>, de 4,5 × 0,9 cm</span></li>
+      <li><strong>12</strong><span><b>para cuadernos</b>, de 9 × 4,2 cm, con sus ramos. Si tiene más de 12 ramos, se suma otra hoja</span></li>
+    </ul></div></section>
     <div class="barraprev" id="barra"><div id="mini"></div><button type="button" class="btn" id="verHoja">Ver cómo queda</button></div>
   </main>
+  <dialog class="cajon" id="pedido" aria-labelledby="tituloPedido">
+    <header><h2 id="tituloPedido">Mi pedido</h2><button type="button" class="cerrar" id="cerrarPedido" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></header>
+    <div class="items" id="items"></div>
+    <footer class="cielo">
+      <div class="dospor"><input class="campo" id="comuna" maxlength="40" placeholder="Comuna" aria-label="Comuna de envío, opcional"><input class="campo" id="fecha" maxlength="40" placeholder="¿Para cuándo?" aria-label="Para cuándo lo necesitas, opcional"></div>
+      <p id="notaFotos" hidden>Recuerda mandarnos tu foto o logo en el mismo chat.</p>
+      <button type="button" class="btn" id="enviar">Pedir todo por WhatsApp</button>
+      <button type="button" class="btn claro" id="seguir">Armar otra plancha</button>
+      <button type="button" class="enlace" id="vaciar">Vaciar pedido</button>
+    </footer>
+  </dialog>
+  <div class="aviso" id="avisoPedido" role="status"></div>
   <footer class="pie limon">
     <div><p class="nombre">Cositas para Eventos</p><p>Hacemos cada pedido a mano y lo enviamos a todo Chile.</p></div>
     <nav aria-label="Productos"><a href="/stickers/">Stickers</a><a href="/tienda/">Papelería y juegos para eventos</a><a href="/invitaciones/">Invitaciones virtuales</a></nav>

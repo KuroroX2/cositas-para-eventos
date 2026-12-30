@@ -152,11 +152,10 @@ function initCountdown() {
     const now = new Date().getTime();
     const distance = weddingDate - now;
 
+    // Pasada la fecha, la cuenta regresiva ya no tiene sentido.
     if (distance < 0) {
-      daysEl.textContent = '00';
-      hoursEl.textContent = '00';
-      minutesEl.textContent = '00';
-      secondsEl.textContent = '00';
+      document.getElementById('weddingCountdown').hidden = true;
+      document.getElementById('weddingCountdown').style.display = 'none';
       return;
     }
 

@@ -25,26 +25,29 @@ const Escenas = (() => {
       <g transform="translate(58 0) scale(1.222)">${etiqueta}</g><rect width="174" height="${r}" fill="url(#e-cilV)" clip-path="url(#e-lapiz)"/></g>`;
   }
 
+  const botella = etiqueta => `<path d="M44 34h36v10H44Z" fill="#8f7bd6"/><rect x="38" y="14" width="48" height="24" rx="6" fill="#a996ea"/><path d="M46 14v24M54 14v24M62 14v24M70 14v24M78 14v24" stroke="#8f7bd6" stroke-width="1.600"/>
+      <path d="M42 42h40c10 3 14 12 14 24v124c0 8-5 13-13 13H41c-8 0-13-5-13-13V66c0-12 4-21 14-24Z" fill="#cfc2ff"/>
+      <g transform="translate(34 92) scale(1.250)">${pega(etiqueta)}</g>
+      <path d="M42 42h40c10 3 14 12 14 24v124c0 8-5 13-13 13H41c-8 0-13-5-13-13V66c0-12 4-21 14-24Z" fill="url(#e-cil)"/><rect x="38" y="14" width="48" height="24" rx="6" fill="url(#e-cil)"/>`;
+  const recorteLapiz = '<clipPath id="e-lapiz"><path d="M0 0h150l24 4.200v2.600L150 11H0Z"/></clipPath>';
+
   // op: datos del diseño; pieza(w, h, i) dibuja una etiqueta de ese tamaño.
   function cosas(op) {
     const p = Etiquetas.PALETAS[op.paleta], n = p.colores.length;
     const pieza = (w, h, i) => Etiquetas.etiqueta({ ...op, w, h, color: p.colores[i % n], tinta: p.tinta });
-    return marco(250, 290, `${fondo(250, 290, 150)}<clipPath id="e-lapiz"><path d="M0 0h150l24 4.200v2.600L150 11H0Z"/></clipPath>
+    return marco(250, 290, `${fondo(250, 290, 150)}${recorteLapiz}
       ${sombra(62, 203, 42)}${sombra(172, 200, 74, 8)}
-      <path d="M44 34h36v10H44Z" fill="#8f7bd6"/><rect x="38" y="14" width="48" height="24" rx="6" fill="#a996ea"/><path d="M46 14v24M54 14v24M62 14v24M70 14v24M78 14v24" stroke="#8f7bd6" stroke-width="1.600"/>
-      <path d="M42 42h40c10 3 14 12 14 24v124c0 8-5 13-13 13H41c-8 0-13-5-13-13V66c0-12 4-21 14-24Z" fill="#cfc2ff"/>
-      <g transform="translate(34 92) scale(1.250)">${pega(pieza(45, 32, 4))}</g>
-      <path d="M42 42h40c10 3 14 12 14 24v124c0 8-5 13-13 13H41c-8 0-13-5-13-13V66c0-12 4-21 14-24Z" fill="url(#e-cil)"/><rect x="38" y="14" width="48" height="24" rx="6" fill="url(#e-cil)"/>
+      ${botella(pieza(45, 32, 4))}
       <path d="M146 100c0-22 52-22 52 0" fill="none" stroke="#e98fae" stroke-width="8" stroke-linecap="round"/>
       <rect x="108" y="98" width="128" height="102" rx="17" fill="#ffb3cb"/><path d="M108 128h128" stroke="#e98fae" stroke-width="2.600"/><rect x="164" y="121" width="16" height="15" rx="4" fill="#fff"/><rect x="108" y="98" width="128" height="102" rx="17" fill="url(#e-luz)"/>
       <g transform="translate(138.500 144) scale(1.500)">${pega(pieza(45, 32, 2))}</g>
       ${lapiz(24, 226, -3, '#ffd447', pieza(45, 9, 0))}${lapiz(54, 246, 2, '#6fc7a0', pieza(45, 9, 1))}${lapiz(30, 268, -1.500, '#7fb2f5', pieza(45, 9, 3))}`, `Stickers a nombre de ${Etiquetas.escapar(op.nombre)} puestos en una botella, una lonchera y tres lápices`);
   }
 
-  function cuadernos(op) {
+  function libretas(op) {
     const p = Etiquetas.PALETAS[op.paleta], F = Etiquetas.FORMATOS[op.formato], ramos = op.ramos.length ? op.ramos : [''], n = ramos.length;
     const tapas = ['#b9a6f5', '#8fcdf5', '#f59fbd'];
-    const uno = (x, y, giro, i) => {
+    return (x, y, giro, i) => {
       const ramo = ramos[i % n], k = Math.min(1.35, 122 / F.w), w = F.w * k;
       return `<g transform="translate(${x} ${y}) rotate(${giro})"><rect x="3" y="7" width="150" height="200" rx="7" fill="#3d2a4f" opacity=".35" filter="url(#e-difuso)"/>
         <rect x="4" y="3" width="148" height="200" rx="6" fill="#fff"/><path d="M151 8v190M149.500 8v190" stroke="#d9d3e6" stroke-width=".7"/>
@@ -54,7 +57,23 @@ const Escenas = (() => {
         <g transform="translate(${18 + (128 - w) / 2} 42) scale(${k})">${pega(Etiquetas.cuaderno({ ...op, w: F.w, h: F.h, color: p.colores[(n > 1 ? i % n : i) % p.colores.length], tinta: p.tinta, ramo, dibujo: op.porRamo && ramo ? Etiquetas.RAMOS[ramo] || 'lapiz' : op.dibujo }))}</g>
         ${Array.from({ length: 13 }, (_, j) => `<circle cx="8" cy="${13 + j * 14.500}" r="2.300" fill="#1d1230" opacity=".5"/><path d="M8 ${13 + j * 14.5}c-13-1-13-8 0-7" fill="none" stroke="#a5a0b3" stroke-width="2.200" stroke-linecap="round"/>`).join('')}</g>`;
     };
+  }
+  function cuadernos(op) {
+    const uno = libretas(op);
     return marco(250, 290, `<rect width="250" height="290" fill="url(#e-mesa)"/>${uno(88, 4, 9, 1)}${uno(24, 72, -5, 0)}`, 'Etiquetas puestas en dos cuadernos');
+  }
+
+  const seis = ['#ffd447', '#6fc7a0', '#7fb2f5', '#f59fbd', '#b9a6f5', '#ffae7a'];
+  const angosta = op => { const p = Etiquetas.PALETAS[op.paleta]; return i => Etiquetas.etiqueta({ ...op, w: 45, h: 9, color: p.colores[i % p.colores.length], tinta: p.tinta }); };
+  function lapices(op) {
+    const pieza = angosta(op);
+    return marco(250, 290, `<rect width="250" height="290" fill="url(#e-mesa)"/>${recorteLapiz}
+      ${seis.map((c, i) => `<g transform="translate(${[14, 26, 8, 22, 12, 28][i]} ${26 + i * 43}) scale(1.200)">${lapiz(0, 0, [-2, 1.5, -1, 2, -1.5, 1][i], c, pieza(i + 1))}</g>`).join('')}`, `Etiquetas a nombre de ${Etiquetas.escapar(op.nombre)} puestas en seis lápices`);
+  }
+  function pack(op) {
+    const p = Etiquetas.PALETAS[op.paleta], pieza = angosta(op);
+    return marco(250, 290, `${fondo(250, 290, 150)}${recorteLapiz}<g transform="translate(76 -2)">${libretas(op)(14, 14, 4, 0)}</g>${sombra(56, 219, 42)}<g transform="translate(-6 16)">${botella(Etiquetas.etiqueta({ ...op, w: 45, h: 32, color: p.colores[4 % p.colores.length], tinta: p.tinta }))}</g>
+      ${lapiz(20, 236, -2, seis[0], pieza(1))}${lapiz(48, 256, 1.5, seis[1], pieza(2))}${lapiz(26, 274, -1, seis[2], pieza(3))}`, `Pack escolar a nombre de ${Etiquetas.escapar(op.nombre)} en una botella, un cuaderno y tres lápices`);
   }
 
   function sellos(op) {
@@ -77,5 +96,5 @@ const Escenas = (() => {
       ${sombra(74, 272, 42)}<path d="M100 212c30-4 30 42 0 38" fill="none" stroke="#efe9f8" stroke-width="8"/><path d="M42 200h62v58c0 8-6 13-13 13H55c-7 0-13-5-13-13Z" fill="#fff"/><g transform="translate(50 212)">${pieza(46, 2)}</g><path d="M42 200h62v58c0 8-6 13-13 13H55c-7 0-13-5-13-13Z" fill="url(#e-cil)" opacity=".75"/><ellipse cx="73" cy="200" rx="31" ry="5" fill="#e2dbef"/>
       <g transform="translate(154 208) rotate(7)"><rect x="2" y="4" width="70" height="70" rx="6" fill="#3d2a4f" opacity=".3" filter="url(#e-difuso)"/><rect width="70" height="70" rx="6" fill="#ffc9de"/><rect width="70" height="70" rx="6" fill="url(#e-luz)"/><g transform="translate(10 10)">${pieza(50, 3)}</g></g>`, 'Tu foto en stickers puestos en un computador, un tazón y una libreta');
   }
-  return { cosas, cuadernos, sellos, foto };
+  return { lapices, pack, cosas, cuadernos, sellos, foto };
 })();

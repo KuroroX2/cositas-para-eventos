@@ -12,14 +12,29 @@ const Etiquetas = (() => {
     vivos:  { nombre: 'Vivos',  tinta: '#ffffff', colores: ['#d63a4a', '#2458d0', '#8a3fd6', '#18804a', '#c4417f', '#b8560f'] },
     algodon: { nombre: 'Algodón', tinta: TINTA, colores: ['#ffc9de', '#bfe3ff', '#e6dcff', '#ffdfec', '#d6edff', '#d9ccff'] },
     rosa: solo('Rosado', '#ffc9de'), lila: solo('Lila', '#d9ccff'), cielo: solo('Celeste', '#bfe3ff'),
-    menta: solo('Menta', '#c4f0dc'), limon: solo('Amarillo', '#fff0a8'), durazno: solo('Durazno', '#ffd3bd')
+    menta: solo('Menta', '#c4f0dc'), limon: solo('Amarillo', '#fff0a8'), durazno: solo('Durazno', '#ffd3bd'),
+    blanco: { ...solo('Blanco', '#ffffff'), sobrio: true }, negro: { ...solo('Negro', '#1e1a24'), tinta: '#ffffff', sobrio: true },
+    propio: { ...solo('Tu color', '#e4572e'), tinta: '#ffffff', sobrio: true }
   };
+  const luz = c => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(c.slice(i, i + 2), 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  // El color de la marca: la letra se vuelve blanca u oscura según cuál se lea mejor.
+  function colorPropio(c) {
+    if (!/^#[0-9a-f]{6}$/i.test(c)) return;
+    const l = luz(c), blanco = 1.05 / (l + .05), oscuro = (l + .05) / (luz(TINTA) + .05);
+    PALETAS.propio.colores = [c.toLowerCase()]; PALETAS.propio.tinta = blanco > oscuro ? '#ffffff' : TINTA;
+  }
+  // Una etiqueta muy clara necesita un borde para verse y poder recortarla.
+  const borde = (c, g) => luz(c) > .9 ? ` stroke="#cfc8da" stroke-width="${g}"` : '';
+  // Sobre un color muy oscuro, el contorno negro del dibujo se perdería.
+  const halo = (c, cx, cy, r) => luz(c) < .1 ? `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${r.toFixed(2)}" fill="#fff"/>` : '';
 
   const LETRAS = {
     pop:     { nombre: 'Redondita', familia: 'Mochiy Pop One', peso: 400 },
     burbuja: { nombre: 'Burbuja',   familia: 'Cherry Bomb One', peso: 400 },
     recorte: { nombre: 'Recortada', familia: 'Londrina Solid', peso: 400 },
-    clara:   { nombre: 'Clara',     familia: 'M PLUS Rounded 1c', peso: 800 }
+    clara:   { nombre: 'Clara',     familia: 'M PLUS Rounded 1c', peso: 800 },
+    moderna: { nombre: 'Moderna',   familia: 'Jost', peso: 600, sobrio: true },
+    elegante: { nombre: 'Elegante', familia: 'Playfair Display', peso: 700, sobrio: true }
   };
 
   const DIBUJOS = Dibujos.LISTA;
@@ -47,32 +62,39 @@ const Etiquetas = (() => {
     return lienzo.measureText(texto).width / 100;
   }
 
-  function renglones(nombre, letra, w, h, max, segunda) {
-    const opciones = segunda ? [h > 8 ? [nombre, segunda] : [`${nombre} ${segunda}`]] : [[nombre]];
-    const partes = nombre.split(' ');
-    for (let i = 1; !segunda && i < partes.length && max > 1; i++) opciones.push([partes.slice(0, i).join(' '), partes.slice(i).join(' ')]);
-    return opciones
-      .map(l => ({ l, t: Math.min((h * 0.86) / (l.length * 1.08), w / Math.max(...l.map(x => ancho(x, letra)), 0.01)) }))
-      .sort((a, b) => b.t - a.t)[0];
+  // Cada renglón lleva su propio tamaño: un apellido largo no achica el nombre.
+  function renglones(nombre, letra, w, h, max, segunda, tope) {
+    const cabe = (t, alto) => Math.min(alto, w / Math.max(ancho(t, letra), 0.01));
+    // Todas las formas de partir el nombre en hasta «max» renglones.
+    const partir = (p, n) => [[p.join(' ')], ...(n < 2 ? [] : p.slice(1).flatMap((_, i) => partir(p.slice(i + 1), n - 1).map(resto => [p.slice(0, i + 1).join(' '), ...resto])))];
+    const opciones = partir(nombre.split(' '), max).map(l => {
+      const alto = h * (!segunda ? 0.86 : l.length > 1 ? 0.62 : 0.56), t = Math.min(...l.map(x => cabe(x, Math.min(alto / (l.length * 1.08), tope))));
+      return [...l.map(x => [x, t]), ...(segunda ? [[segunda, cabe(segunda, Math.min(h * (l.length > 1 ? 0.24 : 0.36), t * 0.85))]] : [])];
+    });
+    if (segunda) { const t = `${nombre} ${segunda}`; opciones.push([[t, cabe(t, Math.min(h * 0.8, tope))]]); }
+    return opciones.sort((x, y) => y[0][1] - x[0][1])[0];
   }
-
-  function etiqueta({ x = 0, y = 0, w, h, color, tinta, dibujo, nombre, segunda, letra }) {
-    const d = DIBUJOS[dibujo] || DIBUJOS.dino, L = LETRAS[letra] || LETRAS.pop;
-    const apaisada = w / h > 2, v = apaisada && d.bajo ? d.bajo : d;
-    const id = `d-${dibujo}${apaisada && d.bajo ? '-bajo' : ''}`;
+  function medir({ w, h, dibujo, nombre, segunda, letra }) {
+    const d = DIBUJOS[dibujo] || DIBUJOS.dino, L = LETRAS[letra] || LETRAS.pop, apaisada = w / h > 2, v = apaisada && d.bajo ? d.bajo : d;
     const m = Math.min(h * 0.12, 2.6), hueco = v.r ? Math.min(h * 0.08, 2) : 0;
     let dh = h - m * 2, dw = dh * v.r;
     const tope = w * (apaisada ? 0.36 : 0.43);
     if (dw > tope) { dw = tope; dh = dw / v.r; }
     const tw = w - m * 2 - dw - hueco - (apaisada ? 1 : 0.6);
-    const r = renglones(nombre, L, tw, h - m * 2, h >= 15 ? 2 : 1, segunda);
-    const tam = Math.min(r.t, h * 0.56);
-    const libre = Math.max(0, tw - Math.max(...r.l.map(t => ancho(t, L))) * tam);
-    const corre = apaisada ? libre / 2.4 : 0;
-    const cx = m + corre + dw + hueco + (tw - corre * 1) / 2;
-    const texto = r.l.map((t, i) => `<text x="${cx.toFixed(2)}" y="${(h / 2 + tam * (0.35 + (i - (r.l.length - 1) / 2) * 1.08)).toFixed(2)}" font-size="${tam.toFixed(2)}" text-anchor="middle">${escapar(t)}</text>`).join('');
-    return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="${Math.min(h * 0.24, 4.5)}" fill="${color}"/>
-      ${v.r ? `<use href="#${id}" x="${(m + corre).toFixed(2)}" y="${((h - dh) / 2).toFixed(2)}" width="${dw.toFixed(2)}" height="${dh.toFixed(2)}"/>` : ''}
+    return { d, L, apaisada, v, m, hueco, dh, dw, tw, r: renglones(nombre, L, tw, h - m * 2, h >= 15 ? 3 : 2, segunda, h * 0.56) };
+  }
+  // La letra más chica, en milímetros, que tendría una etiqueta de esa medida.
+  const letraMenor = op => Math.min(...medir(op).r.map(x => x[1]));
+
+  function etiqueta({ x = 0, y = 0, w, h, color, tinta, dibujo, nombre, segunda, letra }) {
+    const { d, L, apaisada, v, m, hueco, dh, dw, tw, r } = medir({ w, h, dibujo, nombre, segunda, letra });
+    const id = `d-${dibujo}${apaisada && d.bajo ? '-bajo' : ''}`;
+    const libre = Math.max(0, tw - Math.max(...r.map(([t, s]) => ancho(t, L) * s))), corre = apaisada ? libre / 2.4 : 0;
+    const cx = m + corre + dw + hueco + (tw - corre) / 2, alto = r.reduce((s, [, t]) => s + t * 1.08, 0);
+    let y0 = h / 2 - alto / 2;
+    const texto = r.map(([t, s]) => { y0 += s * 1.08; return `<text x="${cx.toFixed(2)}" y="${(y0 - s * 0.19).toFixed(2)}" font-size="${s.toFixed(2)}" text-anchor="middle">${escapar(t)}</text>`; }).join('');
+    return `<g transform="translate(${x} ${y})" data-pieza><rect width="${w}" height="${h}" rx="${Math.min(h * 0.24, 4.5)}" fill="${color}"${borde(color, .25)}/>
+      ${v.r ? `${halo(color, m + corre + dw / 2, h / 2, Math.min(dh * .5, h * .46))}<use href="#${id}" x="${(m + corre).toFixed(2)}" y="${((h - dh) / 2).toFixed(2)}" width="${dw.toFixed(2)}" height="${dh.toFixed(2)}"/>` : ''}
       <g fill="${tinta}" font-family="'${L.familia}', sans-serif" font-weight="${L.peso}">${texto}</g></g>`;
   }
 
@@ -80,10 +102,10 @@ const Etiquetas = (() => {
     if (document.getElementById('dibujos-etiquetas')) return;
     const s = Object.entries(DIBUJOS).flatMap(([k, d]) => [[k, d], ...(d.bajo ? [[`${k}-bajo`, d.bajo]] : [])])
       .filter(([, d]) => d.r).map(([k, d]) => `<symbol id="d-${k}" viewBox="0 0 ${d.r * 100} 100">${d.svg}</symbol>`).join('');
-    document.body.insertAdjacentHTML('afterbegin', `<svg id="dibujos-etiquetas" width="0" height="0" style="position:absolute" aria-hidden="true">${cortes()}<defs><g id="foto-propia"></g></defs>${s}</svg>`);
+    document.body.insertAdjacentHTML('afterbegin', `<svg id="dibujos-etiquetas" width="0" height="0" style="position:absolute" aria-hidden="true">${cortes()}<defs><g id="foto-propia"></g><g id="logo-propio"></g></defs>${s}</svg>`);
   }
 
-  const limpiar = (n, max = 22) => String(n || '').replace(/\s+/g, ' ').trim().slice(0, max);
+  const limpiar = (n, max = 30) => String(n || '').replace(/\s+/g, ' ').trim().slice(0, max);
 
   function suelta(op) {
     const p = PALETAS[op.paleta] || PALETAS.dulce;
@@ -138,7 +160,9 @@ const Etiquetas = (() => {
   function cuaderno({ x = 0, y = 0, w, h, color, tinta, nombre, curso, colegio, ramo, dibujo, letra, estilo, conFoto, foto, forma }) {
     const con = conFoto || (DIBUJOS[dibujo] && DIBUJOS[dibujo].r), figura = conFoto ? (_, ...caja) => retrato(foto, forma, ...caja) : figuraDibujo, r = Math.min(h * 0.11, 5), pie = [curso, colegio].filter(Boolean).join(' · ');
     const osc = tinta === '#ffffff' ? TINTA : tinta;
-    let s = `<rect width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
+    let s = `<rect width="${w}" height="${h}" rx="${r}" fill="${color}"${borde(color, .3)}/>`;
+    const raya = luz(color) > .9 ? '#cfc8da' : color;
+    if (con && !conFoto && estilo !== 'titulo') s += halo(color, w * (estilo === 'renglones' ? .1725 : .19), h * .5, Math.min(h * .43, w * .15));
     if (estilo === 'renglones') {
       const x0 = con ? w * 0.34 : w * 0.06, an = w * 0.95 - x0, filas = [['Nombre', nombre], ['Curso', curso], ['Ramo', ramo], ...(colegio ? [['Colegio', colegio]] : [])];
       const alto = h * 0.84 / filas.length, eti = an * 0.27;
@@ -146,7 +170,7 @@ const Etiquetas = (() => {
       filas.forEach(([k, v], i) => {
         const cy = h * 0.08 + alto * (i + 0.5);
         s += linea(k, 'clara', x0 + an * 0.04, cy + alto * 0.08, eti * 0.86, h * 0.075, osc, 'start') + linea(v, letra, x0 + eti + an * 0.03, cy, an - eti - an * 0.08, Math.min(alto * 0.62, h * 0.17), osc, 'start')
-          + `<path d="M${x0 + eti + an * 0.02} ${(cy + alto * 0.36).toFixed(2)}H${x0 + an * 0.96}" stroke="${color}" stroke-width="${(h * 0.014).toFixed(2)}" stroke-linecap="round"/>`;
+          + `<path d="M${x0 + eti + an * 0.02} ${(cy + alto * 0.36).toFixed(2)}H${x0 + an * 0.96}" stroke="${raya}" stroke-width="${(h * 0.014).toFixed(2)}" stroke-linecap="round"/>`;
       });
     } else if (estilo === 'titulo') {
       s += `<path d="M${w * 0.03} ${h * 0.3}H${w * 0.97}V${h * 0.95 - r * 0.7}a${r * 0.7} ${r * 0.7} 0 0 1-${r * 0.7} ${r * 0.7}H${w * 0.03 + r * 0.7}a${r * 0.7} ${r * 0.7} 0 0 1-${r * 0.7}-${r * 0.7}Z" fill="#fff"/>` + linea(ramo || curso, letra, w / 2, h * 0.155, w * 0.86, h * 0.17, tinta);
@@ -156,7 +180,7 @@ const Etiquetas = (() => {
       const x0 = con ? w * 0.36 : w * 0.06, an = w * 0.94 - x0, cx = x0 + an / 2, hay = [ramo, pie].filter(Boolean).length;
       s += (con ? figura(dibujo, w * 0.045, h * 0.13, w * 0.29, h * 0.74) : '') + linea(nombre, letra, cx, h * [0.5, 0.36, 0.27][hay], an, h * [0.36, 0.3, 0.27][hay], tinta);
       if (ramo) s += `<rect x="${x0}" y="${h * (pie ? 0.45 : 0.57)}" width="${an}" height="${h * 0.25}" rx="${h * 0.125}" fill="#fff"/>` + linea(ramo, letra, cx, h * (pie ? 0.575 : 0.695), an * 0.88, h * 0.15, osc);
-      s += linea(pie, 'clara', cx, h * (ramo ? 0.835 : 0.7), an, h * 0.105, tinta);
+      s += linea(pie, 'clara', cx, h * (ramo ? 0.835 : 0.7), an, h * 0.12, tinta);
     }
     return `<g transform="translate(${x} ${y})" data-pieza>${s}</g>`;
   }
@@ -178,13 +202,16 @@ const Etiquetas = (() => {
     grande:  { nombre: '5 cm', mm: 50, col: 3, fil: 5, sep: 6 }
   };
   // Se dibuja en una caja de 100 × 100 y se escala a la medida real.
-  function sello({ x = 0, y = 0, mm, forma, color, tinta, dibujo, uno, dos, letra, foto }) {
-    const f = FORMAS[forma] || FORMAS.circulo, con = foto || (DIBUJOS[dibujo] && DIBUJOS[dibujo].r), corazon = forma === 'corazon';
+  function sello({ x = 0, y = 0, mm, forma, color, tinta, dibujo, uno, dos, letra, foto, logo }) {
+    const f = FORMAS[forma] || FORMAS.circulo, con = foto || logo || (DIBUJOS[dibujo] && DIBUJOS[dibujo].r), corazon = forma === 'corazon';
     const n = [uno, dos].filter(Boolean).length, an = 74 * f.an, L = LETRAS[letra] || LETRAS.pop;
-    let s = `<path d="${f.d}" fill="${color}"/>`;
-    if (foto) {
+    let s = `<path d="${f.d}" fill="${color}"${borde(color, .8)}/>`;
+    if (logo) {
+      const t = n === 2 ? 46 : n ? 50 : corazon ? 54 : 66, y0 = n ? (corazon ? 15 : 11) : corazon ? 17 : 17;
+      s += `<g transform="translate(${50 - t / 2} ${y0}) scale(${t / 100})">${logo === 'falta' ? `<rect y="22" width="100" height="56" rx="12" fill="#fff" stroke="#8d7f99" stroke-width="2" stroke-dasharray="5 4"/>${linea('Tu logo', 'clara', 50, 50, 80, 22, TINTA)}` : '<use href="#logo-propio"/>'}</g>`;
+    } else if (foto) {
       s += `<g clip-path="url(#corte-${forma})"><use href="#foto-propia"/>${n ? `<rect y="${n === 2 ? 62 : 70}" width="100" height="40" fill="${color}"/>` : ''}</g>`;
-    } else if (con) s += n ? figuraDibujo(dibujo, 28, corazon ? 17 : 13, 44, n === 2 ? 40 : 46) : figuraDibujo(dibujo, 19, corazon ? 18 : 19, 62, corazon ? 52 : 62);
+    } else if (con) s += halo(color, 50, n ? (corazon ? 37 : n === 2 ? 33 : 36) : corazon ? 44 : 50, n ? 24 : 34) + (n ? figuraDibujo(dibujo, 28, corazon ? 17 : 13, 44, n === 2 ? 40 : 46) : figuraDibujo(dibujo, 19, corazon ? 18 : 19, 62, corazon ? 52 : 62));
     const angosto = corazon ? 0.72 : 1;
     if (n === 1) s += linea(uno || dos, letra, 50, con ? (corazon ? 70 : 77) : 50, con ? an * angosto * 0.94 : an, con ? 13 : 24, tinta);
     if (n === 2) s += linea(uno, letra, 50, con ? (corazon ? 64 : 69) : 41, con ? an * angosto : an, con ? 12 : 19, tinta) + linea(dos, letra, 50, con ? (corazon ? 76 : 82) : 62, (con ? an * angosto : an) * (con ? 0.74 : 0.94), con ? 11 : 17, tinta);
@@ -198,10 +225,16 @@ const Etiquetas = (() => {
     for (let f = 0; f < fil; f++) for (let c = 0; c < col; c++) s += fn(f * col + c, x0 + c * (w + sep), y0 + f * (h + sepY), f, c);
     return s;
   }
+  const LAPICES = { w: 45, h: 9, col: 4, fil: 25, sep: 3, sepY: 2 };
+  function planchaLapices(op) {
+    const p = PALETAS[op.paleta];
+    return marco(rejilla(LAPICES, (i, x, y, f, c) => etiqueta({ ...op, x, y, w: LAPICES.w, h: LAPICES.h, color: p.colores[(c + f) % p.colores.length], tinta: p.tinta })), `Plancha A4 con ${LAPICES.col * LAPICES.fil} etiquetas para lápices a nombre de ${op.nombre}`);
+  }
+  // orden: lista con el ramo de cada etiqueta, cuando la persona elige cuántas quiere.
   function planchaCuadernos(op, pagina = 0) {
     const F = FORMATOS[op.formato], p = PALETAS[op.paleta], n = F.col * F.fil, ramos = op.ramos.length ? op.ramos : [''];
     return marco(rejilla({ ...F, sep: 4 }, (i, x, y, f, c) => {
-      const k = (pagina * n + i) % ramos.length, ramo = ramos[k];
+      const lugar = pagina * n + i, ramo = op.orden ? op.orden[lugar] || '' : ramos[lugar % ramos.length], k = ramo ? ramos.indexOf(ramo) : lugar;
       // Cada ramo conserva siempre el mismo color y dibujo.
       const color = p.colores[(ramos.length > 1 ? k : c + f * (F.col === 2 ? 3 : 1) + (F.col === 3 ? f * 2 : 0)) % p.colores.length];
       return cuaderno({ ...op, x, y, w: F.w, h: F.h, color, tinta: p.tinta, ramo, dibujo: op.porRamo && ramo ? RAMOS[ramo] || 'lapiz' : op.dibujo });
@@ -211,6 +244,7 @@ const Etiquetas = (() => {
   function ponerFoto(foto, zoom = 1) {
     const lado = 100 * zoom, x = 50 - lado / 2;
     document.getElementById('foto-propia').innerHTML = foto ? `<image href="${foto}" x="${x}" y="${x}" width="${lado}" height="${lado}" preserveAspectRatio="xMidYMid slice"/>` : '';
+    document.getElementById('logo-propio').innerHTML = foto ? `<image href="${foto}" width="100" height="100"/>` : '';
   }
   function planchaSellos(op) {
     const M = MEDIDAS[op.medida], p = PALETAS[op.paleta];
@@ -219,5 +253,5 @@ const Etiquetas = (() => {
   const cortes = () => Object.entries(FORMAS).map(([k, f]) => `<clipPath id="corte-${k}"><path d="${f.d}"/></clipPath>`).join('');
 
   const listas = () => Promise.all(Object.values(LETRAS).map(l => document.fonts.load(`${l.peso} 40px "${l.familia}"`, 'Añí'))).catch(() => {});
-  return { etiqueta, RAMOS, FORMATOS, ESTILOS, FORMAS, MEDIDAS, cuaderno, sello, planchaCuadernos, planchaSellos, ponerFoto, ancho, escapar, PALETAS, LETRAS, DIBUJOS, LAMINADOS, TAMANOS, TOTAL, simbolos, suelta, plancha, limpiar, listas };
+  return { LAPICES, planchaLapices, colorPropio, letraMenor, etiqueta, RAMOS, FORMATOS, ESTILOS, FORMAS, MEDIDAS, cuaderno, sello, planchaCuadernos, planchaSellos, ponerFoto, ancho, escapar, PALETAS, LETRAS, DIBUJOS, LAMINADOS, TAMANOS, TOTAL, simbolos, suelta, plancha, limpiar, listas };
 })();
