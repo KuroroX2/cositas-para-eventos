@@ -173,6 +173,7 @@ textarea.campo{font-size:17px;font-weight:500;line-height:1.5}
 .estilos label:has(:checked){border-color:var(--tinta)}.estilos label:has(:focus-visible){outline:3px solid var(--tinta);outline-offset:2px}
 .titular>.btn{margin-top:20px}
 .veces{list-style:none;padding:0;display:grid;gap:8px}.veces li{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800}.veces .cantidad{gap:6px}.veces .cantidad button{width:44px;height:44px;font-size:20px;border-radius:14px}.veces output{font-size:20px}
+.sinramo{display:flex;justify-content:space-between;align-items:center;gap:16px}.sinramo .cantidad{flex:none}
 .cantidad button:disabled{opacity:.45;cursor:not-allowed}
 .campo[aria-invalid]{border-color:#a3123f}
 .fondos .propio{border-radius:18px;padding:0 16px;display:grid;place-items:center;font-weight:800;min-height:54px}.fondos .propio:hover{background:var(--limon)}

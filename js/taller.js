@@ -9,7 +9,7 @@
   const N = Ramos.NIVELES, plantilla = () => N[nivel][idioma] || N[nivel].bi;
   let nivel = 'basica', idioma = 'es', tocados = false;
   const FRASES = [['Hecho con', 'cariño'], ['Gracias por', 'tu compra'], ['Un regalo', 'para ti'], ['Gracias', 'por venir'], ['Ábreme', 'con cuidado'], ['Feliz', 'cumpleaños']];
-  const inicial = { k: 'cosas', nombre: '', segunda: '', curso: '', colegio: '', ramos: [...N.basica.es.base], tareas: [...Planes.EDADES.medianos.tareas], premio: '', red: '', aviso: 'fragil', con: 'dibujo', veces: null, imagen: 'ramo', figura: 'dibujo', formato: 'mediano', estilo: 'nombre', uno: 'Hecho con', dos: 'cariño', forma: 'circulo', medida: 'mediano', d: 'dino', p: 'dulce', t: 'pop', l: 'estrellitas', h: '', c: 1 };
+  const inicial = { k: 'cosas', nombre: '', segunda: '', curso: '', colegio: '', ramos: [...N.basica.es.base], tareas: [...Planes.EDADES.medianos.tareas], premio: '', red: '', aviso: 'fragil', con: 'dibujo', sin: 0, veces: null, imagen: 'ramo', figura: 'dibujo', formato: 'mediano', estilo: 'nombre', uno: 'Hecho con', dos: 'cariño', forma: 'circulo', medida: 'mediano', d: 'dino', p: 'dulce', t: 'pop', l: 'estrellitas', h: '', c: 1 };
   const e = { ...inicial };
   let categoria = 'animales', colorElegido = false, pagina = 0, logo = '', fotos = [], deRamo = Object.create(null), elegida = '', propios = [], vista = 'puesto', hojas = 1, mias = [];
 
@@ -34,7 +34,7 @@
 
   /* El diseño viaja después del #, que no se envía al servidor: el link de
      WhatsApp abre la misma plancha, lista para imprimir. */
-  const CLAVES = { pack: 'n:nombre cu:curso co:colegio r:ramos v:veces pr:imagen fo:forma e:estilo', lapices: 'n:nombre a:segunda cf:con fo:forma', cosas: 'n:nombre a:segunda cf:con fo:forma', cuadernos: 'n:nombre cu:curso co:colegio r:ramos v:veces pr:imagen fo:forma f:formato e:estilo', sellos: 'i:figura x:uno y:dos fo:forma m:medida', foto: 'x:uno y:dos fo:forma m:medida', logros: 'cf:con n:nombre ta:tareas pm:premio fo:forma', negocio: 'n:nombre i:figura x:uno y:dos re:red av:aviso fo:forma' };
+  const CLAVES = { pack: 'n:nombre cu:curso co:colegio r:ramos v:veces sa:sin pr:imagen fo:forma e:estilo', lapices: 'n:nombre a:segunda cf:con fo:forma', cosas: 'n:nombre a:segunda cf:con fo:forma', cuadernos: 'n:nombre cu:curso co:colegio r:ramos v:veces sa:sin pr:imagen fo:forma f:formato e:estilo', sellos: 'i:figura x:uno y:dos fo:forma m:medida', foto: 'x:uno y:dos fo:forma m:medida', logros: 'cf:con n:nombre ta:tareas pm:premio fo:forma', negocio: 'n:nombre i:figura x:uno y:dos re:red av:aviso fo:forma' };
   const pares = k => `${CLAVES[k]} d:d p:p h:h t:t l:l c:c`.split(' ').map(x => x.split(':'));
   const IMAGENES = { ramo: 'Un dibujo por ramo', dibujo: 'El mismo dibujo', foto: 'Tus fotos' }, CORTAS = { ramo: '1', dibujo: '0', foto: 'f' };
   const FIGURAS = { dibujo: 'Un dibujo', logo: 'Tu logo', texto: 'Solo texto' };
@@ -77,6 +77,7 @@
       if (larga === 'nombre') e.nombre = E.limpiar(v);
       else if (larga === 'h') { if (/^[0-9a-f]{6}$/i.test(v)) { e.h = `#${v}`; E.colorPropio(e.h); } }
       else if (larga === 'veces') e.veces = v.split('.').map(x => Math.min(99, Math.max(0, parseInt(x, 10) || 0)));
+      else if (larga === 'sin') e.sin = Math.min(99, Math.max(0, parseInt(v, 10) || 0));
       else if (tiene(TEXTOS, larga)) e[larga] = E.limpiar(v, TEXTOS[larga]);
       else if (larga === 'ramos') e.ramos = [...new Set(v.split('|').map(r => E.limpiar(r, 40)).filter(Boolean))].slice(0, 24);
       else if (larga === 'tareas') e.tareas = [...new Set(v.split('|').map(r => E.limpiar(r, 28)).filter(Boolean))].slice(0, Planes.MAX_TAREAS);
@@ -103,7 +104,7 @@
   }
   function enlace() {
     const q = new URLSearchParams({ k: e.k });
-    for (const [corta, larga] of pares(e.k)) { const v = larga === 'ramos' || larga === 'tareas' ? e[larga].join('|') : larga === 'imagen' ? CORTAS[e.imagen] : larga === 'veces' ? (e.veces || []).join('.') : larga === 'h' ? (e.p === 'propio' ? e.h.slice(1) : '') : e[larga]; if (v !== '') q.set(corta, v); }
+    for (const [corta, larga] of pares(e.k)) { const v = larga === 'ramos' || larga === 'tareas' ? e[larga].join('|') : larga === 'imagen' ? CORTAS[e.imagen] : larga === 'sin' ? e.sin || '' : larga === 'veces' ? (e.veces || []).join('.') : larga === 'h' ? (e.p === 'propio' ? e.h.slice(1) : '') : e[larga]; if (v !== '') q.set(corta, v); }
     if (usaFotos()) {
       const z = f => Math.round(f.z * 100);
       if (generales().length) q.set('g', generales().map(z).join('.'));
@@ -118,17 +119,19 @@
   const LAPICES = E.LAPICES.col * E.LAPICES.fil;
   const porCuad = () => { const f = E.FORMATOS[e.k === 'pack' ? 'mediano' : e.formato]; return f.col * f.fil; };
   const suma = () => e.veces.reduce((a, b) => a + b, 0);
-  const hojasRamos = () => Math.max(1, Math.ceil((e.veces ? suma() : e.ramos.length) / porCuad()));
+  // Las etiquetas sin asignatura son para libros: llevan solo el nombre y el curso.
+  const sueltas = () => e.ramos.length ? e.sin : 0;
+  const hojasRamos = () => Math.max(1, Math.ceil(((e.veces ? suma() : e.ramos.length) + sueltas()) / porCuad()));
   // Cuántas etiquetas trae cada unidad pedida: una hoja, o un pack completo.
   const porHoja = () => e.k === 'pack' ? E.TOTAL + LAPICES + porCuad() * hojasRamos() : e.k === 'cosas' ? E.TOTAL : e.k === 'lapices' ? LAPICES : e.k === 'cuadernos' ? porCuad() : e.k === 'negocio' ? Planes.KIT : e.k === 'logros' ? planchas() * (Planes.POR_PLANCHA + Planes.PREMIOS) : E.MEDIDAS[e.medida].col * E.MEDIDAS[e.medida].fil;
   const planchas = () => Planes.planchasLogros(e.tareas.length);
   const precio = () => e.k === 'pack' ? PRECIO.pack + (hojasRamos() - 1) * PRECIO.hojaExtra : e.k === 'logros' ? PRECIO.mes + planchas() * PRECIO.mesPlancha : PRECIO.hoja;
   const minimo = () => e.k === 'cuadernos' ? hojasRamos() : 1;
   // Reparto automático: los ramos se turnan hasta llenar las hojas.
-  const reparto = () => { const n = porCuad() * (e.k === 'pack' ? hojasRamos() : Math.max(e.c, hojasRamos())), r = e.ramos.length; return e.ramos.map((_, i) => Math.floor(n / r) + (i < n % r ? 1 : 0)); };
+  const reparto = () => { const n = porCuad() * (e.k === 'pack' ? hojasRamos() : Math.max(e.c, hojasRamos())) - sueltas(), r = e.ramos.length; return e.ramos.map((_, i) => Math.floor(n / r) + (i < n % r ? 1 : 0)); };
   function base() {
     const op = { paleta: e.p, letra: e.t, dibujo: e.d, nombre: e.nombre || (conRamos() ? 'Tu nombre' : e.k === 'negocio' ? 'Tu negocio' : 'Su nombre'), segunda: e.k === 'pack' ? e.curso : e.segunda, curso: e.curso, colegio: e.colegio, ramos: e.ramos, porRamo: e.imagen === 'ramo', formato: e.k === 'pack' ? 'mediano' : e.formato, estilo: e.estilo, uno: e.uno, dos: e.dos, forma: e.forma, medida: e.medida, tareas: e.tareas, premio: e.premio, red: e.red, aviso: e.aviso };
-    if (conRamos() && e.veces) op.orden = e.ramos.flatMap((r, i) => Array(e.veces[i]).fill(r));
+    if (conRamos() && (e.veces || sueltas())) { const v = e.veces || reparto(); op.orden = e.ramos.flatMap((r, i) => Array(v[i]).fill(r)); }
     if (usaFotos()) Object.assign(op, datosFotos(), e.k === 'foto' && { dibujo: 'ninguno' });
     else if (deSello() && e.figura !== 'dibujo') Object.assign(op, { dibujo: 'ninguno', logo: e.figura === 'logo' && (logo || 'falta') });
     return op;
@@ -145,7 +148,7 @@
   }
   function pintar() {
     e.c = Math.max(e.c, minimo()); ponerFotos();
-    const deLogros = e.k === 'logros', paginas = deLogros ? Planes.SEMANAS + planchas() : e.k === 'pack' ? 2 + hojasRamos() : e.k === 'cuadernos' && e.veces ? e.c : e.k === 'cuadernos' && e.ramos.length && (porHoja() % e.ramos.length || e.ramos.length > porHoja()) ? e.c : 1;
+    const deLogros = e.k === 'logros', paginas = deLogros ? Planes.SEMANAS + planchas() : e.k === 'pack' ? 2 + hojasRamos() : e.k === 'cuadernos' && (e.veces || sueltas()) ? e.c : e.k === 'cuadernos' && e.ramos.length && (porHoja() % e.ramos.length || e.ramos.length > porHoja()) ? e.c : 1;
     pagina = Math.min(pagina, paginas - 1);
     $('hoja').innerHTML = hojaSVG(pagina) + (deLogros && pagina < Planes.SEMANAS ? '' : `<div class="lamina" data-l="${e.l}"></div>`);
     $('escena').innerHTML = vista === 'puesto' ? Escenas[e.k]({ ...base(), vistos: usaFotos() && porLista() && [...new Set([elegida.slice(2), ...conSuya(), ...e.ramos])].filter(r => e.ramos.includes(r)) }) : '';
@@ -158,8 +161,9 @@
     $('menos').disabled = e.c <= minimo(); $('mas1').disabled = e.c >= 50; $('tope').hidden = e.c < 50;
     const n = porHoja(), total = n * e.c, r = e.ramos.length;
     const packs = e.c === 1 ? 'Un pack' : `${e.c} packs`;
-    let resumen = deLogros ? `${packs} para un mes: ${Planes.SEMANAS} hojas semanales y ${n} stickers en ${planchas()} planchas A4` : e.k === 'negocio' ? `${total} stickers para tu negocio en ${e.c === 1 ? 'una hoja A4' : `${e.c} hojas A4`}` : e.k === 'pack' ? `${e.c === 1 ? 'Un pack' : `${e.c} packs`} de ${paginas} hojas A4: ${E.TOTAL} etiquetas para útiles, ${LAPICES} para lápices y ${porCuad() * hojasRamos()} para cuadernos` : `${total} stickers en ${e.c === 1 ? 'una hoja A4' : `${e.c} hojas A4`}`;
-    if (e.k === 'cuadernos' && r > 1 && !e.veces) resumen += total % r ? `, ${Math.floor(total / r)} o ${Math.ceil(total / r)} de cada ramo` : `, ${total / r} de cada ramo`;
+    let resumen = deLogros ? `${packs} para un mes: ${Planes.SEMANAS} hojas semanales y ${n} stickers en ${planchas()} planchas A4` : e.k === 'negocio' ? `${total} stickers para tu negocio en ${e.c === 1 ? 'una hoja A4' : `${e.c} hojas A4`}` : e.k === 'pack' ? `${e.c === 1 ? 'Un pack' : `${e.c} packs`} de ${paginas} hojas A4: ${E.TOTAL} etiquetas para útiles, ${LAPICES} para lápices y ${porCuad() * hojasRamos()} para cuadernos` : `${total} ${conRamos() ? 'etiquetas' : 'stickers'} en ${e.c === 1 ? 'una hoja A4' : `${e.c} hojas A4`}`;
+    if (e.k === 'cuadernos' && r > 1 && !e.veces) { const q = total - sueltas(); resumen += q % r ? `, ${Math.floor(q / r)} o ${Math.ceil(q / r)} de cada ramo` : `, ${q / r} de cada ramo`; }
+    if (conRamos() && sueltas()) resumen += e.k === 'cuadernos' && r > 1 && !e.veces ? ` y ${sueltas()} sin asignatura` : `, ${sueltas()} de ellas sin asignatura`;
     $('resumen').textContent = `${resumen}.`;
     $('valor').textContent = plata(precio() * e.c); $('cadaUno').textContent = e.c > 1 ? `${plata(precio())} cada ${e.k === 'pack' || deLogros ? 'pack' : 'hoja'}` : '';
     $('llega').textContent = deLogros ? 'Las hojas semanales van en papel grueso semibrillo. Los stickers se recortan con tijeras.' : 'Llega la hoja completa, para recortar con tijeras.';
@@ -170,8 +174,11 @@
 
   /* ---------- Cuántas de cada ramo ---------- */
   function cuantas() {
-    $('grupoVeces').hidden = !e.ramos.length;
-    const v = e.veces || reparto(), n = porCuad() * (e.k === 'pack' ? hojasRamos() : e.c), usadas = v.reduce((a, b) => a + b, 0);
+    $('grupoVeces').hidden = $('grupoSin').hidden = !e.ramos.length;
+    const caben = porCuad() * (e.k === 'pack' ? hojasRamos() : e.c) - (e.veces ? suma() : e.ramos.length) - e.sin;
+    $('ayudaSin').textContent = `Agrega etiquetas sin asignatura, solo con el nombre y el curso. ${caben > 0 ? `${caben === 1 ? 'Cabe 1' : `Caben ${caben}`} más sin sumar otra hoja.` : 'Si agregas más, se suma otra hoja.'}`;
+    $('sin').textContent = e.sin; $('menosSin').disabled = !e.sin; $('masSin').disabled = e.sin >= 99;
+    const v = e.veces || reparto(), n = porCuad() * (e.k === 'pack' ? hojasRamos() : e.c) - sueltas(), usadas = v.reduce((a, b) => a + b, 0);
     $('veces').innerHTML = e.ramos.map((r, i) => `<li><span>${E.escapar(r)}</span><span class="cantidad"><button type="button" data-ramo="${i}" data-suma="-1" aria-label="Quitar una de ${E.escapar(r)}"${v[i] ? '' : ' disabled'}>−</button><output>${v[i]}</output><button type="button" data-ramo="${i}" data-suma="1" aria-label="Agregar una de ${E.escapar(r)}">+</button></span></li>`).join('');
     $('cuentaVeces').textContent = !e.veces ? 'Las repartimos parejo. Cambia las que quieras.' : usadas < n ? `Usas ${usadas} de ${n}. ${n - usadas === 1 ? 'La que sobra va' : `Las ${n - usadas} que sobran van`} solo con el nombre.` : `Usas las ${n}. Si agregas más, se suma otra hoja.`;
     $('automatico').hidden = !e.veces;
@@ -267,14 +274,14 @@
   }
   function controles() {
     document.querySelectorAll('[data-para]').forEach(x => { x.hidden = !x.dataset.para.split(' ').includes(e.k); });
-    $('grupoDisenos').hidden = usaFotos() || (e.k === 'cuadernos' && e.imagen !== 'dibujo') || (deSello() && e.figura !== 'dibujo');
+    $('grupoDisenos').hidden = usaFotos() || (e.k === 'cuadernos' && e.imagen !== 'dibujo' && !sueltas()) || (deSello() && e.figura !== 'dibujo');
     $('grupoFormas').hidden = !(deSello() || e.k === 'logros' || usaFotos());
     $('tituloMas').textContent = e.k === 'cuadernos' || e.k === 'sellos' || e.k === 'foto' ? 'Tamaño, letra y brillo' : 'Letra y brillo';
     $('etiquetaNombre').textContent = e.k === 'negocio' ? '¿Cómo se llama tu negocio?' : '¿Qué nombre ponemos?'; $('nombre').placeholder = e.k === 'negocio' ? 'Ej.: Dulces Martina' : 'Ej.: Martina Rojas';
     $('tituloFrase').textContent = e.k === 'negocio' ? '¿Qué dice el sello para agradecer?' : '¿Qué dice?'; $('tituloFigura').textContent = e.k === 'negocio' ? '¿Qué imagen lleva tu marca?' : '¿Qué lleva el sello?'; $('tituloForma').textContent = e.k === 'logros' ? 'Forma de los stickers' : usaFotos() && e.k !== 'foto' ? 'Forma de la foto' : 'Forma';
     $('avisosKit').innerHTML = Object.entries(AVISOS).map(([k, t]) => radio('aviso', k, e.aviso, `<b>${t}</b>`, t)).join(''); tareas();
     $('t-cant').textContent = e.k === 'logros' ? '¿Cuántos packs de un mes?' : e.k === 'pack' ? '¿Cuántos packs?' : '¿Cuántas hojas?';
-    $('tituloDiseno').textContent = e.k === 'pack' && e.imagen !== 'dibujo' ? 'Elige un diseño para los útiles' : 'Elige un diseño';
+    $('tituloDiseno').textContent = e.k === 'pack' && e.imagen !== 'dibujo' ? 'Elige un diseño para los útiles' : e.k === 'cuadernos' && e.imagen === 'ramo' ? 'Elige un diseño para las sin asignatura' : 'Elige un diseño';
     $('figuras').innerHTML = Object.entries(FIGURAS).map(([k, t]) => radio('figura', k, e.figura, `<b>${t}</b>`, t)).join('');
     // La foto se pide junto a la opción que la necesita.
     const ancla = $(conRamos() ? 'grupoImagen' : deSello() ? 'grupoFigura' : elige() ? 'grupoCon' : 'grupoNombre');
@@ -370,6 +377,13 @@
   }
   $('sumarTarea').addEventListener('click', agregarTarea);
   $('otraTarea').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); agregarTarea(); } });
+  function cambiarSin(d) {
+    const justo = e.c === minimo(); e.sin = Math.min(99, Math.max(0, e.sin + d));
+    if (justo) e.c = minimo();
+    controles(); pintar(); guardar();
+  }
+  $('menosSin').addEventListener('click', () => cambiarSin(-1));
+  $('masSin').addEventListener('click', () => cambiarSin(1));
   $('automatico').addEventListener('click', () => { e.veces = null; pintar(); guardar(); });
   $('sumarRamo').addEventListener('click', agregarRamo);
   $('otroRamo').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); agregarRamo(); } });
@@ -436,8 +450,8 @@
     if (e.k === 'logros') t.push(`Tareas: ${e.tareas.join(', ') || 'en blanco, para escribir'}`, `Premio: ${e.premio || 'en blanco, para escribir'}`, `Diseño: ${D}`, `Forma de los stickers: ${E.FORMAS[e.forma].nombre}`, `Cada pack: ${Planes.SEMANAS} hojas semanales y ${planchas()} planchas de stickers`);
     if (e.k === 'negocio') t.push(`Marca: ${e.figura === 'dibujo' ? D : FIGURAS[e.figura]}`, `Sello para agradecer: ${[e.uno, e.dos].filter(Boolean).join(' ') || 'sin texto'}`, e.red && `Red social: ${e.red}`, `Aviso: ${AVISOS[e.aviso]}`, `Forma: ${E.FORMAS[e.forma].nombre}`);
     if (conRamos()) {
-      const v = e.veces || (e.k === 'pack' ? reparto() : null);
-      t.push(e.curso && `Curso: ${e.curso}`, e.colegio && `Colegio: ${e.colegio}`, `Ramos: ${e.ramos.map((r, i) => !v ? r : v[i] ? `${r} (${v[i]})` : '').filter(Boolean).join(', ') || 'sin ramo'}`, e.k === 'pack' && `Diseño de los útiles: ${D}`, `Diseño${e.k === 'pack' ? ' de los cuadernos' : ''}: ${e.imagen === 'dibujo' || u.length ? D : IMAGENES[e.imagen]}`, e.imagen === 'foto' && `Forma de la foto: ${E.FORMAS[e.forma].nombre}`, `Estilo: ${E.ESTILOS[e.estilo]}`, e.k === 'cuadernos' && `Tamaño: ${E.FORMATOS[e.formato].cm}`);
+      const v = e.veces || (e.k === 'pack' || sueltas() ? reparto() : null);
+      t.push(e.curso && `Curso: ${e.curso}`, e.colegio && `Colegio: ${e.colegio}`, `Ramos: ${e.ramos.map((r, i) => !v ? r : v[i] ? `${r} (${v[i]})` : '').filter(Boolean).join(', ') || 'sin ramo'}`, sueltas() && `Sin asignatura, para libros: ${sueltas()}`, sueltas() && e.k === 'cuadernos' && e.imagen === 'ramo' && `Diseño de las sin asignatura: ${D}`, e.k === 'pack' && `Diseño de los útiles: ${D}`, `Diseño${e.k === 'pack' ? ' de los cuadernos' : ''}: ${e.imagen === 'dibujo' || u.length ? D : IMAGENES[e.imagen]}`, e.imagen === 'foto' && `Forma de la foto: ${E.FORMAS[e.forma].nombre}`, `Estilo: ${E.ESTILOS[e.estilo]}`, e.k === 'cuadernos' && `Tamaño: ${E.FORMATOS[e.formato].cm}`);
     }
     if (!conNombre()) t.push(`Texto: ${[e.uno, e.dos].filter(Boolean).join(' ') || 'sin texto'}`, e.k === 'sellos' && `Diseño: ${e.figura === 'dibujo' ? D : FIGURAS[e.figura]}`, `Forma: ${E.FORMAS[e.forma].nombre}`, `Tamaño: ${E.MEDIDAS[e.medida].nombre}`);
     if (elige() && u.length) t.push(e.k !== 'logros' && `Forma de la foto: ${E.FORMAS[e.forma].nombre}`);
